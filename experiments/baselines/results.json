@@ -1,0 +1,1737 @@
+{
+ "generated_by": "experiments/baselines/compile_results.py",
+ "protocol": "our graphs and split.json; test metrics at the validation threshold (0.05-0.95, first best) from our_pipeline.evaluate; mean +- population std unless 'std' says sample",
+ "cells": [
+  {
+   "method": "PMP (GNN alone)",
+   "dataset": "yelpchi",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     55.35544091656684,
+     8.216816700831696
+    ],
+    "auroc": [
+     69.02088863624599,
+     6.13687009825852
+    ],
+    "auprc": [
+     22.155850619073366,
+     3.5098300392497688
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 25,
+   "gpu": [
+    "NVIDIA A100-SXM4-40GB"
+   ],
+   "gpu_hours": 0.305,
+   "mean_prompt_tokens": 0,
+   "source": "experiments/baselines/runs/gnn/yelpchi_pmp/",
+   "origin": "new (Phase 1)",
+   "deviations": [],
+   "note": "our_pipeline.gnn, DeBERTa-v3 text features, config A3 depth 2"
+  },
+  {
+   "method": "PMP (GNN alone)",
+   "dataset": "amazonvideo",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     52.69696105763318,
+     3.900220180257671
+    ],
+    "auroc": [
+     68.48849139364579,
+     2.6915738816596235
+    ],
+    "auprc": [
+     20.899001500201706,
+     1.4197627923394458
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 25,
+   "gpu": [
+    "NVIDIA A100-SXM4-40GB"
+   ],
+   "gpu_hours": 0.05,
+   "mean_prompt_tokens": 0,
+   "source": "experiments/baselines/runs/gnn/amazonvideo_pmp/",
+   "origin": "new (Phase 1)",
+   "deviations": [],
+   "note": "our_pipeline.gnn, DeBERTa-v3 text features, config Y3 depth 1"
+  },
+  {
+   "method": "PMP (GNN alone)",
+   "dataset": "instagram",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     50.465,
+     1.517
+    ],
+    "auroc": [
+     52.256,
+     2.463
+    ],
+    "auprc": null
+   },
+   "std": "sample (ddof 1)",
+   "runs": 25,
+   "gpu": [
+    "A100-SXM4-80GB / CPU (FLAG-Reproduce)"
+   ],
+   "gpu_hours": null,
+   "mean_prompt_tokens": 0,
+   "source": "HF FLAG_Reproduce results/cosine_vs_md_comparison.csv (instagram, pmp, baseline)",
+   "origin": "already filled (not rerun)",
+   "deviations": [
+    "FLAG-Reproduce `baseline` variant with stored features (GLBench Llama-2 4096-d on Instagram/Reddit, CARE-GNN 25 engineered features on Amazon), not our DeBERTa implementation of the YelpChi/AmazonVideo cells; no AUPRC recorded"
+   ],
+   "note": ""
+  },
+  {
+   "method": "PMP (GNN alone)",
+   "dataset": "reddit",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     49.215,
+     1.908
+    ],
+    "auroc": [
+     51.82,
+     2.805
+    ],
+    "auprc": null
+   },
+   "std": "sample (ddof 1)",
+   "runs": 25,
+   "gpu": [
+    "A100-SXM4-80GB / CPU (FLAG-Reproduce)"
+   ],
+   "gpu_hours": null,
+   "mean_prompt_tokens": 0,
+   "source": "HF FLAG_Reproduce results/cosine_vs_md_comparison.csv (reddit, pmp, baseline)",
+   "origin": "already filled (not rerun)",
+   "deviations": [
+    "FLAG-Reproduce `baseline` variant with stored features (GLBench Llama-2 4096-d on Instagram/Reddit, CARE-GNN 25 engineered features on Amazon), not our DeBERTa implementation of the YelpChi/AmazonVideo cells; no AUPRC recorded"
+   ],
+   "note": ""
+  },
+  {
+   "method": "PMP (GNN alone)",
+   "dataset": "amazon_musical",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     91.242,
+     0.443
+    ],
+    "auroc": [
+     93.303,
+     1.207
+    ],
+    "auprc": null
+   },
+   "std": "sample (ddof 1)",
+   "runs": 25,
+   "gpu": [
+    "A100-SXM4-80GB / CPU (FLAG-Reproduce)"
+   ],
+   "gpu_hours": null,
+   "mean_prompt_tokens": 0,
+   "source": "HF FLAG_Reproduce results/cosine_vs_md_comparison.csv (amazon_text, pmp, baseline)",
+   "origin": "already filled (not rerun)",
+   "deviations": [
+    "FLAG-Reproduce `baseline` variant with stored features (GLBench Llama-2 4096-d on Instagram/Reddit, CARE-GNN 25 engineered features on Amazon), not our DeBERTa implementation of the YelpChi/AmazonVideo cells; no AUPRC recorded"
+   ],
+   "note": ""
+  },
+  {
+   "method": "BWGNN (GNN alone)",
+   "dataset": "yelpchi",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     62.40821028558108,
+     0.7073490042584814
+    ],
+    "auroc": [
+     70.44724145269241,
+     0.9301970017265998
+    ],
+    "auprc": [
+     31.27795136759106,
+     1.1555164166828276
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 25,
+   "gpu": [
+    "NVIDIA A100-SXM4-40GB"
+   ],
+   "gpu_hours": 0.092,
+   "mean_prompt_tokens": 0,
+   "source": "experiments/baselines/runs/gnn/yelpchi_bwgnn/",
+   "origin": "new (Phase 1)",
+   "deviations": [],
+   "note": "our_pipeline.gnn, DeBERTa-v3 text features, config B1 depth 2"
+  },
+  {
+   "method": "BWGNN (GNN alone)",
+   "dataset": "amazonvideo",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     60.61286535882744,
+     0.5178009320423098
+    ],
+    "auroc": [
+     70.81485130359056,
+     0.7156979782209929
+    ],
+    "auprc": [
+     26.540098991860503,
+     0.9827362380802808
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 25,
+   "gpu": [
+    "NVIDIA A100-SXM4-40GB"
+   ],
+   "gpu_hours": 0.076,
+   "mean_prompt_tokens": 0,
+   "source": "experiments/baselines/runs/gnn/amazonvideo_bwgnn/",
+   "origin": "new (Phase 1)",
+   "deviations": [],
+   "note": "our_pipeline.gnn, DeBERTa-v3 text features, config B1 depth 2"
+  },
+  {
+   "method": "BWGNN (GNN alone)",
+   "dataset": "instagram",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     51.782,
+     1.303
+    ],
+    "auroc": [
+     54.687,
+     1.621
+    ],
+    "auprc": null
+   },
+   "std": "sample (ddof 1)",
+   "runs": 25,
+   "gpu": [
+    "A100-SXM4-80GB / CPU (FLAG-Reproduce)"
+   ],
+   "gpu_hours": null,
+   "mean_prompt_tokens": 0,
+   "source": "HF FLAG_Reproduce results/cosine_vs_md_comparison.csv (instagram, bwgnn, baseline)",
+   "origin": "already filled (not rerun)",
+   "deviations": [
+    "FLAG-Reproduce `baseline` variant with stored features (GLBench Llama-2 4096-d on Instagram/Reddit, CARE-GNN 25 engineered features on Amazon), not our DeBERTa implementation of the YelpChi/AmazonVideo cells; no AUPRC recorded"
+   ],
+   "note": ""
+  },
+  {
+   "method": "BWGNN (GNN alone)",
+   "dataset": "reddit",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     52.654,
+     1.216
+    ],
+    "auroc": [
+     59.701,
+     1.898
+    ],
+    "auprc": null
+   },
+   "std": "sample (ddof 1)",
+   "runs": 25,
+   "gpu": [
+    "A100-SXM4-80GB / CPU (FLAG-Reproduce)"
+   ],
+   "gpu_hours": null,
+   "mean_prompt_tokens": 0,
+   "source": "HF FLAG_Reproduce results/cosine_vs_md_comparison.csv (reddit, bwgnn, baseline)",
+   "origin": "already filled (not rerun)",
+   "deviations": [
+    "FLAG-Reproduce `baseline` variant with stored features (GLBench Llama-2 4096-d on Instagram/Reddit, CARE-GNN 25 engineered features on Amazon), not our DeBERTa implementation of the YelpChi/AmazonVideo cells; no AUPRC recorded"
+   ],
+   "note": ""
+  },
+  {
+   "method": "BWGNN (GNN alone)",
+   "dataset": "amazon_musical",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     90.869,
+     1.057
+    ],
+    "auroc": [
+     92.715,
+     2.643
+    ],
+    "auprc": null
+   },
+   "std": "sample (ddof 1)",
+   "runs": 25,
+   "gpu": [
+    "A100-SXM4-80GB / CPU (FLAG-Reproduce)"
+   ],
+   "gpu_hours": null,
+   "mean_prompt_tokens": 0,
+   "source": "HF FLAG_Reproduce results/cosine_vs_md_comparison.csv (amazon_text, bwgnn, baseline)",
+   "origin": "already filled (not rerun)",
+   "deviations": [
+    "FLAG-Reproduce `baseline` variant with stored features (GLBench Llama-2 4096-d on Instagram/Reddit, CARE-GNN 25 engineered features on Amazon), not our DeBERTa implementation of the YelpChi/AmazonVideo cells; no AUPRC recorded"
+   ],
+   "note": ""
+  },
+  {
+   "method": "FLAG (PMP)",
+   "dataset": "yelpchi",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     56.743888476335044,
+     0.6632525591589149
+    ],
+    "auroc": [
+     65.98757872457088,
+     1.0576500132622007
+    ],
+    "auprc": [
+     21.972695153446825,
+     0.733423162198878
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 25,
+   "gpu": [
+    "NVIDIA A100-SXM4-40GB"
+   ],
+   "gpu_hours": 11.51,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/flag_llm/ours_yelpchi__pmp__flag__*.json",
+   "origin": "new (Phase 2)",
+   "deviations": [],
+   "note": "GPU-h = half of the shared Gemma-2-9b-it generation (both backbones reuse it) + 25 training runs; generation input tokens in COSTS.md"
+  },
+  {
+   "method": "FLAG (PMP)",
+   "dataset": "amazonvideo",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     58.85379322969299,
+     0.727888610034732
+    ],
+    "auroc": [
+     69.49599785529668,
+     0.8557556962747737
+    ],
+    "auprc": [
+     23.383682669827586,
+     0.9749554954541251
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 25,
+   "gpu": [
+    "NVIDIA A100-SXM4-40GB"
+   ],
+   "gpu_hours": 4.16,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/flag_llm/ours_amazonvideo__pmp__flag__*.json",
+   "origin": "new (Phase 2)",
+   "deviations": [
+    "AmazonVideo prompts: FLAG's review-level YelpChi prompts reworded for Amazon Video (B21)"
+   ],
+   "note": "GPU-h = half of the shared Gemma-2-9b-it generation (both backbones reuse it) + 25 training runs; generation input tokens in COSTS.md"
+  },
+  {
+   "method": "FLAG (PMP)",
+   "dataset": "instagram",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     53.777,
+     0.686
+    ],
+    "auroc": [
+     58.911,
+     1.233
+    ],
+    "auprc": null
+   },
+   "std": "sample (ddof 1)",
+   "runs": 25,
+   "gpu": [
+    "A100-SXM4-80GB / CPU (FLAG-Reproduce)"
+   ],
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": "HF FLAG_Reproduce results/cosine_vs_md_comparison.csv (instagram, pmp, flag, cosine)",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": "no AUPRC recorded by FLAG-Reproduce"
+  },
+  {
+   "method": "FLAG (PMP)",
+   "dataset": "reddit",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     53.176,
+     0.375
+    ],
+    "auroc": [
+     61.856,
+     0.717
+    ],
+    "auprc": null
+   },
+   "std": "sample (ddof 1)",
+   "runs": 25,
+   "gpu": [
+    "A100-SXM4-80GB / CPU (FLAG-Reproduce)"
+   ],
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": "HF FLAG_Reproduce results/cosine_vs_md_comparison.csv (reddit, pmp, flag, cosine)",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": "no AUPRC recorded by FLAG-Reproduce"
+  },
+  {
+   "method": "FLAG (PMP)",
+   "dataset": "amazon_musical",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     78.397,
+     0.736
+    ],
+    "auroc": [
+     91.589,
+     0.395
+    ],
+    "auprc": null
+   },
+   "std": "sample (ddof 1)",
+   "runs": 25,
+   "gpu": [
+    "A100-SXM4-80GB / CPU (FLAG-Reproduce)"
+   ],
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": "HF FLAG_Reproduce results/cosine_vs_md_comparison.csv (amazon_text, pmp, flag, cosine)",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": "no AUPRC recorded by FLAG-Reproduce"
+  },
+  {
+   "method": "FLAG (BWGNN)",
+   "dataset": "yelpchi",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     56.475535668348606,
+     0.6205644600678872
+    ],
+    "auroc": [
+     65.82121062812861,
+     0.2638762050639523
+    ],
+    "auprc": [
+     21.755190491030895,
+     0.19032008249821744
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 25,
+   "gpu": [
+    "NVIDIA A100-SXM4-40GB"
+   ],
+   "gpu_hours": 11.33,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/flag_llm/ours_yelpchi__bwgnn__flag__*.json",
+   "origin": "new (Phase 2)",
+   "deviations": [],
+   "note": "GPU-h = half of the shared Gemma-2-9b-it generation (both backbones reuse it) + 25 training runs; generation input tokens in COSTS.md"
+  },
+  {
+   "method": "FLAG (BWGNN)",
+   "dataset": "amazonvideo",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     59.767764860954905,
+     0.713733003242819
+    ],
+    "auroc": [
+     70.15326227086152,
+     0.7501243061286411
+    ],
+    "auprc": [
+     24.24623614255732,
+     0.8653179153068474
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 25,
+   "gpu": [
+    "NVIDIA A100-SXM4-40GB"
+   ],
+   "gpu_hours": 3.91,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/flag_llm/ours_amazonvideo__bwgnn__flag__*.json",
+   "origin": "new (Phase 2)",
+   "deviations": [
+    "AmazonVideo prompts: FLAG's review-level YelpChi prompts reworded for Amazon Video (B21)"
+   ],
+   "note": "GPU-h = half of the shared Gemma-2-9b-it generation (both backbones reuse it) + 25 training runs; generation input tokens in COSTS.md"
+  },
+  {
+   "method": "FLAG (BWGNN)",
+   "dataset": "instagram",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     52.554,
+     1.177
+    ],
+    "auroc": [
+     56.969,
+     1.122
+    ],
+    "auprc": null
+   },
+   "std": "sample (ddof 1)",
+   "runs": 25,
+   "gpu": [
+    "A100-SXM4-80GB / CPU (FLAG-Reproduce)"
+   ],
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": "HF FLAG_Reproduce results/cosine_vs_md_comparison.csv (instagram, bwgnn, flag, cosine)",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": "no AUPRC recorded by FLAG-Reproduce"
+  },
+  {
+   "method": "FLAG (BWGNN)",
+   "dataset": "reddit",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     55.03,
+     0.87
+    ],
+    "auroc": [
+     62.976,
+     1.398
+    ],
+    "auprc": null
+   },
+   "std": "sample (ddof 1)",
+   "runs": 25,
+   "gpu": [
+    "A100-SXM4-80GB / CPU (FLAG-Reproduce)"
+   ],
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": "HF FLAG_Reproduce results/cosine_vs_md_comparison.csv (reddit, bwgnn, flag, cosine)",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": "no AUPRC recorded by FLAG-Reproduce"
+  },
+  {
+   "method": "FLAG (BWGNN)",
+   "dataset": "amazon_musical",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     77.651,
+     0.903
+    ],
+    "auroc": [
+     91.491,
+     0.269
+    ],
+    "auprc": null
+   },
+   "std": "sample (ddof 1)",
+   "runs": 25,
+   "gpu": [
+    "A100-SXM4-80GB / CPU (FLAG-Reproduce)"
+   ],
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": "HF FLAG_Reproduce results/cosine_vs_md_comparison.csv (amazon_text, bwgnn, flag, cosine)",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": "no AUPRC recorded by FLAG-Reproduce"
+  },
+  {
+   "method": "InstructGLM",
+   "dataset": "yelpchi",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "cancelled (B33): >= 670 GPU-h even in its cheapest form, against a 1-day (96 GPU-h) budget"
+  },
+  {
+   "method": "InstructGLM",
+   "dataset": "amazonvideo",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "cancelled (B33): >= 670 GPU-h even in its cheapest form, against a 1-day (96 GPU-h) budget"
+  },
+  {
+   "method": "InstructGLM",
+   "dataset": "instagram",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "cancelled (B33): >= 670 GPU-h even in its cheapest form, against a 1-day (96 GPU-h) budget"
+  },
+  {
+   "method": "InstructGLM",
+   "dataset": "reddit",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "cancelled (B33): >= 670 GPU-h even in its cheapest form, against a 1-day (96 GPU-h) budget"
+  },
+  {
+   "method": "InstructGLM",
+   "dataset": "amazon_musical",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "cancelled (B33): >= 670 GPU-h even in its cheapest form, against a 1-day (96 GPU-h) budget"
+  },
+  {
+   "method": "GraphGPT",
+   "dataset": "yelpchi",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "cancelled (B34): ~450+ GPU-h (stage-1 graph matching alone ~350), against a 1-day budget"
+  },
+  {
+   "method": "GraphGPT",
+   "dataset": "amazonvideo",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "cancelled (B34): ~450+ GPU-h (stage-1 graph matching alone ~350), against a 1-day budget"
+  },
+  {
+   "method": "GraphGPT",
+   "dataset": "instagram",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "cancelled (B34): ~450+ GPU-h (stage-1 graph matching alone ~350), against a 1-day budget"
+  },
+  {
+   "method": "GraphGPT",
+   "dataset": "reddit",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "cancelled (B34): ~450+ GPU-h (stage-1 graph matching alone ~350), against a 1-day budget"
+  },
+  {
+   "method": "GraphGPT",
+   "dataset": "amazon_musical",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "cancelled (B34): ~450+ GPU-h (stage-1 graph matching alone ~350), against a 1-day budget"
+  },
+  {
+   "method": "DGP (reproduced)",
+   "dataset": "yelpchi",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     61.76292069522964,
+     1.8627993528149331
+    ],
+    "auroc": [
+     78.37679520779452,
+     0.8830756685528593
+    ],
+    "auprc": [
+     31.048755825548188,
+     1.3086641294841175
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "not recorded"
+   ],
+   "gpu_hours": 25.61,
+   "mean_prompt_tokens": null,
+   "source": "runs/dgp_reference/raw/dgp_yelpchi_seed*_dc86f96483",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": ""
+  },
+  {
+   "method": "DGP (reproduced)",
+   "dataset": "amazonvideo",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     65.16383851593731,
+     0.5215914497103576
+    ],
+    "auroc": [
+     75.07224951908026,
+     0.498124795677699
+    ],
+    "auprc": [
+     32.33038623759735,
+     0.6462688266481774
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "not recorded"
+   ],
+   "gpu_hours": 9.43,
+   "mean_prompt_tokens": null,
+   "source": "runs/dgp_reference/raw/dgp_amazonvideo_seed*_seed*_f12e6c750d",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": ""
+  },
+  {
+   "method": "DGP (reproduced)",
+   "dataset": "instagram",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     52.75028658985342,
+     2.096919219378106
+    ],
+    "auroc": [
+     58.274338190395234,
+     2.6382696382017654
+    ],
+    "auprc": [
+     12.457932672098579,
+     1.0836236506803256
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "not recorded"
+   ],
+   "gpu_hours": 0.68,
+   "mean_prompt_tokens": null,
+   "source": "runs/dgp_reference/raw/repro_instagram_seed*_9dcd4dad8e",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": "GPU-h = training only; summary generation not recorded (see COSTS.md)"
+  },
+  {
+   "method": "DGP (reproduced)",
+   "dataset": "reddit",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     53.60872127383,
+     1.0064890212671331
+    ],
+    "auroc": [
+     62.26176843621168,
+     1.5187611921125936
+    ],
+    "auprc": [
+     12.919293082096633,
+     0.807891014756277
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "not recorded"
+   ],
+   "gpu_hours": 3.23,
+   "mean_prompt_tokens": null,
+   "source": "runs/dgp_reference/raw/repro_reddit_seed*_e9acb52042",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": "GPU-h = training only; summary generation not recorded (see COSTS.md)"
+  },
+  {
+   "method": "DGP (reproduced)",
+   "dataset": "amazon_musical",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     86.25017346457301,
+     1.0145127496843807
+    ],
+    "auroc": [
+     97.01834638250364,
+     0.32259619509537474
+    ],
+    "auprc": [
+     80.27383923110538,
+     1.7355955461939994
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "not recorded"
+   ],
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": "runs/dgp_reference/raw/repro_amazon_musical_seed*_8518c483c6",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": ""
+  },
+  {
+   "method": "LLaGA",
+   "dataset": "yelpchi",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     48.00532356145262,
+     2.1682440089218677
+    ],
+    "auroc": [
+     60.117013230520875,
+     1.3245713150415057
+    ],
+    "auprc": [
+     18.547041299253568,
+     0.9094677278861879
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 1.08,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/llaga/yelpchi/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "DeBERTa-v3 node features instead of the paper's SimTeG/SBERT (LLaGA accepts any; B45)",
+    "scored by yes/no first-token logits (official eval_pretrain_logit.py) with our question prompt (B45, B46)"
+   ],
+   "note": "Vicuna-7B-v1.5-16k (frozen); peak GPU memory 30.2 GB (sampled); torch 2.1.0+cu118, CUDA 11.8; GPU-h under-counts seed 3 (eval split across the B56 host crash)"
+  },
+  {
+   "method": "LLaGA",
+   "dataset": "amazonvideo",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     54.99891923911622,
+     3.0644653286675965
+    ],
+    "auroc": [
+     66.70918771104516,
+     0.31494531618689975
+    ],
+    "auprc": [
+     18.400397376773935,
+     0.22626141816768316
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 1.47,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/llaga/amazonvideo/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "DeBERTa-v3 node features instead of the paper's SimTeG/SBERT (LLaGA accepts any; B45)",
+    "scored by yes/no first-token logits (official eval_pretrain_logit.py) with our question prompt (B45, B46)"
+   ],
+   "note": "Vicuna-7B-v1.5-16k (frozen); peak GPU memory 30.2 GB (sampled); torch 2.1.0+cu118, CUDA 11.8"
+  },
+  {
+   "method": "LLaGA",
+   "dataset": "instagram",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     51.82237277934553,
+     1.629645862667821
+    ],
+    "auroc": [
+     55.542270806144565,
+     2.626655986616391
+    ],
+    "auprc": [
+     11.544161588921055,
+     0.7660951952478695
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 0.61,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/llaga/instagram/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "DeBERTa-v3 node features instead of the paper's SimTeG/SBERT (LLaGA accepts any; B45)",
+    "scored by yes/no first-token logits (official eval_pretrain_logit.py) with our question prompt (B45, B46)",
+    "seed 2: 35 of 7,152 rows overflowed to NaN in the official fp16 eval and were re-scored in bf16 (B55)"
+   ],
+   "note": "Vicuna-7B-v1.5-16k (frozen); peak GPU memory 29.9 GB (sampled); torch 2.1.0+cu118, CUDA 11.8"
+  },
+  {
+   "method": "LLaGA",
+   "dataset": "reddit",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     56.945008810439674,
+     0.9455831738247045
+    ],
+    "auroc": [
+     65.93364952271477,
+     0.7249390806514283
+    ],
+    "auprc": [
+     18.09065085797218,
+     1.3599982573731386
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 1.58,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/llaga/reddit/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "DeBERTa-v3 node features instead of the paper's SimTeG/SBERT (LLaGA accepts any; B45)",
+    "scored by yes/no first-token logits (official eval_pretrain_logit.py) with our question prompt (B45, B46)"
+   ],
+   "note": "Vicuna-7B-v1.5-16k (frozen); peak GPU memory 30.0 GB (sampled); torch 2.1.0+cu118, CUDA 11.8"
+  },
+  {
+   "method": "LLaGA",
+   "dataset": "amazon_musical",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     60.739232632459775,
+     0.49007677611690775
+    ],
+    "auroc": [
+     69.88443192977101,
+     1.7297615947460203
+    ],
+    "auprc": [
+     25.452723921114913,
+     1.742396885966801
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 1.6,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/llaga/amazon_musical/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "DeBERTa-v3 node features instead of the paper's SimTeG/SBERT (LLaGA accepts any; B45)",
+    "scored by yes/no first-token logits (official eval_pretrain_logit.py) with our question prompt (B45, B46)"
+   ],
+   "note": "Vicuna-7B-v1.5-16k (frozen); peak GPU memory 30.3 GB (sampled); torch 2.1.0+cu118, CUDA 11.8"
+  },
+  {
+   "method": "GraphAdapter",
+   "dataset": "yelpchi",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     61.01333848947327,
+     0.21323093687250083
+    ],
+    "auroc": [
+     72.2850625099454,
+     0.20218045738048626
+    ],
+    "auprc": [
+     29.234448515532165,
+     0.4455760933352482
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 6.79,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/graphadapter/yelpchi/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "node texts capped at 1,024 Llama-2 tokens (user, B50)",
+    "torch 1.13.1 instead of 1.10.2 (env, B48)",
+    "fine-tune scores taken at the best-validation-AUROC epoch; pre-train checkpoint epoch 14 (B50, B65)",
+    "batches without tokens skipped (empty texts; B61, B63; affects Amazon Instruments and Instagram)",
+    "token states split over disk and RAM (storage only, B62); added by the user after the B50 skip"
+   ],
+   "note": "Llama-2-13B (frozen); peak GPU memory 28.4 GB (sampled); torch 1.13.1+cu117, CUDA 11.7"
+  },
+  {
+   "method": "GraphAdapter",
+   "dataset": "amazonvideo",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     63.35191841646447,
+     0.7262799306340191
+    ],
+    "auroc": [
+     76.072137263802,
+     0.5173355241036882
+    ],
+    "auprc": [
+     30.081910756563765,
+     0.8633357561819641
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 2.71,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/graphadapter/amazonvideo/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "node texts capped at 1,024 Llama-2 tokens (user, B50)",
+    "torch 1.13.1 instead of 1.10.2 (env, B48)",
+    "fine-tune scores taken at the best-validation-AUROC epoch; pre-train checkpoint epoch 14 (B50, B65)",
+    "batches without tokens skipped (empty texts; B61, B63; affects Amazon Instruments and Instagram)"
+   ],
+   "note": "Llama-2-13B (frozen); peak GPU memory 28.4 GB (sampled); torch 1.13.1+cu117, CUDA 11.7"
+  },
+  {
+   "method": "GraphAdapter",
+   "dataset": "instagram",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     52.50501720377541,
+     1.4377177544499489
+    ],
+    "auroc": [
+     60.37736916464123,
+     0.9028839380254675
+    ],
+    "auprc": [
+     14.74374879175176,
+     1.2726027552389525
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 0.28,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/graphadapter/instagram/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "node texts capped at 1,024 Llama-2 tokens (user, B50)",
+    "torch 1.13.1 instead of 1.10.2 (env, B48)",
+    "fine-tune scores taken at the best-validation-AUROC epoch; pre-train checkpoint epoch 14 (B50, B65)",
+    "batches without tokens skipped (empty texts; B61, B63; affects Amazon Instruments and Instagram)"
+   ],
+   "note": "Llama-2-13B (frozen); peak GPU memory 28.2 GB (sampled); torch 1.13.1+cu117, CUDA 11.7"
+  },
+  {
+   "method": "GraphAdapter",
+   "dataset": "reddit",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     53.636052110655136,
+     0.23731361476703797
+    ],
+    "auroc": [
+     64.40673972510257,
+     0.5261870636772265
+    ],
+    "auprc": [
+     13.388671755249396,
+     0.27361575291963786
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 1.96,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/graphadapter/reddit/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "node texts capped at 1,024 Llama-2 tokens (user, B50)",
+    "torch 1.13.1 instead of 1.10.2 (env, B48)",
+    "fine-tune scores taken at the best-validation-AUROC epoch; pre-train checkpoint epoch 14 (B50, B65)",
+    "batches without tokens skipped (empty texts; B61, B63; affects Amazon Instruments and Instagram)"
+   ],
+   "note": "Llama-2-13B (frozen); peak GPU memory 74.1 GB (sampled); torch 1.13.1+cu117, CUDA 11.7"
+  },
+  {
+   "method": "GraphAdapter",
+   "dataset": "amazon_musical",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     84.71145381162776,
+     0.1721822038209769
+    ],
+    "auroc": [
+     96.3752003642554,
+     0.058324946563790996
+    ],
+    "auprc": [
+     78.84957362093019,
+     0.23730030830627677
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 2.65,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/graphadapter/amazon_musical/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "node texts capped at 1,024 Llama-2 tokens (user, B50)",
+    "torch 1.13.1 instead of 1.10.2 (env, B48)",
+    "fine-tune scores taken at the best-validation-AUROC epoch; pre-train checkpoint epoch 14 (B50, B65)",
+    "batches without tokens skipped (empty texts; B61, B63; affects Amazon Instruments and Instagram)"
+   ],
+   "note": "Llama-2-13B (frozen); peak GPU memory 67.5 GB (sampled); torch 1.13.1+cu117, CUDA 11.7"
+  },
+  {
+   "method": "GraphText",
+   "dataset": "yelpchi",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "skipped (user, B53): ~25-30 GPU-h would not fit the 1-day deadline"
+  },
+  {
+   "method": "GraphText",
+   "dataset": "amazonvideo",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "skipped (user, B53): ~25-30 GPU-h would not fit the 1-day deadline"
+  },
+  {
+   "method": "GraphText",
+   "dataset": "instagram",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "skipped (user, B53): ~25-30 GPU-h would not fit the 1-day deadline"
+  },
+  {
+   "method": "GraphText",
+   "dataset": "reddit",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "skipped (user, B53): ~25-30 GPU-h would not fit the 1-day deadline"
+  },
+  {
+   "method": "GraphText",
+   "dataset": "amazon_musical",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "skipped (user, B53): ~25-30 GPU-h would not fit the 1-day deadline"
+  },
+  {
+   "method": "Ours (PMP)",
+   "dataset": "yelpchi",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     71.78172087104433,
+     0.2167845217058961
+    ],
+    "auroc": [
+     85.33593943216698,
+     0.30521611115884684
+    ],
+    "auprc": [
+     56.95459706099215,
+     0.6355371799285745
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 10.1,
+   "mean_prompt_tokens": 267.9,
+   "source": "experiments/gnn/runs/compare/baselines.json (yelpchi, PMP-cat; raw runs in experiments/gnn/runs/results/raw)",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": "Exp1 stage-1 arm (K=1, neighbours by cosine on the GNN embeddings); GPU-h = the Exp1 collector's per-arm figure (pro-rated summaries + GNN grid + 5 seeds), same for every arm"
+  },
+  {
+   "method": "Ours (PMP)",
+   "dataset": "amazonvideo",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     64.87905778096425,
+     1.5319812176789471
+    ],
+    "auroc": [
+     76.12476302631863,
+     0.18821225053290383
+    ],
+    "auprc": [
+     34.613844384243,
+     0.763376462220626
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 8.25,
+   "mean_prompt_tokens": 222.2,
+   "source": "experiments/gnn/runs/compare/baselines.json (amazonvideo, PMP-cat; raw runs in experiments/gnn/runs/results/raw)",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": "Exp1 stage-1 arm (K=1, neighbours by cosine on the GNN embeddings); GPU-h = the Exp1 collector's per-arm figure (pro-rated summaries + GNN grid + 5 seeds), same for every arm"
+  },
+  {
+   "method": "Ours (PMP)",
+   "dataset": "instagram",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     51.9,
+     0.72
+    ],
+    "auroc": [
+     58.57,
+     1.14
+    ],
+    "auprc": [
+     13.65,
+     0.75
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "A100-SXM4-80GB (stage 1)"
+   ],
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": "experiments/gnn/runs/compare/earlier_arms.json (from experiments/gnn/2026-11-15-exp1-reddit-report.md)",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": "PMP-L1; per-run files are not on this instance (means/stds from the report)"
+  },
+  {
+   "method": "Ours (PMP)",
+   "dataset": "reddit",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     53.62,
+     2.77
+    ],
+    "auroc": [
+     64.32,
+     1.8
+    ],
+    "auprc": [
+     14.56,
+     0.94
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "A100-SXM4-80GB (stage 1)"
+   ],
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": "experiments/gnn/runs/compare/earlier_arms.json (from experiments/gnn/2026-11-15-exp1-reddit-report.md)",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": "PMP-L1; per-run files are not on this instance (means/stds from the report)"
+  },
+  {
+   "method": "Ours (PMP)",
+   "dataset": "amazon_musical",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     88.61874175704352,
+     1.117295232586508
+    ],
+    "auroc": [
+     97.89337659659016,
+     0.09980877523906957
+    ],
+    "auprc": [
+     88.02497692442384,
+     0.3590571388269201
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 24.07,
+   "mean_prompt_tokens": 628.1,
+   "source": "experiments/gnn/runs/results/raw/amazon_musical_seed*_2e15658e40/",
+   "origin": "new (Phase 5)",
+   "deviations": [],
+   "note": "PMP-cat depth 2; rescored from predictions.csv with our_pipeline.evaluate: identical"
+  },
+  {
+   "method": "Ours (BWGNN)",
+   "dataset": "yelpchi",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     71.43843520806047,
+     1.1479298454643976
+    ],
+    "auroc": [
+     84.6668443261752,
+     1.6659195948810643
+    ],
+    "auprc": [
+     56.00407450364086,
+     2.684824947024966
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 10.1,
+   "mean_prompt_tokens": 268.0,
+   "source": "experiments/gnn/runs/compare/baselines.json (yelpchi, BWGNN; raw runs in experiments/gnn/runs/results/raw)",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": "Exp1 stage-1 arm (K=1, neighbours by cosine on the GNN embeddings); GPU-h = the Exp1 collector's per-arm figure (pro-rated summaries + GNN grid + 5 seeds), same for every arm"
+  },
+  {
+   "method": "Ours (BWGNN)",
+   "dataset": "amazonvideo",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     65.6035892203145,
+     0.5518074288472434
+    ],
+    "auroc": [
+     75.7059427665418,
+     0.5580552926087512
+    ],
+    "auprc": [
+     33.387546414460466,
+     0.568660309165758
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 8.25,
+   "mean_prompt_tokens": 222.0,
+   "source": "experiments/gnn/runs/compare/baselines.json (amazonvideo, BWGNN; raw runs in experiments/gnn/runs/results/raw)",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": "Exp1 stage-1 arm (K=1, neighbours by cosine on the GNN embeddings); GPU-h = the Exp1 collector's per-arm figure (pro-rated summaries + GNN grid + 5 seeds), same for every arm"
+  },
+  {
+   "method": "Ours (BWGNN)",
+   "dataset": "instagram",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     51.88,
+     2.66
+    ],
+    "auroc": [
+     59.04,
+     0.68
+    ],
+    "auprc": [
+     14.01,
+     0.88
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "A100-SXM4-80GB (stage 1)"
+   ],
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": "experiments/gnn/runs/compare/earlier_arms.json (from experiments/gnn/2026-11-15-exp1-reddit-report.md)",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": "BWGNN-C1; per-run files are not on this instance (means/stds from the report)"
+  },
+  {
+   "method": "Ours (BWGNN)",
+   "dataset": "reddit",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     54.31,
+     1.58
+    ],
+    "auroc": [
+     65.82,
+     1.33
+    ],
+    "auprc": [
+     15.2,
+     0.74
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "A100-SXM4-80GB (stage 1)"
+   ],
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": "experiments/gnn/runs/compare/earlier_arms.json (from experiments/gnn/2026-11-15-exp1-reddit-report.md)",
+   "origin": "already filled (not rerun)",
+   "deviations": [],
+   "note": "BWGNN-C1; per-run files are not on this instance (means/stds from the report)"
+  },
+  {
+   "method": "Ours (BWGNN)",
+   "dataset": "amazon_musical",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     87.99454573584696,
+     0.5718509512190513
+    ],
+    "auroc": [
+     97.39876064951962,
+     0.20407895061689743
+    ],
+    "auprc": [
+     84.16193848324781,
+     1.0098157203973863
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 22.34,
+   "mean_prompt_tokens": 628.5,
+   "source": "experiments/gnn/runs/results/raw/amazon_musical_seed*_09884e82c7/",
+   "origin": "new (Phase 5)",
+   "deviations": [],
+   "note": "BWGNN C1; rescored from predictions.csv with our_pipeline.evaluate: identical"
+  }
+ ],
+ "phase1_consistency": [
+  {
+   "dataset": "yelpchi",
+   "model": "pmp",
+   "phase1a_ours_deberta": {
+    "macro_f1": [
+     55.35544091656684,
+     8.216816700831696
+    ],
+    "auroc": [
+     69.02088863624599,
+     6.13687009825852
+    ],
+    "auprc": [
+     22.155850619073366,
+     3.5098300392497688
+    ]
+   },
+   "phase1b_flag_text_minilm": {
+    "macro_f1": [
+     56.37634725226497,
+     0.818539713877768
+    ],
+    "auroc": [
+     66.12170046990302,
+     0.3943804549404636
+    ],
+    "auprc": [
+     21.576070822836986,
+     0.4180929131821055
+    ]
+   },
+   "runs": 25
+  },
+  {
+   "dataset": "yelpchi",
+   "model": "bwgnn",
+   "phase1a_ours_deberta": {
+    "macro_f1": [
+     62.40821028558108,
+     0.7073490042584814
+    ],
+    "auroc": [
+     70.44724145269241,
+     0.9301970017265998
+    ],
+    "auprc": [
+     31.27795136759106,
+     1.1555164166828276
+    ]
+   },
+   "phase1b_flag_text_minilm": {
+    "macro_f1": [
+     56.20791612918542,
+     0.6571683664877151
+    ],
+    "auroc": [
+     65.82876253122622,
+     0.24877291637213944
+    ],
+    "auprc": [
+     21.460061618762595,
+     0.19413863859558134
+    ]
+   },
+   "runs": 25
+  },
+  {
+   "dataset": "amazonvideo",
+   "model": "pmp",
+   "phase1a_ours_deberta": {
+    "macro_f1": [
+     52.69696105763318,
+     3.900220180257671
+    ],
+    "auroc": [
+     68.48849139364579,
+     2.6915738816596235
+    ],
+    "auprc": [
+     20.899001500201706,
+     1.4197627923394458
+    ]
+   },
+   "phase1b_flag_text_minilm": {
+    "macro_f1": [
+     57.918433173006925,
+     0.9326674440383063
+    ],
+    "auroc": [
+     68.65098090893308,
+     0.7224968562045828
+    ],
+    "auprc": [
+     22.105673906965226,
+     0.7042425147322977
+    ]
+   },
+   "runs": 25
+  },
+  {
+   "dataset": "amazonvideo",
+   "model": "bwgnn",
+   "phase1a_ours_deberta": {
+    "macro_f1": [
+     60.61286535882744,
+     0.5178009320423098
+    ],
+    "auroc": [
+     70.81485130359056,
+     0.7156979782209929
+    ],
+    "auprc": [
+     26.540098991860503,
+     0.9827362380802808
+    ]
+   },
+   "phase1b_flag_text_minilm": {
+    "macro_f1": [
+     57.07482605254053,
+     0.6262212889754735
+    ],
+    "auroc": [
+     66.11713768563084,
+     0.9594134953667821
+    ],
+    "auprc": [
+     20.9544131691696,
+     1.015539141149255
+    ]
+   },
+   "runs": 25
+  }
+ ]
+}

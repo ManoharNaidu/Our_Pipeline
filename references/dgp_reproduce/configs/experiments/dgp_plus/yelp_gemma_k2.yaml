@@ -1,0 +1,7 @@
+# Phase 4 step 1: Gemma-2-9B-it writer on YelpChi, K = 2, original prompt (arm G0 settings).
+# Same overlay as AmazonVideo G0 (gemma_swap/_gemma.yaml); only the dataset differs.
+defaults:
+  - configs/experiments/dgp_yelp.yaml
+  - configs/experiments/gemma_swap/_gemma.yaml
+experiment: dgpplus_yelpchi_k2
+variant: DGP+ YelpChi K=2 Gemma writer

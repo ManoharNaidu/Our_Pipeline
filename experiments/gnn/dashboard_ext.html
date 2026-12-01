@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GNN Swap Runs</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --ink: #1b1f24; --muted: #637081; --line: #e3e7ec; --soft: #eef1f5;
+  --accent: #2f6fde; --ok: #1f9d55; --warn: #c27c0e; --bad: #d13b3b; --run: #2f6fde;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1216; --panel: #171b21; --ink: #e6e9ee; --muted: #8d98a7; --line: #262c35; --soft: #1e242c;
+          --accent: #6ea0ff; --ok: #3cc47c; --warn: #e0a43a; --bad: #f06767; --run: #6ea0ff; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 20px 16px 48px; }
+header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 16px; }
+h1 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 28px 0 10px; font-weight: 600; }
+.sub { color: var(--muted); font-size: 13px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--soft); }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.s-done { color: var(--ok); } .s-running { color: var(--run); } .s-failed { color: var(--bad); } .s-waiting { color: var(--muted); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.overview { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 12px; }
+.kpi .v { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.kpi .l { color: var(--muted); font-size: 12px; }
+.bar { height: 8px; background: var(--soft); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .6s; }
+.bar.ok > i { background: var(--ok); }
+.gpus { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.gpu .top { display: flex; justify-content: space-between; font-weight: 600; }
+.gpu .job { font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 4px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gpu .row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+.arm b { display: block; } .arm span { color: var(--muted); font-size: 12px; }
+.stage { min-width: 130px; } .stage .t { font-size: 12px; color: var(--muted); margin-top: 3px; white-space: nowrap; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.dot.done { background: var(--ok); } .dot.running { background: var(--run); box-shadow: 0 0 0 3px color-mix(in srgb, var(--run) 25%, transparent); }
+.dot.failed { background: var(--bad); }
+.seeds { display: flex; gap: 4px; }
+.seed { width: 30px; height: 26px; border-radius: 5px; background: var(--soft); position: relative; overflow: hidden; font-size: 11px;
+        display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.seed i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--run); }
+.seed.done { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); font-weight: 600; }
+.seed.running { color: var(--run); font-weight: 600; outline: 1px solid var(--run); }
+.seed.failed { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); }
+.res { white-space: nowrap; } .res .d { font-size: 12px; }
+.pos { color: var(--ok); } .neg { color: var(--bad); } .muted { color: var(--muted); }
+.dsrow td { background: var(--soft); font-weight: 600; font-size: 13px; }
+.jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+pre { margin: 6px 0 0; font: 11.5px/1.4 var(--mono); color: var(--muted); white-space: pre-wrap; word-break: break-all; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ev { font-family: var(--mono); font-size: 12px; } .ev td { padding: 5px 8px; }
+details summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+.picked { font-weight: 650; }
+.err { color: var(--bad); }
+.warnc { color: var(--warn); } .okc { color: var(--ok); }
+.tag { font-size: 11px; font-weight: 600; margin-left: 6px; padding: 1px 6px; border-radius: 9px; border: 1px solid currentColor; }
+.gpu.idle, .gpu.underused { border-color: var(--warn); }
+.costgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 12px; }
+.chart h3 { font-size: 13px; margin: 0 0 2px; } .chart .cap { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+svg.bars text { font: 11.5px system-ui, sans-serif; fill: var(--ink); } svg.bars .lbl { fill: var(--muted); }
+svg.bars rect.hit { fill: transparent; } svg.bars g:hover rect.seg { opacity: .85; }
+:root { --c-gen: #2a78d6; --c-gnn: #1baf7a; --c-train: #eb6834; --c-tok: #2a78d6; }
+@media (prefers-color-scheme: dark) { :root { --c-gen: #3987e5; --c-gnn: #199e70; --c-train: #d95926; --c-tok: #3987e5; } }
+@media (max-width: 900px) { .overview { grid-template-columns: 1fr 1fr; } .overview .main { grid-column: 1 / -1; } .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>GNN swap · YelpChi &amp; AmazonVideo</h1>
+      <div class="sub">Neighbours chosen by cosine on PMP / BWGNN embeddings · 12 arms × 5 seeds · Gemma-2-9B · baselines: published DGP and FLAG (reproduced)</div>
+    </div>
+    <div class="sub" id="stamp">loading…</div>
+  </header>
+
+  <div class="overview" id="overview"></div>
+
+  <h2>GPUs</h2>
+  <div class="gpus" id="gpus"></div>
+
+  <h2>Arms</h2>
+  <div class="panel scroll"><table id="arms"></table></div>
+
+  <h2>Against DGP reproduced and FLAG reproduced</h2>
+  <div class="panel scroll"><table id="baselines"></table>
+    <div class="muted" style="font-size:12px;margin-top:8px" id="baselines-note"></div></div>
+
+  <h2>Cost: tokens and time (GNN-swap arms, DGP reproduced, best FLAG)</h2>
+  <div class="legend"><span><i style="background:var(--c-gen)"></i>LLM generation (summaries / FLAG text)</span>
+    <span><i style="background:var(--c-gnn)"></i>GNN (embedding grid / FLAG GNN runs)</span>
+    <span><i style="background:var(--c-train)"></i>Classifier training + eval (5 seeds)</span></div>
+  <div class="costgrid" id="costcharts"></div>
+  <div class="panel scroll" style="margin-top:12px"><table id="costtable"></table>
+    <div class="muted" style="font-size:12px;margin-top:8px" id="costnote"></div></div>
+
+  <h2>Running now</h2>
+  <div class="jobs" id="running"></div>
+  <div id="failed"></div>
+
+  <div class="two">
+    <div>
+      <h2>Recent events</h2>
+      <div class="panel scroll"><table class="ev" id="events"></table></div>
+    </div>
+    <div>
+      <h2>GNN variants (validation AUROC picks the depth)</h2>
+      <div class="panel scroll"><table id="gnn"></table></div>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const pct = (a, b) => b ? Math.min(100, 100 * a / b) : 0;
+const f1 = x => x == null ? "–" : Number(x).toFixed(2);
+function dur(s) {
+  if (s == null || !isFinite(s)) return "–";
+  s = Math.max(0, Math.round(s));
+  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+  return h ? `${h}h ${String(m).padStart(2, "0")}m` : m ? `${m}m ${String(s % 60).padStart(2, "0")}s` : `${s}s`;
+}
+const pill = st => `<span class="pill s-${st}">${st}</span>`;
+
+function stageCell(s) {
+  if (s.needed == null) return `<div class="stage"><span class="dot ${s.state}"></span><div class="t">${s.shards_done}/${s.shards} shards · waiting for trims</div></div>`;
+  const p = pct(s.done, s.needed);
+  const extra = s.state === "running" ? (s.per_min ? ` · ${Math.round(s.per_min)}/min · ETA ${dur(s.eta_s)}` : " · measuring rate")
+              : s.state === "done" ? "" : ` · ${s.shards_done}/${s.shards} shards`;
+  return `<div class="stage"><div class="bar ${s.state === "done" ? "ok" : ""}"><i style="width:${p}%"></i></div>
+          <div class="t">${s.done.toLocaleString()} / ${s.needed.toLocaleString()} (${p.toFixed(0)}%)${extra}</div></div>`;
+}
+
+function seedsCell(seeds) {
+  return `<div class="seeds">${seeds.map(s => {
+    const tip = s.state === "done" ? `seed ${s.seed}: test AUROC ${f1(s.test.auroc)}, best epoch ${s.best_epoch}`
+              : s.state === "running" ? `seed ${s.seed}: epoch ${s.epoch}/${s.max_epochs} on GPU ${s.gpu}, ${dur(s.elapsed_s)}, about ${dur(s.eta_s)} left; val AUROC ${s.val_auroc.join(", ")}`
+              : `seed ${s.seed}: ${s.state}${s.eta_s != null ? ", expected done in " + dur(s.eta_s) : ""}`;
+    const label = s.state === "running" ? `${s.epoch}/${s.max_epochs}` : `s${s.seed}`;
+    const bar = s.state === "running" ? `<i style="width:${pct(s.epoch, s.max_epochs)}%"></i>` : "";
+    return `<div class="seed ${s.state}" title="${esc(tip)}">${label}${bar}</div>`;
+  }).join("")}</div>`;
+}
+
+function resultCell(a, ref) {
+  if (!a.result) return `<span class="muted">–</span>`;
+  const r = a.result.auroc, d = a.delta ? a.delta.auroc : null;
+  const dcls = d == null ? "muted" : d > 0 ? "pos" : d < 0 ? "neg" : "muted";
+  return `<div class="res">${f1(r[0])} <span class="muted">± ${f1(r[1])}</span>
+          <div class="d ${dcls}">${d == null ? "" : (d > 0 ? "+" : "") + f1(d) + " vs DGP"}${holmTag(a, "auroc")} <span class="muted">· ${a.n_seeds}/5 seeds</span></div>
+          <div class="d muted">${(() => { const f = bestFlag(window.__st, a.dataset); return f ? sgn(r[0] - f.auroc.auroc[0]) + " vs best FLAG" + (f.same ? "" : " (other graph)") : ""; })()}</div></div>`;
+}
+
+const METRIC_LABEL = {macro_f1: "Macro-F1", auroc: "AUROC", auprc: "AUPRC"};
+function holmTag(a, m) {
+  const t = a.tests && a.tests[m];
+  if (!t) return "";
+  return t.holm < 0.05 ? ` <span class="tag okc" title="Holm ${t.holm.toFixed(4)}, 95% CI [${f1(t.ci95[0])}, ${f1(t.ci95[1])}]">Holm ${t.holm < 0.001 ? "&lt;0.001" : t.holm.toFixed(3)}</span>`
+                       : ` <span class="tag muted" title="95% CI [${f1(t.ci95[0])}, ${f1(t.ci95[1])}]">n.s.</span>`;
+}
+
+function bestFlag(st, ds) {            // best FLAG cell of the dataset: variant × sampler × backbone, picked on test
+  const fl = st.flag[ds];
+  const b = fl && fl.best;
+  return b ? {auroc: b.best_auroc, f1: b.best_macro_f1, val: b.val_selected, same: fl.same_graph} : null;
+}
+const sgn = d => (d > 0 ? "+" : "") + f1(d);
+const cls = d => d == null ? "muted" : d > 0 ? "pos" : d < 0 ? "neg" : "muted";
+
+function flagDelta(st, ds, auroc, macro) {
+  const f = bestFlag(st, ds);
+  if (!f || auroc == null) return `<span class="muted">–</span>`;
+  const da = auroc - f.auroc.auroc[0], dm = macro == null ? null : macro - f.f1.macro_f1[0];
+  const c = d => f.same ? cls(d) : "muted";
+  return `AUROC <span class="${c(da)}">${sgn(da)}</span>${dm == null ? "" : ` · Macro-F1 <span class="${c(dm)}">${sgn(dm)}</span>`}${f.same ? "" : ` <span class="muted">· different graph, not comparable</span>`}`;
+}
+
+function baselines(st) {
+  let rows = `<tr><th>Method</th><th>Seeds</th>${Object.values(METRIC_LABEL).map(l => `<th>${l}</th>`).join("")}<th>Δ AUROC vs DGP (95% CI · Holm)</th><th>Δ vs best FLAG</th></tr>`;
+  const live = [...new Set(st.arms.map(a => a.dataset))];
+  const earlier = [...new Set((st.earlier || []).map(e => e.dataset))].filter(d => !live.includes(d));
+  for (const ds of [...live, ...earlier]) {
+    const ref = st.reference[ds] || {}, fl = st.flag[ds] || {rows: []};
+    rows += `<tr class="dsrow"><td colspan="7">${esc(ds)} <span class="muted" style="font-weight:400">· ${fl.same_graph ? "FLAG uses the same graph and split" : "FLAG uses a different graph and split"}${earlier.includes(ds) ? " · arms finished 2026-11-15 (means from the report, no paired test)" : ""}</span></td></tr>`;
+    rows += `<tr><td class="arm"><b>DGP reproduced</b><span>Qwen3-8B · K=2 · same graph and split</span></td><td>5</td>
+      ${Object.keys(METRIC_LABEL).map(m => `<td>${ref[m] ? f1(ref[m][0]) + ` <span class="muted">± ${f1(ref[m][1])}</span>` : "–"}</td>`).join("")}<td class="muted">reference</td><td>${flagDelta(st, ds, ref.auroc && ref.auroc[0], ref.macro_f1 && ref.macro_f1[0])}</td></tr>`;
+    const bf = bestFlag(st, ds);
+    if (bf) {
+      const seen = new Set();
+      for (const [what, c] of [["best AUROC", bf.auroc], ["best Macro-F1", bf.f1]]) {
+        if (seen.has(c.label)) continue; seen.add(c.label);
+        rows += `<tr class="${bf.same ? "" : "muted"}"><td class="arm"><b>Best FLAG (${what})</b><span>${esc(c.label)} · ${bf.same ? "same graph" : "different graph and split: not comparable"}</span></td><td>${c.runs}</td>
+          <td>${f1(c.macro_f1[0])} <span class="muted">± ${f1(c.macro_f1[1])}</span></td><td>${f1(c.auroc[0])} <span class="muted">± ${f1(c.auroc[1])}</span></td><td>n/a</td>
+          <td>${ref.auroc ? `<span class="${bf.same ? cls(c.auroc[0] - ref.auroc[0]) : "muted"}">${sgn(c.auroc[0] - ref.auroc[0])}</span> <span class="muted">(FLAG − DGP)</span>` : "–"}</td><td class="muted">reference</td></tr>`;
+      }
+    }
+    for (const r of fl.rows) {
+      rows += `<tr class="${fl.same_graph ? "" : "muted"}"><td class="arm"><b>${esc(r.label)}</b><span>mean of ${r.backbones} GNNs · ${fl.same_graph ? "same graph" : "different graph and split: not comparable"}</span></td><td>25 each</td>
+        <td>${f1(r.macro_f1[0])}</td><td>${f1(r.auroc[0])} <span class="muted">(best ${esc(r.best[0])} ${f1(r.best[1])})</span></td><td>n/a</td>
+        <td>${ref.auroc ? `<span class="${fl.same_graph ? cls(r.auroc[0] - ref.auroc[0]) : "muted"}">${sgn(r.auroc[0] - ref.auroc[0])}</span> <span class="muted">(FLAG − DGP)</span>` : "–"}</td><td class="muted">FLAG</td></tr>`;
+    }
+    for (const a of st.arms.filter(a => a.dataset === ds && a.result)) {
+      const t = a.tests && a.tests.auroc;
+      const d = a.delta ? a.delta.auroc : null;
+      rows += `<tr><td class="arm"><b>${esc(a.family)}</b><span>${esc(a.features)} · ${esc(a.depth_label)}</span></td><td>${a.n_seeds}/5</td>
+        ${Object.keys(METRIC_LABEL).map(m => `<td>${f1(a.result[m][0])} <span class="muted">± ${f1(a.result[m][1])}</span>${holmTag(a, m)}</td>`).join("")}
+        <td class="${cls(d)}">${d == null ? "–" : sgn(d)}${t ? ` <span class="muted">[${f1(t.ci95[0])}, ${f1(t.ci95[1])}] · ${t.holm.toFixed(4)}</span>` : a.n_seeds < 5 ? ` <span class="muted">· tested at 5/5 seeds</span>` : ` <span class="muted">· rerun compare_baselines.py</span>`}</td>
+        <td>${flagDelta(st, ds, a.result.auroc[0], a.result.macro_f1[0])}</td></tr>`;
+    }
+    for (const e of (st.earlier || []).filter(e => e.dataset === ds)) {
+      const d = ref.auroc ? e.auroc[0] - ref.auroc[0] : null;
+      rows += `<tr><td class="arm"><b>${esc(e.name)}</b><span>${esc(e.features)}</span></td><td>${e.seeds}/5</td>
+        ${Object.keys(METRIC_LABEL).map(m => `<td>${f1(e[m][0])} <span class="muted">± ${f1(e[m][1])}</span></td>`).join("")}
+        <td class="${cls(d)}">${d == null ? "–" : sgn(d)} <span class="muted">· mean difference only</span></td><td>${flagDelta(st, ds, e.auroc[0], e.macro_f1[0])}</td></tr>`;
+    }
+  }
+  $("baselines").innerHTML = rows;
+  $("baselines-note").innerHTML = `Test %, mean ± population std over finished seeds. Baselines are the published methods, as reproduced: DGP (HF DGP_Reproduce, same graphs, splits and test nodes; paired tests)
+    and FLAG (HF FLAG_Reproduce, 25 runs per GNN backbone; no AUPRC; context only, no test). Δ vs DGP = arm − DGP over paired seeds; Holm tags: paired t over seeds,
+    Holm over all tests against DGP in <code>${esc(st.tests_file || "no compare file yet")}</code>; hover for the paired-bootstrap 95% CI.
+    Best FLAG = the best of every FLAG variant (zero-shot, fine-tuned, + features) × sampler (cosine, FLAG-MD) × 7 GNN backbones, each the mean of its 25 runs, picked on test
+    (the strongest FLAG number); the validation-chosen cell is in the compare report. Δ vs best FLAG: AUROC against the best-AUROC cell, Macro-F1 against the best-Macro-F1 cell.
+    The FLAG 7-GNN mean rows are context. FLAG YelpChi / AmazonVideo use other graphs (45,954 / 6,241 nodes) than these arms (67,395 / 37,126), so those Δ are greyed out and not comparable.`;
+}
+
+
+// ---- cost panel ----
+const SEGS = [["generation_h", "LLM generation", "--c-gen"], ["gnn_h", "GNN", "--c-gnn"], ["training_h", "Classifier training + eval", "--c-train"]];
+const fmtH = h => h == null ? "–" : h < 0.1 ? (h * 60).toFixed(1) + " min" : h.toFixed(h < 10 ? 2 : 1) + " h";
+const fmtN = n => n == null ? "–" : n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : n >= 1e3 ? (n / 1e3).toFixed(1) + "k" : String(Math.round(n));
+
+function hbars(rows, opts) {
+  // rows: [{label, sub, segs:[{v,color,name,note}], total, totalLabel}]; one shared x scale from 0.
+  // Each row: label line, then the bar on its own line (no text under the bars).
+  const W = 400, R = 78, rowH = 38, barH = 12, top = 2;
+  const max = Math.max(1e-9, ...rows.map(r => r.total || 0));
+  const x = v => (W - R) * v / max;
+  let g = "";
+  rows.forEach((r, i) => {
+    const y = top + i * rowH, by = y + 18;
+    let cx = 0, segs = "";
+    const parts = r.segs.filter(sg => sg.v > 0);
+    parts.forEach((sg, k) => {
+      const last = k === parts.length - 1;
+      const w = Math.max(1.5, x(sg.v) - (last ? 0 : 2));          // 2px surface gap between segments
+      segs += last && w > 4 ? `<path class="seg" fill="var(${sg.color})" d="M${cx},${by} h${w - 4} a4,4 0 0 1 4,4 v${barH - 8} a4,4 0 0 1 -4,4 h-${w - 4} z"/>`
+                            : `<rect class="seg" x="${cx}" y="${by}" width="${w}" height="${barH}" fill="var(${sg.color})"/>`;
+      cx += x(sg.v);
+    });
+    const tip = r.segs.map(sg => `${sg.name}: ${opts.fmt(sg.v)}${sg.note ? " (" + sg.note + ")" : ""}`).join("\n");
+    g += `<g><title>${esc(r.label + (r.sub ? " · " + r.sub : "") + "\n" + tip + "\nTotal: " + (r.totalLabel ?? opts.fmt(r.total)))}</title>
+      <rect class="hit" x="0" y="${y}" width="${W}" height="${rowH}"/>
+      <text x="0" y="${y + 12}"><tspan font-weight="600">${esc(r.label)}</tspan><tspan class="lbl" dx="6" style="font-size:10.5px">${esc(r.sub || "")}</tspan></text>
+      ${segs}<text x="${cx + 6}" y="${by + 10}">${esc(r.totalLabel ?? opts.fmt(r.total))}</text></g>`;
+  });
+  return `<svg class="bars" viewBox="0 0 ${W} ${top + rows.length * rowH}" width="100%" role="img" aria-label="${esc(opts.aria)}">${g}</svg>`;
+}
+
+function costs(st) {
+  const c = st.costs;
+  if (!c) { $("costcharts").innerHTML = `<div class="panel muted">No costs.json yet: run experiments/gnn/collect_costs.py</div>`; return; }
+  const dss = ["yelpchi", "amazonvideo", "instagram", "reddit"];
+  let charts = "", table = `<tr><th>Dataset</th><th>Framework</th><th>LLM · engine</th><th>Generation requests</th><th>Generated tokens</th>
+    <th>Classifier prompt tokens / node</th><th>Generation (GPU)</th><th>GNN</th><th>Training + eval / seed</th><th>Total for one result</th></tr>`;
+  for (const ds of dss) {
+    const t = c.totals[ds] || {}, o = c.gnn_swap[ds], d = c.dgp[ds], f = c.flag[ds];
+    const fgen = f && f.generation[f.best_cell.sampler];
+    const fw = [];
+    if (t.gnn_swap_arm) fw.push({label: "GNN-swap arm", sub: `Gemma-2-9B · HF generate · mean of ${Object.keys(o.per_arm).length} arms`, t: t.gnn_swap_arm,
+        gen: o.generation, prompt: o.classifier.prompt_tokens_mean, per: o.classifier.runtime_seconds_per_seed, gnnh: t.gnn_swap_arm.gnn_h, llm: "Gemma-2-9B · HF"});
+    if (t.dgp) fw.push({label: "DGP reproduced", sub: "Qwen3-8B · HF generate" + (t.dgp.generation_kind === "estimated" ? " · generation estimated" : t.dgp.generation_kind === "not recorded" ? " · generation not recorded" : ""),
+        t: t.dgp, gen: d.generation, prompt: d.classifier.prompt_tokens_mean, per: d.classifier.runtime_seconds_per_seed, gnnh: null, llm: "Qwen3-8B · HF"});
+    if (t.flag_best) fw.push({label: "Best FLAG", sub: (f.best_cell.label || "") + " · vLLM" + (t.flag_best.gnn_device === "CPU" ? " · GNN on CPU" : ""),
+        t: {generation_h: t.flag_best.generation_h, gnn_h: t.flag_best.training_h, training_h: 0}, gen: fgen, prompt: null,
+        per: null, gnnh: t.flag_best.training_h, llm: "Gemma-2-9B · vLLM", flagRuns: f.best_cell.runs, flagPer: f.best_cell.gnn_seconds_per_run});
+    const rowsH = fw.map(x => {
+      const segs = SEGS.map(([k, name, color]) => ({key: k, name, color, v: x.t[k] || 0,
+        note: k === "generation_h" && x.t.generation_kind === "estimated" ? "estimated" : k === "gnn_h" && x.label === "Best FLAG" ? `${x.flagRuns} runs` : ""}));
+      const total = segs.reduce((a, b) => a + b.v, 0);
+      const missing = x.t.generation_h == null;
+      return {label: x.label, sub: x.sub, segs, total, totalLabel: (missing ? "≥ " : "") + fmtH(total)};
+    });
+    const rowsT = fw.filter(x => x.gen).map(x => ({label: x.label, sub: x.sub, segs: [{name: "Generated tokens", color: "--c-tok", v: x.gen.generated_tokens}], total: x.gen.generated_tokens}));
+    charts += `<div class="panel chart"><h3>${esc(ds)}${f && !f.same_graph ? ` <span class="tag muted">FLAG on another graph</span>` : ""}</h3>
+      <div class="cap">Compute hours for one reported result (LLM frameworks: 5 seeds; FLAG: 25 runs)</div>
+      ${hbars(rowsH, {fmt: fmtH, aria: ds + " GPU-hours per framework"})}
+      <div class="cap" style="margin-top:10px">Generated LLM tokens (own tokenizer)</div>
+      ${rowsT.length ? hbars(rowsT, {fmt: fmtN, aria: ds + " generated tokens per framework"}) : `<div class="muted" style="font-size:12px">not recorded</div>`}</div>`;
+    for (const x of fw) {
+      const total = SEGS.reduce((a, [k]) => a + (x.t[k] || 0), 0);
+      table += `<tr><td>${esc(ds)}</td><td><b>${esc(x.label)}</b></td><td>${esc(x.llm)}</td><td>${fmtN(x.gen && x.gen.requests)}</td><td>${fmtN(x.gen && x.gen.generated_tokens)}</td>
+        <td>${x.prompt == null ? `<span class="muted">${x.label === "Best FLAG" ? "no LLM classifier" : "–"}</span>` : Math.round(x.prompt)}</td>
+        <td>${fmtH(x.t.generation_h)}${x.t.generation_kind === "estimated" ? ` <span class="muted">(est.)</span>` : ""}</td><td>${fmtH(x.gnnh)}</td>
+        <td>${x.per != null ? fmtH(x.per / 3600) : x.flagPer != null ? fmtH(x.flagPer / 3600) + ` <span class="muted">per GNN run</span>` : "–"}</td><td>${x.t.generation_h == null ? "≥ " : ""}${fmtH(total)}</td></tr>`;
+    }
+    if (o && o.all_arms) {
+      const a = o.all_arms;
+      table += `<tr class="muted"><td>${esc(ds)}</td><td>GNN-swap, all ${a.arms} arms together</td><td>Gemma-2-9B · HF</td><td>${fmtN(a.requests)}</td><td>${fmtN(a.generated_tokens)}</td><td></td>
+        <td>${fmtH(a.gpu_seconds / 3600)} <span class="muted">(${a.summaries_per_second.toFixed(1)} summaries/s)</span></td><td>${fmtH(a.gnn_grid_seconds / 3600)}</td><td></td><td></td></tr>`;
+    }
+  }
+  $("costcharts").innerHTML = charts;
+  $("costtable").innerHTML = table;
+  $("costnote").innerHTML = "Hover a bar for its breakdown. " + (c.caveats || []).map(esc).join(" ") +
+    " ≥ = generation time not recorded (DGP Instagram/Reddit). GNN-swap arm = mean per arm: its own summary requests and tokens (exact), generation time pro-rated at the measured all-arm throughput, its own GNN grid, 5 seeds of training. DGP YelpChi generation time is estimated at DGP's measured 10.5 summaries/s; DGP Instagram/Reddit summary caches are not in DGP_Reproduce. Source: <code>experiments/gnn/runs/compare/costs.json</code> (collect_costs.py).";
+}
+
+function render(st) {
+  window.__st = st;
+  const q = st.queue;
+  const qstate = q.alive ? "running" : q.ended ? "done" : q.started ? "failed" : "waiting";
+  $("stamp").innerHTML = `${pill(qstate)} &nbsp;updated ${esc(st.now)}`;
+  const trainDone = st.arms.reduce((n, a) => n + a.seeds.filter(s => s.state === "done").length, 0);
+  const trainAll = st.arms.reduce((n, a) => n + a.seeds.length, 0);
+  const idleGpus = st.gpus.filter(g => g.idle_s != null && g.idle_s > 60);   // short gaps between jobs are normal
+  $("overview").innerHTML = `
+    <div class="panel kpi main"><div class="l">Queue jobs done</div>
+      <div class="v">${q.done} <span class="muted" style="font-size:15px">/ ${q.jobs}</span></div>
+      <div class="bar ${q.done === q.jobs ? "ok" : ""}" style="margin-top:8px"><i style="width:${pct(q.done, q.jobs)}%"></i></div></div>
+    <div class="panel kpi"><div class="l">Seeds trained</div><div class="v">${trainDone} / ${trainAll}</div></div>
+    <div class="panel kpi"><div class="l">Running jobs</div><div class="v">${q.running}</div></div>
+    <div class="panel kpi"><div class="l">Idle GPUs</div><div class="v ${idleGpus.length && q.alive ? "warnc" : ""}">${idleGpus.length} <span class="muted" style="font-size:15px">/ ${st.gpus.length}</span></div>
+      <div class="muted" style="font-size:12px;margin-top:4px">${idleGpus.length ? "GPU " + idleGpus.map(g => g.index).join(", ") : "all busy"}</div></div>
+    <div class="panel kpi"><div class="l">Failed (gave up)</div><div class="v ${q.failed ? "err" : ""}">${q.failed}</div></div>
+    <div class="panel kpi"><div class="l">Queue elapsed</div><div class="v">${dur(q.elapsed_s)}</div></div>
+    <div class="panel kpi"><div class="l">ETA (whole queue)</div><div class="v">${q.done === q.jobs ? "done" : dur(q.eta_s)}</div>
+      <div class="muted" style="font-size:12px;margin-top:4px">${q.eta_at ? "≈ " + esc(q.eta_at) + " · " + q.gpu_hours_left.toFixed(1) + " GPU-h left" : "queue not running"}</div></div>`;
+
+  $("gpus").innerHTML = st.gpus.map(g => `
+    <div class="panel gpu ${g.idle_s != null && g.idle_s > 60 ? "idle" : ""} ${g.underused ? "underused" : ""}"><div class="top"><span>GPU ${g.index}
+        ${g.idle_s != null ? `<span class="tag warnc">idle ${dur(g.idle_s)}</span>` : g.underused ? `<span class="tag warnc">low use</span>` : `<span class="tag okc">busy</span>`}</span><span>${g.util.toFixed(0)}%</span></div>
+      <div class="job" title="${esc(g.job || "no queue job")}">${esc(g.job || "no queue job")}</div>
+      <div class="row" style="margin-top:0;margin-bottom:6px"><span>avg ${g.util_avg_5m.toFixed(0)}% over ${dur(g.window_s)}</span></div>
+      <div class="bar"><i style="width:${g.util}%"></i></div>
+      <div class="row"><span>memory ${(g.mem_used / 1024).toFixed(1)} / ${(g.mem_total / 1024).toFixed(0)} GB</span><span>${g.temp.toFixed(0)}°C · ${g.power.toFixed(0)} W</span></div>
+      <div class="bar" style="margin-top:4px"><i style="width:${pct(g.mem_used, g.mem_total)}%"></i></div></div>`).join("") || `<div class="panel muted">nvidia-smi unavailable</div>`;
+
+  let rows = `<tr><th>Arm</th><th>GNN</th><th>Trim</th><th>Node summaries</th><th>Metapath summaries</th><th>Prompts</th><th>Seeds 0–4</th><th>Test AUROC (vs DGP · FLAG)</th></tr>`;
+  for (const ds of [...new Set(st.arms.map(a => a.dataset))]) {
+    const ref = st.reference[ds] && st.reference[ds].auroc;
+    rows += `<tr class="dsrow"><td colspan="8">${esc(ds)} <span class="muted" style="font-weight:400">· DGP reproduced AUROC ${ref ? f1(ref[0]) + " ± " + f1(ref[1]) : "–"}</span></td></tr>`;
+    for (const a of st.arms.filter(a => a.dataset === ds)) {
+      rows += `<tr>
+        <td class="arm"><b>${esc(a.family)}</b><span>${esc(a.features)}</span></td>
+        <td class="arm"><b>${esc(a.depth_label)}</b><span>val ${f1(a.gnn_val_auroc)} · ${esc(a.gnn_config)}</span></td>
+        <td><span class="dot ${a.trim}" title="${a.trim}"></span></td>
+        <td>${stageCell(a.node)}</td><td>${stageCell(a.meta)}</td>
+        <td><span class="dot ${a.prompts}" title="${a.prompts}"></span></td>
+        <td>${seedsCell(a.seeds)}${a.eta_s != null && a.n_seeds < a.seeds.length ? `<div class="muted" style="font-size:11.5px;margin-top:3px">arm ETA ${dur(a.eta_s)}</div>` : ""}</td><td>${resultCell(a, ref)}</td></tr>`;
+    }
+  }
+  $("arms").innerHTML = rows;
+  baselines(st);
+  costs(st);
+
+  $("running").innerHTML = st.running.map(r => `
+    <div class="panel"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-family:var(--mono);font-size:12.5px">${esc(r.job)}</b>
+      <span class="muted">GPU ${r.gpu} · ${dur(r.elapsed_s)}${r.attempt > 1 ? " · attempt " + r.attempt : ""}</span></div>
+      <pre>${esc(r.log_tail.join("\n"))}</pre></div>`).join("") || `<div class="panel muted">Nothing running.</div>`;
+  $("failed").innerHTML = st.failed.length ? `<h2 class="err">Failed jobs</h2>` + st.failed.map(f =>
+    `<div class="panel" style="margin-bottom:8px"><b class="err">${esc(f.job)}</b><pre>${esc(f.log_tail.join("\n"))}</pre></div>`).join("") : "";
+
+  $("events").innerHTML = `<tr><th>time (UTC)</th><th>event</th><th>job</th><th>GPU</th><th>result</th></tr>` + st.recent.map(e => {
+    const res = e.event === "end" ? (e.rc === 0 ? `<span class="pos">ok · ${dur(e.seconds)}</span>` : `<span class="neg">rc ${e.rc}</span>`)
+              : e.event === "gave_up" ? `<span class="neg">gave up</span>` : "";
+    return `<tr><td>${esc((e.t || "").slice(11, 19))}</td><td>${esc(e.event)}</td><td>${esc(e.job || "")}</td><td>${e.gpu ?? ""}</td><td>${res}</td></tr>`;
+  }).join("");
+
+  $("gnn").innerHTML = `<tr><th>variant</th><th>features</th><th>config</th><th>val AUROC</th><th>best epoch</th></tr>` + st.gnn.map(g =>
+    `<tr class="${g.picked ? "picked" : "muted"}"><td>${esc(g.dataset)} · ${esc(g.model.toUpperCase())} ${esc(g.model === "bwgnn" ? "C" : "L")}${g.layers}${g.model === "pmp" ? " · " + esc(g.mode) : ""}${g.picked ? " ✓" : ""}</td>
+     <td>${g.numeric ? "+ rating" : "DeBERTa"}</td><td>${esc(g.chosen)}</td><td>${f1(g.val_auroc)}</td><td>${g.best_epoch ?? "–"}</td></tr>`).join("");
+}
+
+async function tick() {
+  try {
+    const r = await fetch("api/state", {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    render(await r.json());
+  } catch (e) {
+    $("stamp").innerHTML = `<span class="err">cannot reach the dashboard server (${esc(e.message)})</span>`;
+  }
+}
+tick();
+setInterval(tick, 10000);
+</script>
+</body>
+</html>

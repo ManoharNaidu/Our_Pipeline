@@ -1,0 +1,38 @@
+{
+  "dataset": "ours_amazonvideo",
+  "config": {
+    "hops": 2,
+    "top_k": 3,
+    "similarity_threshold": 0.0,
+    "strategy": "semantic",
+    "per_hop": true,
+    "threshold_first": true,
+    "seed": 0,
+    "include_center": true,
+    "cache_key": "semantic_h2_k3_t0_perhop"
+  },
+  "num_nodes": 37126,
+  "stats": {
+    "num_subgraphs": 37126,
+    "nodes_per_subgraph": {
+      "min": 4,
+      "max": 13,
+      "mean": 9.912,
+      "median": 10
+    },
+    "edges_per_subgraph": {
+      "min": 12,
+      "max": 156,
+      "mean": 51.08
+    },
+    "isolated_centers": 0
+  },
+  "subgraph_homophily": 0.8554173284482777,
+  "seconds": 77.9,
+  "diffusion_precompute_seconds": 0.0,
+  "sampler_stats": null,
+  "embedding_model": "all-MiniLM-L6-v2",
+  "built_at": "2026-11-28T07:41:57+00:00",
+  "output": "cache/sampling/ours_amazonvideo__semantic_h2_k3_t0_perhop.pt",
+  "provenance": "REIMPLEMENTED from FLAG Eq. 3-4; the official repository ships no sampler (flag_code_audit.md GAP-1)."
+}

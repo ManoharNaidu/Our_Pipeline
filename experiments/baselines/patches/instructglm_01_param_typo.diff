@@ -1,0 +1,13 @@
+diff --git a/llama_cora_src/param.py b/llama_cora_src/param.py
+index f0f65c7..4b59621 100644
+--- a/llama_cora_src/param.py
++++ b/llama_cora_src/param.py
+@@ -79,7 +79,7 @@ def parse_args(parse=True, **optional_kwargs):
+     # Model Config
+     parser.add_argument('--backbone', type=str, default='llama-v1-7b')
+     parser.add_argument('--tokenizer', type=str, default='LlamaTokenizerFast')
+-    parser.add_argument('--whole_word_embed', action='Abandoned')
++    parser.add_argument('--whole_word_embed', action='store_true')  # patched: upstream typo, as in llama_arxiv_src
+ 
+     parser.add_argument('--max_text_length', type=int, default=2048)
+ 

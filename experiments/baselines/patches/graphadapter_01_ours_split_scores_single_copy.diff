@@ -1,0 +1,238 @@
+diff --git a/finetune.py b/finetune.py
+index 018488d..da1b541 100644
+--- a/finetune.py
++++ b/finetune.py
+@@ -4,6 +4,10 @@ import argparse
+ import torch
+ def run_exp(args):
+     acc_ls = []
++    if args.dataset_name.startswith('ours_'):  # graph-LLM extras: one fixed split (split.json), seed = args.seed
++        set_random_seed(args.seed)
++        data = load_data_with_prompt_embedding(args.dataset_name, 10, 10, 0)
++        return [finetune(data, args)]
+     for split in range(0,5):
+         data=load_data_with_prompt_embedding(args.dataset_name,10,10,split)
+         print("class_num:", data.y.max()+1)
+@@ -17,7 +21,7 @@ if __name__ == "__main__":
+     set_random_seed(0)
+     parser = argparse.ArgumentParser('finetuning GraphAdapter')
+     parser.add_argument('--dataset_name', type=str, help='dataset to be used', default='instagram',
+-                        choices=['arxiv', 'instagram', 'reddit'])
++                        choices=['arxiv', 'instagram', 'reddit', 'ours_instagram', 'ours_reddit', 'ours_amazonvideo', 'ours_amazon_musical', 'ours_yelpchi'])
+     parser.add_argument('--step', type=int, default=20, help='epoch of saved graphadapter')
+     parser.add_argument('--load_from_pretrain', type=int, default=1, help='whether using pretrained model',choices=[0,1])
+     parser.add_argument('--learning_rate', type=float, default=1e-4, help='learning rate')
+@@ -25,6 +29,8 @@ if __name__ == "__main__":
+                         choices=['roc', 'acc'])
+     parser.add_argument('--save_path', type=str, default='./save_models/reddit/128_128_SAGE_2_32_0.0005_0.001_50_10/', help='path of saving embedding')
+     parser.add_argument('--gpu', type=int, default=0, help='number of gpu to use')
++    parser.add_argument('--seed', type=int, default=0, help='graph-LLM extras: fine-tune seed (ours_* datasets)')
++    parser.add_argument('--score_dir', type=str, default=None, help='graph-LLM extras: where to save val/test scores')
+ 
+     args = parser.parse_args()
+     args.device = f'cuda:{args.gpu}' if torch.cuda.is_available() and args.gpu >= 0 else 'cpu'
+diff --git a/finetune_utils.py b/finetune_utils.py
+index 4533656..1453ac4 100644
+--- a/finetune_utils.py
++++ b/finetune_utils.py
+@@ -63,7 +63,7 @@ def load_data_with_prompt_embedding(dataname,train_ratio,val_ratio,split): ##
+     data = Data()
+     data.x = x.float()
+     data.y = y
+-    if(dataname != 'arxiv'):
++    if(dataname != 'arxiv' and not dataname.startswith('ours_')):  # graph-LLM extras: our fixed split (split.json masks)
+         train_mask,val_mask,test_mask = get_mask(x.shape[0],train_ratio,train_ratio+val_ratio,split)
+     else:
+         train_mask = np.load('./datasets/'+dataname+'/train.npy')
+@@ -137,6 +137,7 @@ def finetune(data,args):
+             out,eval_gate= model(data.x,data.edge_index,prompt_x)
+             val = evaluate(out,data.y,data.val_mask,args.metric)
+             if(val>=val_acc):
++                best_out = out.detach().exp()[:,1].cpu().numpy()  # graph-LLM extras: P(class 1) at the best-validation epoch
+                 test = evaluate(out,data.y,data.test_mask,args.metric)
+                 tr = evaluate(out,data.y,data.train_mask,args.metric)
+                 print(f'best {args.metric} in epoch {i}: train:{tr:.4f},valid:{val:.4f},test:{test:.4f}')
+@@ -144,4 +145,12 @@ def finetune(data,args):
+                 duration=0
+     print('final_loss',loss.item())
+     model.eval()
++    if getattr(args, 'score_dir', None):  # graph-LLM extras: save val/test scores of the best-validation epoch
++        import os
++        os.makedirs(args.score_dir, exist_ok=True)
++        _np_mask = lambda m: m.cpu().numpy() if hasattr(m, 'cpu') else np.asarray(m)   # ours_ masks are numpy arrays
++        np.save(os.path.join(args.score_dir, 'scores_val.npy'), best_out[_np_mask(data.val_mask)])
++        np.save(os.path.join(args.score_dir, 'scores_test.npy'), best_out[_np_mask(data.test_mask)])
++        np.save(os.path.join(args.score_dir, 'ids_val.npy'), np.flatnonzero(_np_mask(data.val_mask)))
++        np.save(os.path.join(args.score_dir, 'ids_test.npy'), np.flatnonzero(_np_mask(data.test_mask)))
+     return test
+\ No newline at end of file
+diff --git a/preprocess.py b/preprocess.py
+index 15e9c8e..819fcec 100644
+--- a/preprocess.py
++++ b/preprocess.py
+@@ -46,6 +46,17 @@ def build_pretrain_data_by_tables(model,tokenizer,x_text,save_path,template_l_id
+     atom = tables.Float16Atom()
+     array_c = f.create_earray(f.root, 'data', atom, (0, 5120))
+     f.close()
++    # graph-LLM extras B62: optional storage split of the token states over two volumes (no-op unless GA_SPLIT_NODE is set):
++    # tokens of nodes < GA_SPLIT_NODE go to GA_SPLIT_DIR/token_embeddings_head.h5 (linked from save_path), the rest stay here.
++    split_node = int(os.environ.get('GA_SPLIT_NODE', '-1'))
++    head_path = None
++    if split_node >= 0:
++        assert split_node % args.batch_size == 0, 'GA_SPLIT_NODE must be a multiple of the batch size'
++        head_path = os.path.join(os.environ['GA_SPLIT_DIR'], 'token_embeddings_head.h5')
++        os.makedirs(os.environ['GA_SPLIT_DIR'], exist_ok=True)
++        fh_ = tables.open_file(head_path, mode='w'); fh_.create_earray(fh_.root, 'data', tables.Float16Atom(), (0, 5120)); fh_.close()
++        if not os.path.lexists(save_path+'token_embeddings_head.h5'):
++            os.symlink(head_path, save_path+'token_embeddings_head.h5')
+     
+     sentence_embedding_path = save_path+'sentence_embeddings.h5'
+     f = tables.open_file(sentence_embedding_path, mode='w')
+@@ -87,6 +98,7 @@ def build_pretrain_data_by_tables(model,tokenizer,x_text,save_path,template_l_id
+         train_position = []
+         for (text,node_id) in tqdm.tqdm(node_data_loader):
+             with torch.no_grad():
++                batch_nodes = node_id[:, 0]  # graph-LLM extras B62: node ids of this batch (for the optional storage split)
+                 mlm_text_id, labels = text, text[..., 1:].contiguous()
+                 
+                 #print(labels)
+@@ -114,6 +126,7 @@ def build_pretrain_data_by_tables(model,tokenizer,x_text,save_path,template_l_id
+                 
+                 embeddings = embeddings[:, :-1, :].contiguous()
+                 node_id = node_id[...,:-1]
++                labels = labels[:, :node_id.shape[1]]  # graph-LLM extras B61: no-op unless every text in the batch is empty (then labels were 1 longer)
+                 num = (labels!=-0).sum(dim=1)
+                 token_node_ids = []
+                 
+@@ -125,7 +138,12 @@ def build_pretrain_data_by_tables(model,tokenizer,x_text,save_path,template_l_id
+                 labels = labels[labels!=0].view(-1,1).to('cpu').numpy()
+                
+                 
+-                f = tables.open_file(token_embedding_path, mode='a')
++                emb_target = token_embedding_path
++                if head_path is not None and int(batch_nodes.max()) < split_node:
++                    emb_target = head_path
++                else:
++                    assert head_path is None or int(batch_nodes.min()) >= split_node
++                f = tables.open_file(emb_target, mode='a')
+                 f.root.data.append(embeddings)
+                 f.close()
+ 
+@@ -150,17 +168,18 @@ def convert_tables_to_npy(save_path):
+     token_label_path = save_path+'token_labels.h5'
+     sentence_embedding_path = save_path+'sentence_embeddings.h5'
+ 
+-    token_node_ids = tables.open_file(token_node_ids_path, mode='r+').root.data.read()
+-    np.save(save_path+'token_node_ids.npy',token_node_ids[:,0])
+-    
+-    token_labels = tables.open_file(token_label_path, mode='r+').root.data.read()
+-    np.save(save_path+'token_labels.npy',token_labels[:,0])
+-   
+-    token_embeddings = tables.open_file(token_embedding_path, mode='r+').root.data.read()
+-    np.save(save_path+'token_embeddings.npy',token_embeddings)
+-    
+-    sentence_embeddings = tables.open_file(sentence_embedding_path, mode='r+').root.data.read()
+-    np.save(save_path+'sentence_embeddings.npy',sentence_embeddings)
++    if os.path.exists(save_path+'sentence_embeddings.npy') and not os.path.exists(sentence_embedding_path):
++        return True  # graph-LLM extras: already converted (sentence_embeddings.h5 is converted last and then removed)
++    def _h5_to_npy(h5, npy, col0=False):  # graph-LLM extras: one on-disk copy (read, delete .h5, write .npy)
++        fh = tables.open_file(h5, mode='r'); arr = fh.root.data.read(); fh.close()
++        os.remove(h5)
++        np.save(npy, arr[:,0] if col0 else arr)
++        del arr
++    _h5_to_npy(token_node_ids_path, save_path+'token_node_ids.npy', col0=True)
++    _h5_to_npy(token_label_path, save_path+'token_labels.npy', col0=True)
++    if not os.path.lexists(save_path+'token_embeddings_head.h5'):  # B62: split token states stay as .h5 (read by pretrain_utils)
++        _h5_to_npy(token_embedding_path, save_path+'token_embeddings.npy')
++    _h5_to_npy(sentence_embedding_path, save_path+'sentence_embeddings.npy')
+     return True
+ 
+ 
+@@ -207,7 +226,7 @@ def save_lm_head(model):
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser('preprocess text-attributed graph by LLMs to gain the token embedding')
+     parser.add_argument('--dataset_name', type=str, help='dataset to be used', default='instagram',
+-                        choices=['arxiv', 'instagram', 'reddit'])
++                        choices=['arxiv', 'instagram', 'reddit', 'ours_instagram', 'ours_reddit', 'ours_amazonvideo', 'ours_amazon_musical', 'ours_yelpchi'])
+     parser.add_argument('--batch_size', type=int, default=2, help='batch size of llama 2')
+     parser.add_argument('--plm_path', type=str, default='/data/pretrain_models/llama-2-13b-hf', help='path of llama 2')
+     parser.add_argument('--gpu', type=int, default=0, help='number of gpu to use')
+diff --git a/pretrain.py b/pretrain.py
+index d56fade..6d9f18c 100644
+--- a/pretrain.py
++++ b/pretrain.py
+@@ -4,7 +4,7 @@ from pretrain_utils import pretrain_graph_adapter
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser(description='graph adapter')
+     parser.add_argument('--device', type=int, default=0)
+-    parser.add_argument('--dataset_name', type=str, help='dataset to be used', default='instagram', choices=['arxiv', 'instagram', 'reddit'])
++    parser.add_argument('--dataset_name', type=str, help='dataset to be used', default='instagram', choices=['arxiv', 'instagram', 'reddit', 'ours_instagram', 'ours_reddit', 'ours_amazonvideo', 'ours_amazon_musical', 'ours_yelpchi'])
+     parser.add_argument('--max_epoch', type=int, default=50)
+     parser.add_argument('--hiddensize_gnn', type=int, default=128)
+     parser.add_argument('--hiddensize_fusion', type=int, default=128)
+diff --git a/pretrain_utils.py b/pretrain_utils.py
+index f72daca..3d99e09 100644
+--- a/pretrain_utils.py
++++ b/pretrain_utils.py
+@@ -1,3 +1,4 @@
++import os
+ import torch
+ import numpy as np
+ import torch_geometric as tg
+@@ -35,7 +36,18 @@ def load_pretrain_graph(dataset_name):
+ 
+ def load_llm_data(dataset_name = 'instagram'):
+     token_labels = np.load(f'./token_embedding/{dataset_name}/token_labels.npy')
+-    token_embeddings = np.load(f'./token_embedding/{dataset_name}/token_embeddings.npy')
++    d = f'./token_embedding/{dataset_name}/'
++    if os.path.exists(d + 'token_embeddings.npy'):
++        token_embeddings = np.load(d + 'token_embeddings.npy')
++    else:  # graph-LLM extras B62: storage-split token states (head .h5 on another volume + main .h5), read in node order
++        import tables
++        parts = [d + 'token_embeddings_head.h5', d + 'token_embeddings.h5']
++        handles = [tables.open_file(p, mode='r') for p in parts]
++        n = [h.root.data.shape[0] for h in handles]
++        token_embeddings = np.empty((sum(n), handles[0].root.data.shape[1]), dtype=np.float16)
++        o = 0
++        for h, k in zip(handles, n):
++            h.root.data.read(out=token_embeddings[o:o + k]); o += k; h.close()
+     token_node_ids = np.load(f'./token_embedding/{dataset_name}/token_node_ids.npy')
+     return token_labels,token_embeddings,token_node_ids
+ 
+@@ -267,6 +279,8 @@ def pretrain_graph_adapter(args):
+             optimizer.zero_grad()
+             node_ids = torch.tensor(node_ids).view(-1,1).to(device)
+             token_embedding = torch.tensor(token_embedding).float().to(device)
++            if token_embedding.shape[0] == 0:  # graph-LLM extras B63: batch of nodes without tokens (empty texts); its loss is 0
++                continue
+             token_labels = torch.tensor(token_labels).to(device)
+ 
+             weights = torch.tensor(weights).view(-1,1).to(device)
+@@ -292,6 +306,8 @@ def pretrain_graph_adapter(args):
+             for node_ids,token_embedding,token_labels,weights in tqdm.tqdm(eval_loader):
+                 node_ids = torch.tensor(node_ids).view(-1,1).to(device)
+                 token_embedding = torch.tensor(token_embedding).float().to(device)
++                if token_embedding.shape[0] == 0:  # graph-LLM extras B63: batch of nodes without tokens (empty texts); its loss is 0
++                    continue
+                 token_labels = torch.tensor(token_labels).to(device)
+                 weights = torch.tensor(weights).view(-1,1).to(device)
+                 out1 = model(data.x,data.edge_index,node_ids,token_embedding)
+diff --git a/prompt_config.py b/prompt_config.py
+index 9835409..02d157d 100644
+--- a/prompt_config.py
++++ b/prompt_config.py
+@@ -12,6 +12,14 @@ def get_template_by_dataset(dataset_name):
+     elif(dataset_name == 'reddit'):
+         template_l = "It is a user on Reddit, and his last 3 posts are: \n\n"
+         template_r = ".\n\nQuestion: Based on the given posts, the style of this user is \"___\" (answer in one word).\nAnswer: \""
++    elif(dataset_name.startswith('ours_')):  # graph-LLM extras: our datasets, the dataset's own yes/no question
++        noun, q = {'ours_instagram': ("an account on Instagram, and its personal profile reads", "Is this a commercial user?"),
++                   'ours_reddit': ("a user on Reddit, and the user's posts read", "Is this a popular user?"),
++                   'ours_amazonvideo': ("a review of an Amazon Instant Video product, and it reads", "Is this fraud?"),
++                   'ours_amazon_musical': ("a user who reviews Amazon Musical Instruments products, and the user's reviews read", "Is this fraud?"),
++                   'ours_yelpchi': ("a review on Yelp, and it reads", "Is this fraud?")}[dataset_name]
++        template_l = f"Here is {noun}: \n\n"
++        template_r = f".\n\nQuestion: {q} Answer yes or no.\nAnswer: \""
+     else:
+         raise "template of this dataset are not registered, please modifing the prompt_config.py"
+         

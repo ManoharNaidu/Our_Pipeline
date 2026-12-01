@@ -1,0 +1,2 @@
+# Parity only: Gemma writer and classifier with the paper's epoch rule, K = 2, to compare with stored arm gs_G0.
+defaults: [../datasets/amazonvideo.yaml, ../dgp_plus/_gemma.yaml]

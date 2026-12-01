@@ -1,0 +1,54 @@
+{
+ "yelpchi": {
+  "tokenizer": "Qwen/Qwen3-8B",
+  "node_requests": 60013,
+  "node_input_tokens": 12361508,
+  "metapath_requests": 162296,
+  "check": {
+   "metapath_keys_rebuilt_found_in_cache": 162296,
+   "of": 162296,
+   "cache_size": 162296,
+   "node_keys_found": 60013,
+   "node_of": 60013
+  },
+  "metapath_input_tokens": 24805714,
+  "metapath_input_tokens_counted_over": 162296,
+  "kind": "exact (rebuilt prompts)",
+  "input_tokens": 37167222
+ },
+ "amazonvideo": {
+  "tokenizer": "Qwen/Qwen3-8B",
+  "node_requests": 35747,
+  "node_input_tokens": 5046359,
+  "metapath_requests": 119829,
+  "check": {
+   "metapath_keys_rebuilt_found_in_cache": 119829,
+   "of": 119829,
+   "cache_size": 119829,
+   "node_keys_found": 35747,
+   "node_of": 35747
+  },
+  "metapath_input_tokens": 15871679,
+  "metapath_input_tokens_counted_over": 119829,
+  "kind": "exact (rebuilt prompts)",
+  "input_tokens": 20918038
+ },
+ "instagram": {
+  "tokenizer": "Qwen/Qwen3-8B",
+  "node_requests": 6224,
+  "node_input_tokens": 393039,
+  "metapath_requests": 12917,
+  "metapath_input_tokens": 1506045,
+  "kind": "node exact; metapath estimated from the timed 500-request sample (node summaries not kept)",
+  "input_tokens": 1899084
+ },
+ "reddit": {
+  "tokenizer": "Qwen/Qwen3-8B",
+  "node_requests": 15206,
+  "node_input_tokens": 3207155,
+  "metapath_requests": 29367,
+  "metapath_input_tokens": null,
+  "kind": "node exact; metapath missing (pilot did not finish: out of GPU memory on A100-40GB)",
+  "input_tokens": null
+ }
+}

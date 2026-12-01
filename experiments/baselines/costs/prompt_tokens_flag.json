@@ -1,0 +1,302 @@
+{
+ "instagram/semantic/discriminative": {
+  "cache_key": "instagram__discriminative__google_gemma-2-9b-it__semantic_h2_k10_t0_perhop__64c6a7df2a793d5a",
+  "requests": 7946,
+  "input_tokens": 15366763,
+  "input_tokens_mean": 1933.8991945633022,
+  "over_8192": 0,
+  "outputs_checked": 3367,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 1289.5,
+  "generated_at": "2026-10-01T07:55:56+00:00",
+  "actually_generated": {
+   "requests": 7946,
+   "input_tokens": 15366763
+  }
+ },
+ "instagram/semantic/residual": {
+  "cache_key": "instagram__residual__google_gemma-2-9b-it__semantic_h2_k10_t0_perhop__471fc1fc38fc1be5",
+  "requests": 7946,
+  "input_tokens": 15660765,
+  "input_tokens_mean": 1970.8991945633022,
+  "over_8192": 0,
+  "outputs_checked": 4235,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 1222.5,
+  "generated_at": "2026-10-01T07:55:57+00:00",
+  "actually_generated": {
+   "requests": 7946,
+   "input_tokens": 15660765
+  }
+ },
+ "instagram/markov_diffusion/discriminative": {
+  "cache_key": "instagram__discriminative__google_gemma-2-9b-it__markov_diffusion_h2_k10_t0_perhop_K2_matched_cosine__826daf896d4297dd",
+  "requests": 7946,
+  "input_tokens": 14470503,
+  "input_tokens_mean": 1821.1053360181222,
+  "over_8192": 0,
+  "outputs_checked": 3404,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 1202.1,
+  "generated_at": "2026-10-01T11:22:14+00:00",
+  "actually_generated": {
+   "requests": 5490,
+   "input_tokens": 13430812
+  }
+ },
+ "instagram/markov_diffusion/residual": {
+  "cache_key": "instagram__residual__google_gemma-2-9b-it__markov_diffusion_h2_k10_t0_perhop_K2_matched_cosine__c00fe65d58ba394b",
+  "requests": 7946,
+  "input_tokens": 14764505,
+  "input_tokens_mean": 1858.1053360181222,
+  "over_8192": 0,
+  "outputs_checked": 4278,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 1155.3,
+  "generated_at": "2026-10-01T11:22:17+00:00",
+  "actually_generated": {
+   "requests": 5490,
+   "input_tokens": 13633942
+  }
+ },
+ "reddit/semantic/discriminative": {
+  "cache_key": "reddit__discriminative__google_gemma-2-9b-it__semantic_h2_k10_t0_perhop__4113e0b6f56f4b2b",
+  "requests": 18389,
+  "input_tokens": 29253846,
+  "input_tokens_mean": 1590.8339768339767,
+  "over_8192": 226,
+  "outputs_checked": 14015,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 1663.3,
+  "generated_at": "2026-10-01T07:55:52+00:00",
+  "actually_generated": {
+   "requests": 18389,
+   "input_tokens": 29253846
+  }
+ },
+ "reddit/semantic/residual": {
+  "cache_key": "reddit__residual__google_gemma-2-9b-it__semantic_h2_k10_t0_perhop__a0e4ebcf9b8fc260",
+  "requests": 18389,
+  "input_tokens": 29971017,
+  "input_tokens_mean": 1629.8339768339767,
+  "over_8192": 231,
+  "outputs_checked": 15525,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 1290.2,
+  "generated_at": "2026-10-01T07:55:55+00:00",
+  "actually_generated": {
+   "requests": 18389,
+   "input_tokens": 29971017
+  }
+ },
+ "reddit/markov_diffusion/discriminative": {
+  "cache_key": "reddit__discriminative__google_gemma-2-9b-it__markov_diffusion_h2_k10_t0_perhop_K2_matched_cosine__acf92746576032bb",
+  "requests": 18389,
+  "input_tokens": 28538168,
+  "input_tokens_mean": 1551.91516667573,
+  "over_8192": 196,
+  "outputs_checked": 14005,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 919.1,
+  "generated_at": "2026-10-01T11:22:05+00:00",
+  "actually_generated": {
+   "requests": 5049,
+   "input_tokens": 14686047
+  }
+ },
+ "reddit/markov_diffusion/residual": {
+  "cache_key": "reddit__residual__google_gemma-2-9b-it__markov_diffusion_h2_k10_t0_perhop_K2_matched_cosine__a4ab3af71eb0d281",
+  "requests": 18389,
+  "input_tokens": 29255339,
+  "input_tokens_mean": 1590.91516667573,
+  "over_8192": 198,
+  "outputs_checked": 15568,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 741.5,
+  "generated_at": "2026-10-01T11:22:11+00:00",
+  "actually_generated": {
+   "requests": 5049,
+   "input_tokens": 14882958
+  }
+ },
+ "yelpchi_text/semantic/discriminative": {
+  "cache_key": "yelpchi_text__discriminative__google_gemma-2-9b-it__semantic_h2_k3_t0_perhop__06ffe009ff6d9256",
+  "requests": 45954,
+  "input_tokens": 86209944,
+  "input_tokens_mean": 1876.0052226139182,
+  "over_8192": 0,
+  "outputs_checked": 45850,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 4703.5,
+  "generated_at": "2026-10-01T07:56:06+00:00",
+  "actually_generated": {
+   "requests": 45954,
+   "input_tokens": 86209944
+  }
+ },
+ "yelpchi_text/semantic/residual": {
+  "cache_key": "yelpchi_text__residual__google_gemma-2-9b-it__semantic_h2_k3_t0_perhop__7bc6e9edb879aa45",
+  "requests": 45954,
+  "input_tokens": 88002150,
+  "input_tokens_mean": 1915.0052226139182,
+  "over_8192": 0,
+  "outputs_checked": 45006,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 3267.2,
+  "generated_at": "2026-10-01T07:56:12+00:00",
+  "actually_generated": {
+   "requests": 45954,
+   "input_tokens": 88002150
+  }
+ },
+ "yelpchi_text/markov_diffusion/discriminative": {
+  "cache_key": "yelpchi_text__discriminative__google_gemma-2-9b-it__markov_diffusion_h2_k3_t0_perhop_K2_matched_cosine__13b8a7baa8bef7bc",
+  "requests": 45954,
+  "input_tokens": 83413702,
+  "input_tokens_mean": 1815.1565043304174,
+  "over_8192": 0,
+  "outputs_checked": 45848,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 3380.8,
+  "generated_at": "2026-10-01T11:22:42+00:00",
+  "actually_generated": {
+   "requests": 33247,
+   "input_tokens": 62648223
+  }
+ },
+ "yelpchi_text/markov_diffusion/residual": {
+  "cache_key": "yelpchi_text__residual__google_gemma-2-9b-it__markov_diffusion_h2_k3_t0_perhop_K2_matched_cosine__a5113ca2b7e72a99",
+  "requests": 45954,
+  "input_tokens": 85205908,
+  "input_tokens_mean": 1854.1565043304174,
+  "over_8192": 0,
+  "outputs_checked": 44902,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 2327.6,
+  "generated_at": "2026-10-01T11:22:58+00:00",
+  "actually_generated": {
+   "requests": 33247,
+   "input_tokens": 63944856
+  }
+ },
+ "amazon_video_text/semantic/discriminative": {
+  "cache_key": "amazon_video_text__discriminative__google_gemma-2-9b-it__semantic_h2_k3_t0_perhop__704e2d860a3b1e96",
+  "requests": 6241,
+  "input_tokens": 9473279,
+  "input_tokens_mean": 1517.9104310206699,
+  "over_8192": 0,
+  "outputs_checked": 6020,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 585.1,
+  "generated_at": "2026-10-02T10:52:32+00:00",
+  "actually_generated": {
+   "requests": 6241,
+   "input_tokens": 9473279
+  }
+ },
+ "amazon_video_text/semantic/residual": {
+  "cache_key": "amazon_video_text__residual__google_gemma-2-9b-it__semantic_h2_k3_t0_perhop__5a6c66cb23732b9c",
+  "requests": 6241,
+  "input_tokens": 9716678,
+  "input_tokens_mean": 1556.9104310206699,
+  "over_8192": 0,
+  "outputs_checked": 6146,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 336.0,
+  "generated_at": "2026-10-02T10:52:33+00:00",
+  "actually_generated": {
+   "requests": 6241,
+   "input_tokens": 9716678
+  }
+ },
+ "amazon_video_text/markov_diffusion/discriminative": {
+  "cache_key": "amazon_video_text__discriminative__google_gemma-2-9b-it__markov_diffusion_h2_k3_t0_perhop_K2_matched_cosine__c4fdfe62653c8ce1",
+  "requests": 6241,
+  "input_tokens": 7957831,
+  "input_tokens_mean": 1275.0890882871336,
+  "over_8192": 0,
+  "outputs_checked": 6024,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 265.6,
+  "generated_at": "2026-10-02T11:02:15+00:00",
+  "actually_generated": {
+   "requests": 3848,
+   "input_tokens": 6104742
+  }
+ },
+ "amazon_video_text/markov_diffusion/residual": {
+  "cache_key": "amazon_video_text__residual__google_gemma-2-9b-it__markov_diffusion_h2_k3_t0_perhop_K2_matched_cosine__f71b2aef8a1675ad",
+  "requests": 6241,
+  "input_tokens": 8201230,
+  "input_tokens_mean": 1314.0890882871336,
+  "over_8192": 0,
+  "outputs_checked": 6152,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 215.1,
+  "generated_at": "2026-10-02T11:02:18+00:00",
+  "actually_generated": {
+   "requests": 3848,
+   "input_tokens": 6254814
+  }
+ },
+ "amazon_text/semantic/discriminative": {
+  "cache_key": "amazon_text__discriminative__google_gemma-2-9b-it__semantic_h2_k3_t0_perhop__0836e3d76f1d9864",
+  "requests": 11944,
+  "input_tokens": 27516765,
+  "input_tokens_mean": 2303.814886135298,
+  "over_8192": 0,
+  "outputs_checked": 0,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 1432.5,
+  "generated_at": "2026-10-01T07:55:58+00:00",
+  "actually_generated": {
+   "requests": 11944,
+   "input_tokens": 27516765
+  }
+ },
+ "amazon_text/semantic/residual": {
+  "cache_key": "amazon_text__residual__google_gemma-2-9b-it__semantic_h2_k3_t0_perhop__24964ff0283767a6",
+  "requests": 11944,
+  "input_tokens": 27982581,
+  "input_tokens_mean": 2342.814886135298,
+  "over_8192": 0,
+  "outputs_checked": 0,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 1158.1,
+  "generated_at": "2026-10-01T07:56:00+00:00",
+  "actually_generated": {
+   "requests": 11944,
+   "input_tokens": 27982581
+  }
+ },
+ "amazon_text/markov_diffusion/discriminative": {
+  "cache_key": "amazon_text__discriminative__google_gemma-2-9b-it__markov_diffusion_h2_k3_t0_perhop_K2_matched_cosine__031e03a3143cc6fe",
+  "requests": 11944,
+  "input_tokens": 27764721,
+  "input_tokens_mean": 2324.5747655726723,
+  "over_8192": 0,
+  "outputs_checked": 0,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 1386.7,
+  "generated_at": "2026-10-01T11:22:21+00:00",
+  "actually_generated": {
+   "requests": 11438,
+   "input_tokens": 26551440
+  }
+ },
+ "amazon_text/markov_diffusion/residual": {
+  "cache_key": "amazon_text__residual__google_gemma-2-9b-it__markov_diffusion_h2_k3_t0_perhop_K2_matched_cosine__50b8087b1094d7a4",
+  "requests": 11944,
+  "input_tokens": 28230537,
+  "input_tokens_mean": 2363.5747655726723,
+  "over_8192": 0,
+  "outputs_checked": 0,
+  "outputs_line_count_mismatch": 0,
+  "manifest_seconds": 1112.2,
+  "generated_at": "2026-10-01T11:22:25+00:00",
+  "actually_generated": {
+   "requests": 11438,
+   "input_tokens": 26997522
+  }
+ }
+}

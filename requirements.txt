@@ -1,0 +1,32 @@
+# Python dependencies of Our_Pipeline (Python >= 3.12), pinned to the versions the 93 tests and the smoke tests pass with
+# (2026-11-25, torch 2.14.1+cu130, driver CUDA 13). pyproject.toml lists the same direct dependencies.
+#
+# setup.sh installs from this file. By hand:
+#     uv pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130   # match your driver's CUDA
+#     uv pip install -r requirements.txt
+#     uv pip install -e . --no-deps
+# Install torch from the PyTorch index first: the PyPI wheel may be built for a different CUDA version.
+
+# --- core: model training and inference
+torch==2.14.1
+transformers==5.19.0
+peft==0.21.2
+accelerate==1.16.0
+tokenizers==0.23.3
+safetensors==0.8.0
+sentencepiece==0.2.3          # DeBERTa-v3 / Gemma tokenizers
+protobuf==7.36.2
+
+# --- numerics, graphs, metrics
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.9.1
+
+# --- configs, Hugging Face Hub (the `hf` CLI downloads models and data, uploads backups)
+pyyaml==6.0.4
+huggingface-hub==2.4.0
+hf-xet==1.8.0
+
+# --- development: tests and lint
+pytest==9.2.0
+ruff==0.17.6

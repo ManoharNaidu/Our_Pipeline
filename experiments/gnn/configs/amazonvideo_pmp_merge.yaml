@@ -1,0 +1,7 @@
+# Exp1 on amazonvideo: Ours K=1 with one change, neighbours ranked by cosine on PMP, relation mode merge (one merged graph) embeddings,
+# DeBERTa features. Depth 2 chosen on GNN validation AUROC (69.62 for 1, 71.74 for 2).
+# Written by experiments/gnn/make_arm_configs.py.
+defaults: [../../../configs/ours/amazonvideo_k1.yaml, _exp1.yaml]
+method:
+  selection: embedding_cosine
+  selection_embeddings: experiments/gnn/runs/embeddings/amazonvideo_pmp_merge_l2/embeddings.npy

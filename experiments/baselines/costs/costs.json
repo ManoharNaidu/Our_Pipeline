@@ -1,0 +1,1595 @@
+{
+  "phase1": {
+    "yelpchi/pmp_alone/ours_deberta": {
+      "table_cell": true,
+      "method": "PMP alone (our implementation, DeBERTa)",
+      "llm_generation": {
+        "requests": 0,
+        "input_tokens": 0,
+        "generated_tokens": 0,
+        "gpu_seconds": 0,
+        "kind": "measured",
+        "note": "no LLM in this method"
+      },
+      "text_encoder": {
+        "encoder": "microsoft/deberta-v3-base@8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+        "input_tokens": 11293456,
+        "texts_truncated": 2384,
+        "max_length": 512,
+        "gpu_seconds": 235.3,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "peak_gpu_mem_gb": 6.727,
+        "kind": "re-measured",
+        "source": "costs/encoders.jsonl (re-encoded 2026-11-28, identical to the cached embeddings)",
+        "shared_with": "one encoding per dataset, shared by every cell that uses it"
+      },
+      "preprocessing": {
+        "model_selection_grid_seconds": 154.68,
+        "kind": "measured",
+        "source": "Exp1 embedding-grid manifest (shared with the Ours arm)"
+      },
+      "training": {
+        "runs": 25,
+        "seconds_per_run_mean": 43.9036,
+        "total_seconds": 1097.59,
+        "peak_gpu_mem_gb": 7.837,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "kind": "measured",
+        "source": "runs/gnn/yelpchi_pmp/seed*/metrics.json"
+      }
+    },
+    "yelpchi/bwgnn_alone/ours_deberta": {
+      "table_cell": true,
+      "method": "BWGNN alone (our implementation, DeBERTa)",
+      "llm_generation": {
+        "requests": 0,
+        "input_tokens": 0,
+        "generated_tokens": 0,
+        "gpu_seconds": 0,
+        "kind": "measured",
+        "note": "no LLM in this method"
+      },
+      "text_encoder": {
+        "encoder": "microsoft/deberta-v3-base@8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+        "input_tokens": 11293456,
+        "texts_truncated": 2384,
+        "max_length": 512,
+        "gpu_seconds": 235.3,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "peak_gpu_mem_gb": 6.727,
+        "kind": "re-measured",
+        "source": "costs/encoders.jsonl (re-encoded 2026-11-28, identical to the cached embeddings)",
+        "shared_with": "one encoding per dataset, shared by every cell that uses it"
+      },
+      "preprocessing": {
+        "model_selection_grid_seconds": 17.27,
+        "kind": "measured",
+        "source": "Exp1 embedding-grid manifest (shared with the Ours arm)"
+      },
+      "training": {
+        "runs": 25,
+        "seconds_per_run_mean": 13.1776,
+        "total_seconds": 329.44,
+        "peak_gpu_mem_gb": 1.847,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "kind": "measured",
+        "source": "runs/gnn/yelpchi_bwgnn/seed*/metrics.json"
+      }
+    },
+    "amazonvideo/pmp_alone/ours_deberta": {
+      "table_cell": true,
+      "method": "PMP alone (our implementation, DeBERTa)",
+      "llm_generation": {
+        "requests": 0,
+        "input_tokens": 0,
+        "generated_tokens": 0,
+        "gpu_seconds": 0,
+        "kind": "measured",
+        "note": "no LLM in this method"
+      },
+      "text_encoder": {
+        "encoder": "microsoft/deberta-v3-base@8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+        "input_tokens": 3828495,
+        "texts_truncated": 1421,
+        "max_length": 512,
+        "gpu_seconds": 89.18,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "peak_gpu_mem_gb": 6.727,
+        "kind": "re-measured",
+        "source": "costs/encoders.jsonl (re-encoded 2026-11-28, identical to the cached embeddings)",
+        "shared_with": "one encoding per dataset, shared by every cell that uses it"
+      },
+      "preprocessing": {
+        "model_selection_grid_seconds": 47.02,
+        "kind": "measured",
+        "source": "Exp1 embedding-grid manifest (shared with the Ours arm)"
+      },
+      "training": {
+        "runs": 25,
+        "seconds_per_run_mean": 7.2276,
+        "total_seconds": 180.69,
+        "peak_gpu_mem_gb": 1.048,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "kind": "measured",
+        "source": "runs/gnn/amazonvideo_pmp/seed*/metrics.json"
+      }
+    },
+    "amazonvideo/bwgnn_alone/ours_deberta": {
+      "table_cell": true,
+      "method": "BWGNN alone (our implementation, DeBERTa)",
+      "llm_generation": {
+        "requests": 0,
+        "input_tokens": 0,
+        "generated_tokens": 0,
+        "gpu_seconds": 0,
+        "kind": "measured",
+        "note": "no LLM in this method"
+      },
+      "text_encoder": {
+        "encoder": "microsoft/deberta-v3-base@8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+        "input_tokens": 3828495,
+        "texts_truncated": 1421,
+        "max_length": 512,
+        "gpu_seconds": 89.18,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "peak_gpu_mem_gb": 6.727,
+        "kind": "re-measured",
+        "source": "costs/encoders.jsonl (re-encoded 2026-11-28, identical to the cached embeddings)",
+        "shared_with": "one encoding per dataset, shared by every cell that uses it"
+      },
+      "preprocessing": {
+        "model_selection_grid_seconds": 12.16,
+        "kind": "measured",
+        "source": "Exp1 embedding-grid manifest (shared with the Ours arm)"
+      },
+      "training": {
+        "runs": 25,
+        "seconds_per_run_mean": 10.873199999999999,
+        "total_seconds": 271.83,
+        "peak_gpu_mem_gb": 1.075,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "kind": "measured",
+        "source": "runs/gnn/amazonvideo_bwgnn/seed*/metrics.json"
+      }
+    },
+    "yelpchi/pmp_alone/flag_text_minilm": {
+      "table_cell": false,
+      "method": "PMP (FLAG-Reproduce code, text variant, MiniLM) - consistency check",
+      "llm_generation": {
+        "requests": 0,
+        "input_tokens": 0,
+        "generated_tokens": 0,
+        "gpu_seconds": 0,
+        "kind": "measured",
+        "note": "no LLM in this method"
+      },
+      "text_encoder": {
+        "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+        "input_tokens": 9924124,
+        "texts_truncated": 14759,
+        "max_length": 256,
+        "gpu_seconds": 33.09,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "peak_gpu_mem_gb": 1.328,
+        "kind": "re-measured",
+        "source": "costs/encoders.jsonl (re-encoded 2026-11-28, identical to the cached embeddings)",
+        "shared_with": "one encoding per dataset, shared by every cell that uses it"
+      },
+      "preprocessing": {
+        "subgraph_sampling_seconds": 40.2,
+        "sampler": "random_h2_k3_t0_perhop_s0",
+        "kind": "measured",
+        "source": "FLAG-Reproduce cache/sampling/*.json"
+      },
+      "training": {
+        "runs": 25,
+        "seconds_per_run_mean": 177.22400000000002,
+        "total_seconds": 4430.6,
+        "gpu": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "note": "CPU-bound subgraph batching (GPU util 2-9 %); flagbench training_time per run",
+        "kind": "measured",
+        "source": "runs/flag_text/*.json training_time"
+      }
+    },
+    "yelpchi/bwgnn_alone/flag_text_minilm": {
+      "table_cell": false,
+      "method": "BWGNN (FLAG-Reproduce code, text variant, MiniLM) - consistency check",
+      "llm_generation": {
+        "requests": 0,
+        "input_tokens": 0,
+        "generated_tokens": 0,
+        "gpu_seconds": 0,
+        "kind": "measured",
+        "note": "no LLM in this method"
+      },
+      "text_encoder": {
+        "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+        "input_tokens": 9924124,
+        "texts_truncated": 14759,
+        "max_length": 256,
+        "gpu_seconds": 33.09,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "peak_gpu_mem_gb": 1.328,
+        "kind": "re-measured",
+        "source": "costs/encoders.jsonl (re-encoded 2026-11-28, identical to the cached embeddings)",
+        "shared_with": "one encoding per dataset, shared by every cell that uses it"
+      },
+      "preprocessing": {
+        "subgraph_sampling_seconds": 40.2,
+        "sampler": "random_h2_k3_t0_perhop_s0",
+        "kind": "measured",
+        "source": "FLAG-Reproduce cache/sampling/*.json"
+      },
+      "training": {
+        "runs": 25,
+        "seconds_per_run_mean": 166.372,
+        "total_seconds": 4159.3,
+        "gpu": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "note": "CPU-bound subgraph batching (GPU util 2-9 %); flagbench training_time per run",
+        "kind": "measured",
+        "source": "runs/flag_text/*.json training_time"
+      }
+    },
+    "amazonvideo/pmp_alone/flag_text_minilm": {
+      "table_cell": false,
+      "method": "PMP (FLAG-Reproduce code, text variant, MiniLM) - consistency check",
+      "llm_generation": {
+        "requests": 0,
+        "input_tokens": 0,
+        "generated_tokens": 0,
+        "gpu_seconds": 0,
+        "kind": "measured",
+        "note": "no LLM in this method"
+      },
+      "text_encoder": {
+        "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+        "input_tokens": 3275459,
+        "texts_truncated": 3855,
+        "max_length": 256,
+        "gpu_seconds": 12.77,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "peak_gpu_mem_gb": 1.328,
+        "kind": "re-measured",
+        "source": "costs/encoders.jsonl (re-encoded 2026-11-28, identical to the cached embeddings)",
+        "shared_with": "one encoding per dataset, shared by every cell that uses it"
+      },
+      "preprocessing": {
+        "subgraph_sampling_seconds": 24.3,
+        "sampler": "random_h2_k3_t0_perhop_s0",
+        "kind": "measured",
+        "source": "FLAG-Reproduce cache/sampling/*.json"
+      },
+      "training": {
+        "runs": 25,
+        "seconds_per_run_mean": 203.06,
+        "total_seconds": 5076.5,
+        "gpu": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "note": "CPU-bound subgraph batching (GPU util 2-9 %); flagbench training_time per run",
+        "kind": "measured",
+        "source": "runs/flag_text/*.json training_time"
+      }
+    },
+    "amazonvideo/bwgnn_alone/flag_text_minilm": {
+      "table_cell": false,
+      "method": "BWGNN (FLAG-Reproduce code, text variant, MiniLM) - consistency check",
+      "llm_generation": {
+        "requests": 0,
+        "input_tokens": 0,
+        "generated_tokens": 0,
+        "gpu_seconds": 0,
+        "kind": "measured",
+        "note": "no LLM in this method"
+      },
+      "text_encoder": {
+        "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+        "input_tokens": 3275459,
+        "texts_truncated": 3855,
+        "max_length": 256,
+        "gpu_seconds": 12.77,
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "peak_gpu_mem_gb": 1.328,
+        "kind": "re-measured",
+        "source": "costs/encoders.jsonl (re-encoded 2026-11-28, identical to the cached embeddings)",
+        "shared_with": "one encoding per dataset, shared by every cell that uses it"
+      },
+      "preprocessing": {
+        "subgraph_sampling_seconds": 24.3,
+        "sampler": "random_h2_k3_t0_perhop_s0",
+        "kind": "measured",
+        "source": "FLAG-Reproduce cache/sampling/*.json"
+      },
+      "training": {
+        "runs": 25,
+        "seconds_per_run_mean": 186.364,
+        "total_seconds": 4659.1,
+        "gpu": [
+          "NVIDIA A100-SXM4-40GB"
+        ],
+        "note": "CPU-bound subgraph batching (GPU util 2-9 %); flagbench training_time per run",
+        "kind": "measured",
+        "source": "runs/flag_text/*.json training_time"
+      }
+    }
+  },
+  "earlier_frameworks": {
+    "source": "experiments/gnn/runs/compare/costs.json",
+    "produced_by": "experiments/gnn/collect_costs.py",
+    "frameworks": {
+      "gnn_swap": {
+        "yelpchi": {
+          "llm": "google/gemma-2-9b-it",
+          "engine": "HF transformers generate",
+          "tokenizer": "Gemma-2",
+          "all_arms": {
+            "arms": 6,
+            "requests": 316532,
+            "generated_tokens": 4874124,
+            "gpu_seconds": 34639,
+            "summaries_per_second": 9.138023615000433,
+            "gnn_grid_seconds": 924.59,
+            "prep_seconds": 270,
+            "failed_attempt_seconds": 0,
+            "kind": "measured",
+            "source": "queue status.jsonl node+meta summary jobs; embeddings manifests"
+          },
+          "generation": {
+            "requests": 99510.83333333333,
+            "generated_tokens": 1564926.3333333333,
+            "gpu_seconds": 10889.754450840146,
+            "kind": "pro-rated",
+            "source": "mean over the dataset's arms of each arm's own summary requests (counted exactly) and Gemma tokens; time = requests at the measured all-arm throughput"
+          },
+          "gnn": {
+            "gpu_seconds": 154.09833333333333,
+            "kind": "measured",
+            "source": "embeddings manifests: the arm's own depth/config grid, mean over arms"
+          },
+          "classifier": {
+            "prompt_tokens_mean": 267.96955177743433,
+            "train_seconds_per_seed": 3619.0,
+            "runtime_seconds_per_seed": 5061.87,
+            "kind": "measured",
+            "source": "run_manifest.json, mean over arms with all 5 seeds",
+            "arms_finished": 6
+          },
+          "per_arm": {
+            "yelpchi_bwgnn": {
+              "seeds": 5,
+              "requests": 100812,
+              "generated_tokens": 1589383,
+              "generation_seconds": 11032.14483211808,
+              "gnn_seconds": 30.7,
+              "prompt_tokens_mean": 268.021885625966,
+              "train_seconds_per_seed": 3604.9399999999996,
+              "runtime_seconds_per_seed": 4983.320000000001,
+              "gpu": [
+                "NVIDIA A100-SXM4-80GB"
+              ]
+            },
+            "yelpchi_bwgnn_num": {
+              "seeds": 5,
+              "requests": 100735,
+              "generated_tokens": 1585158,
+              "generation_seconds": 11023.718502394702,
+              "gnn_seconds": 29.47,
+              "prompt_tokens_mean": 267.9376197836167,
+              "train_seconds_per_seed": 3679.84,
+              "runtime_seconds_per_seed": 5066.780000000001,
+              "gpu": [
+                "NVIDIA A100-SXM4-80GB"
+              ]
+            },
+            "yelpchi_pmp_cat": {
+              "seeds": 5,
+              "requests": 100341,
+              "generated_tokens": 1577252,
+              "generation_seconds": 10980.601958095864,
+              "gnn_seconds": 262.49,
+              "prompt_tokens_mean": 267.8873570324575,
+              "train_seconds_per_seed": 3599.8199999999997,
+              "runtime_seconds_per_seed": 4982.879999999999,
+              "gpu": [
+                "NVIDIA A100-SXM4-80GB"
+              ]
+            },
+            "yelpchi_pmp_cat_num": {
+              "seeds": 5,
+              "requests": 94132,
+              "generated_tokens": 1479607,
+              "generation_seconds": 10301.133370401729,
+              "gnn_seconds": 273.82,
+              "prompt_tokens_mean": 268.22757341576505,
+              "train_seconds_per_seed": 3601.2200000000003,
+              "runtime_seconds_per_seed": 4981.120000000001,
+              "gpu": [
+                "NVIDIA A100-SXM4-80GB"
+              ]
+            },
+            "yelpchi_pmp_merge": {
+              "seeds": 5,
+              "requests": 101248,
+              "generated_tokens": 1587167,
+              "generation_seconds": 11079.857556266033,
+              "gnn_seconds": 175.91,
+              "prompt_tokens_mean": 267.79888717156103,
+              "train_seconds_per_seed": 3616.0800000000004,
+              "runtime_seconds_per_seed": 4996.7,
+              "gpu": [
+                "NVIDIA A100-SXM4-80GB"
+              ]
+            },
+            "yelpchi_pmp_merge_num": {
+              "seeds": 5,
+              "requests": 99797,
+              "generated_tokens": 1570991,
+              "generation_seconds": 10921.070485764472,
+              "gnn_seconds": 152.2,
+              "prompt_tokens_mean": 267.9439876352396,
+              "train_seconds_per_seed": 3612.1,
+              "runtime_seconds_per_seed": 5360.42,
+              "gpu": [
+                "NVIDIA A100-SXM4-80GB"
+              ]
+            }
+          }
+        },
+        "amazonvideo": {
+          "llm": "google/gemma-2-9b-it",
+          "engine": "HF transformers generate",
+          "tokenizer": "Gemma-2",
+          "all_arms": {
+            "arms": 6,
+            "requests": 216967,
+            "generated_tokens": 3451146,
+            "gpu_seconds": 25731,
+            "summaries_per_second": 8.43212467451712,
+            "gnn_grid_seconds": 508.01,
+            "prep_seconds": 180,
+            "failed_attempt_seconds": 0,
+            "kind": "measured",
+            "source": "queue status.jsonl node+meta summary jobs; embeddings manifests"
+          },
+          "generation": {
+            "requests": 65316.5,
+            "generated_tokens": 1029514.1666666666,
+            "gpu_seconds": 7746.149697880323,
+            "kind": "pro-rated",
+            "source": "mean over the dataset's arms of each arm's own summary requests (counted exactly) and Gemma tokens; time = requests at the measured all-arm throughput"
+          },
+          "gnn": {
+            "gpu_seconds": 84.66833333333334,
+            "kind": "measured",
+            "source": "embeddings manifests: the arm's own depth/config grid, mean over arms"
+          },
+          "classifier": {
+            "prompt_tokens_mean": 222.00693405168116,
+            "train_seconds_per_seed": 3484.6633333333334,
+            "runtime_seconds_per_seed": 4371.653333333334,
+            "kind": "measured",
+            "source": "run_manifest.json, mean over arms with all 5 seeds",
+            "arms_finished": 6
+          },
+          "per_arm": {
+            "amazonvideo_bwgnn": {
+              "seeds": 5,
+              "requests": 65333,
+              "generated_tokens": 1029902,
+              "generation_seconds": 7748.10650006683,
+              "gnn_seconds": 22.22,
+              "prompt_tokens_mean": 222.001396787389,
+              "train_seconds_per_seed": 3478.96,
+              "runtime_seconds_per_seed": 4240.1,
+              "gpu": [
+                "NVIDIA A100-SXM4-80GB"
+              ]
+            },
+            "amazonvideo_bwgnn_num": {
+              "seeds": 5,
+              "requests": 65577,
+              "generated_tokens": 1031035,
+              "generation_seconds": 7777.043453612761,
+              "gnn_seconds": 23.060000000000002,
+              "prompt_tokens_mean": 221.78649107053775,
+              "train_seconds_per_seed": 3579.0,
+              "runtime_seconds_per_seed": 4532.96,
+              "gpu": [
+                "NVIDIA A100-SXM4-80GB"
+              ]
+            },
+            "amazonvideo_pmp_cat": {
+              "seeds": 5,
+              "requests": 65271,
+              "generated_tokens": 1029629,
+              "generation_seconds": 7740.753667608438,
+              "gnn_seconds": 119.20000000000002,
+              "prompt_tokens_mean": 222.18078419634838,
+              "train_seconds_per_seed": 3393.7200000000003,
+              "runtime_seconds_per_seed": 4247.839999999999,
+              "gpu": [
+                "NVIDIA A100-SXM4-80GB"
+              ]
+            },
+            "amazonvideo_pmp_cat_num": {
+              "seeds": 5,
+              "requests": 65143,
+              "generated_tokens": 1024480,
+              "generation_seconds": 7725.573626404015,
+              "gnn_seconds": 131.62,
+              "prompt_tokens_mean": 221.83877082709768,
+              "train_seconds_per_seed": 3459.3199999999997,
+              "runtime_seconds_per_seed": 4406.0,
+              "gpu": [
+                "NVIDIA A100-SXM4-80GB"
+              ]
+            },
+            "amazonvideo_pmp_merge": {
+              "seeds": 5,
+              "requests": 65229,
+              "generated_tokens": 1031989,
+              "generation_seconds": 7735.772716588237,
+              "gnn_seconds": 103.37,
+              "prompt_tokens_mean": 222.24443779307595,
+              "train_seconds_per_seed": 3514.5,
+              "runtime_seconds_per_seed": 4560.4,
+              "gpu": [
+                "NVIDIA A100-SXM4-80GB"
+              ]
+            },
+            "amazonvideo_pmp_merge_num": {
+              "seeds": 5,
+              "requests": 65346,
+              "generated_tokens": 1030050,
+              "generation_seconds": 7749.6482230016545,
+              "gnn_seconds": 108.53999999999999,
+              "prompt_tokens_mean": 221.98972363563803,
+              "train_seconds_per_seed": 3482.4800000000005,
+              "runtime_seconds_per_seed": 4242.62,
+              "gpu": [
+                "NVIDIA A100-SXM4-80GB"
+              ]
+            }
+          }
+        }
+      },
+      "dgp": {
+        "yelpchi": {
+          "llm": "Qwen/Qwen3-8B",
+          "engine": "HF transformers generate",
+          "tokenizer": "Qwen3",
+          "classifier": {
+            "prompt_tokens_mean": 792.0698608964451,
+            "train_seconds_per_seed": 9668.92,
+            "runtime_seconds_per_seed": 14205.76,
+            "kind": "measured",
+            "source": "runs/dgp_reference/raw manifests; token_usage_dgp_yelpchi.json",
+            "note": "two runs often shared one GPU (DGP-Reproduce README \u00a717), so per-seed times may be inflated"
+          },
+          "generation": {
+            "requests": 222309,
+            "generated_tokens": 8724398,
+            "gpu_seconds": 21172.285714285714,
+            "kind": "estimated",
+            "source": "caches node eab6055fbc8b8443 + metapath e2e0bb54d3f7c08c; time = requests / 10.5 summaries/s (measured rate on AmazonVideo)"
+          }
+        },
+        "amazonvideo": {
+          "llm": "Qwen/Qwen3-8B",
+          "engine": "HF transformers generate",
+          "tokenizer": "Qwen3",
+          "classifier": {
+            "prompt_tokens_mean": 781.5054374937644,
+            "train_seconds_per_seed": 2880.3399999999997,
+            "runtime_seconds_per_seed": 3834.44,
+            "kind": "measured",
+            "source": "runs/dgp_reference/raw manifests; token_usage_dgp_amazonvideo_seed0.json",
+            "note": "two runs often shared one GPU (DGP-Reproduce README \u00a717), so per-seed times may be inflated"
+          },
+          "generation": {
+            "requests": 155576,
+            "generated_tokens": 5460389,
+            "gpu_seconds": 14759.999999999998,
+            "kind": "measured",
+            "source": "caches node 6d167c62839cd689 + metapath b19e6c18ffa0f14f; time MEASURED in research/compute_plan.md"
+          }
+        },
+        "instagram": {
+          "llm": "Qwen/Qwen3-8B",
+          "engine": "HF transformers generate",
+          "tokenizer": "Qwen3",
+          "classifier": {
+            "prompt_tokens_mean": 135.0174930782784,
+            "train_seconds_per_seed": 339.0,
+            "runtime_seconds_per_seed": 490.87999999999994,
+            "kind": "measured",
+            "source": "runs/dgp_reference/raw manifests; token_usage_repro_instagram.json",
+            "note": "two runs often shared one GPU (DGP-Reproduce README \u00a717), so per-seed times may be inflated"
+          },
+          "generation": null
+        },
+        "reddit": {
+          "llm": "Qwen/Qwen3-8B",
+          "engine": "HF transformers generate",
+          "tokenizer": "Qwen3",
+          "classifier": {
+            "prompt_tokens_mean": 254.80004350426884,
+            "train_seconds_per_seed": 1382.6200000000001,
+            "runtime_seconds_per_seed": 2322.24,
+            "kind": "measured",
+            "source": "runs/dgp_reference/raw manifests; token_usage_repro_reddit.json",
+            "note": "two runs often shared one GPU (DGP-Reproduce README \u00a717), so per-seed times may be inflated"
+          },
+          "generation": null
+        }
+      },
+      "flag": {
+        "yelpchi": {
+          "llm": "google/gemma-2-9b-it",
+          "engine": "vLLM",
+          "tokenizer": "Gemma-2",
+          "same_graph": false,
+          "generation": {
+            "md_K2_matched": {
+              "requests": 91908,
+              "generated_tokens": 15030125,
+              "gpu_seconds": 5708.4,
+              "kind": "measured",
+              "source": "cache/llm manifests (discriminative + residual), vLLM"
+            },
+            "cosine": {
+              "requests": 91908,
+              "generated_tokens": 15610773,
+              "gpu_seconds": 7970.7,
+              "kind": "measured",
+              "source": "cache/llm manifests (discriminative + residual), vLLM"
+            }
+          },
+          "best_cell": {
+            "label": "FLAG + features \u00b7 FLAG-MD \u00b7 pmp",
+            "sampler": "md_K2_matched",
+            "runs": 25,
+            "gnn_seconds_per_run": 291.7912,
+            "devices": [
+              "NVIDIA A100-SXM4-80GB",
+              "x86_64"
+            ],
+            "kind": "measured",
+            "source": "results/main(+_gpu) run JSONs: training_time + inference_time"
+          },
+          "classifier": {
+            "prompt_tokens_mean": null,
+            "note": "GNN classifier on text embeddings; no LLM prompt"
+          }
+        },
+        "amazonvideo": {
+          "llm": "google/gemma-2-9b-it",
+          "engine": "vLLM",
+          "tokenizer": "Gemma-2",
+          "same_graph": false,
+          "generation": {
+            "md_K2_matched": {
+              "requests": 12482,
+              "generated_tokens": 1209555,
+              "gpu_seconds": 480.70000000000005,
+              "kind": "measured",
+              "source": "cache/llm manifests (discriminative + residual), vLLM"
+            },
+            "cosine": {
+              "requests": 12482,
+              "generated_tokens": 1328991,
+              "gpu_seconds": 921.1,
+              "kind": "measured",
+              "source": "cache/llm manifests (discriminative + residual), vLLM"
+            }
+          },
+          "best_cell": {
+            "label": "FLAG + features \u00b7 FLAG-MD \u00b7 gcn",
+            "sampler": "md_K2_matched",
+            "runs": 25,
+            "gnn_seconds_per_run": 11.985199999999999,
+            "devices": [
+              "x86_64"
+            ],
+            "kind": "measured",
+            "source": "results/main(+_gpu) run JSONs: training_time + inference_time"
+          },
+          "classifier": {
+            "prompt_tokens_mean": null,
+            "note": "GNN classifier on text embeddings; no LLM prompt"
+          }
+        },
+        "instagram": {
+          "llm": "google/gemma-2-9b-it",
+          "engine": "vLLM",
+          "tokenizer": "Gemma-2",
+          "same_graph": true,
+          "generation": {
+            "md_K2_matched": {
+              "requests": 15892,
+              "generated_tokens": 1058088,
+              "gpu_seconds": 2357.3999999999996,
+              "kind": "measured",
+              "source": "cache/llm manifests (discriminative + residual), vLLM"
+            },
+            "cosine": {
+              "requests": 15892,
+              "generated_tokens": 1035828,
+              "gpu_seconds": 2512.0,
+              "kind": "measured",
+              "source": "cache/llm manifests (discriminative + residual), vLLM"
+            }
+          },
+          "best_cell": {
+            "label": "FLAG \u00b7 FLAG-MD \u00b7 gat",
+            "sampler": "md_K2_matched",
+            "runs": 25,
+            "gnn_seconds_per_run": 33.6484,
+            "devices": [
+              "x86_64"
+            ],
+            "kind": "measured",
+            "source": "results/main(+_gpu) run JSONs: training_time + inference_time"
+          },
+          "classifier": {
+            "prompt_tokens_mean": null,
+            "note": "GNN classifier on text embeddings; no LLM prompt"
+          }
+        },
+        "reddit": {
+          "llm": "google/gemma-2-9b-it",
+          "engine": "vLLM",
+          "tokenizer": "Gemma-2",
+          "same_graph": true,
+          "generation": {
+            "md_K2_matched": {
+              "requests": 36778,
+              "generated_tokens": 3736042,
+              "gpu_seconds": 1660.6,
+              "kind": "measured",
+              "source": "cache/llm manifests (discriminative + residual), vLLM"
+            },
+            "cosine": {
+              "requests": 36778,
+              "generated_tokens": 3790294,
+              "gpu_seconds": 2953.5,
+              "kind": "measured",
+              "source": "cache/llm manifests (discriminative + residual), vLLM"
+            }
+          },
+          "best_cell": {
+            "label": "FLAG \u00b7 FLAG-MD \u00b7 gat",
+            "sampler": "md_K2_matched",
+            "runs": 25,
+            "gnn_seconds_per_run": 57.276399999999995,
+            "devices": [
+              "x86_64"
+            ],
+            "kind": "measured",
+            "source": "results/main(+_gpu) run JSONs: training_time + inference_time"
+          },
+          "classifier": {
+            "prompt_tokens_mean": null,
+            "note": "GNN classifier on text embeddings; no LLM prompt"
+          }
+        }
+      }
+    },
+    "totals": {
+      "yelpchi": {
+        "gnn_swap_arm": {
+          "generation_h": 3.0249317919000407,
+          "gnn_h": 0.04280509259259259,
+          "training_h": 7.030374999999999,
+          "note": "one arm: its own summaries (pro-rated time), its GNN grid, 5 seeds"
+        },
+        "dgp": {
+          "generation_h": 5.881190476190476,
+          "training_h": 19.730222222222224,
+          "generation_kind": "estimated"
+        },
+        "flag_best": {
+          "generation_h": 1.5856666666666666,
+          "gnn_device": "GPU",
+          "training_h": 2.0263277777777775,
+          "note": "FLAG + features \u00b7 FLAG-MD \u00b7 pmp; 25 runs"
+        }
+      },
+      "amazonvideo": {
+        "gnn_swap_arm": {
+          "generation_h": 2.1517082494112008,
+          "gnn_h": 0.02351898148148148,
+          "training_h": 6.071740740740742,
+          "note": "one arm: its own summaries (pro-rated time), its GNN grid, 5 seeds"
+        },
+        "dgp": {
+          "generation_h": 4.1,
+          "training_h": 5.325611111111112,
+          "generation_kind": "measured"
+        },
+        "flag_best": {
+          "generation_h": 0.1335277777777778,
+          "gnn_device": "CPU",
+          "training_h": 0.08323055555555556,
+          "note": "FLAG + features \u00b7 FLAG-MD \u00b7 gcn; 25 runs"
+        }
+      },
+      "instagram": {
+        "dgp": {
+          "generation_h": null,
+          "training_h": 0.6817777777777777,
+          "generation_kind": "not recorded"
+        },
+        "flag_best": {
+          "generation_h": 0.6548333333333333,
+          "gnn_device": "CPU",
+          "training_h": 0.23366944444444446,
+          "note": "FLAG \u00b7 FLAG-MD \u00b7 gat; 25 runs"
+        }
+      },
+      "reddit": {
+        "dgp": {
+          "generation_h": null,
+          "training_h": 3.225333333333333,
+          "generation_kind": "not recorded"
+        },
+        "flag_best": {
+          "generation_h": 0.46127777777777773,
+          "gnn_device": "CPU",
+          "training_h": 0.39775277777777773,
+          "note": "FLAG \u00b7 FLAG-MD \u00b7 gat; 25 runs"
+        }
+      }
+    },
+    "caveats": [
+      "Token counts use each framework's own tokenizer (Gemma-2 for the arms and FLAG, Qwen3 for DGP).",
+      "FLAG generated with vLLM; DGP and the arms used HF generate, which is several times slower per token, so generation time is not a like-for-like efficiency measure.",
+      "Generation input (prompt) tokens are not recorded by any of the three; only generated tokens are counted.",
+      "LLM work ran on A100-SXM4-80GB for all three; DGP seeds often shared a GPU (two runs per GPU). Some FLAG GNN runs ran on CPU (device x86_64), so totals are compute hours, not all GPU-hours.",
+      "FLAG's text-encoder (sentence embedding) step is not timed in its records and is not included.",
+      "FLAG YelpChi/AmazonVideo use different, smaller graphs than DGP and the arms."
+    ],
+    "known_gaps": [
+      "DGP Instagram: summary generation timed here on a 500-request sample (0.83 GPU-h on A100-40GB; the same method on AmazonVideo gives 7.84 GPU-h against DGP's recorded 4.1 GPU-h on A100-80GB, so ~0.43 GPU-h in DGP's setting). Tokens from the sample match the real run within 0.1-1.6 % on AmazonVideo/YelpChi.",
+      "DGP Reddit: generation still missing; the pilot ran out of memory on A100-40GB at DGP's batch size 16.",
+      "DGP YelpChi: generation time estimated (10.5 summaries/s); the pilot here gives 10.83 GPU-h on A100-40GB (~5.7 GPU-h after the AmazonVideo calibration), consistent with the earlier 5.9 GPU-h estimate.",
+      "Generation input tokens: now recounted exactly for Ours, FLAG and DGP YelpChi/AmazonVideo; DGP Instagram metapath part estimated from the sample; DGP Reddit metapath part missing.",
+      "Text-encoder time not recorded for any earlier framework (DeBERTa for DGP/Ours, MiniLM for FLAG); the DeBERTa/MiniLM rows re-measured here for YelpChi/AmazonVideo apply to Ours (same embeddings).",
+      "Ours (PMP/BWGNN) on Instagram / Reddit: not in this collector (gnn_swap covers YelpChi / AmazonVideo)."
+    ]
+  },
+  "text_encoders_remeasured": [
+    {
+      "dataset": "amazonvideo",
+      "encoder": "microsoft/deberta-v3-base@8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+      "nodes": 37126,
+      "input_tokens": 3828495,
+      "max_length": 512,
+      "texts_truncated": 1421,
+      "seconds": 89.18,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "peak_gpu_mem_gb": 6.727,
+      "torch": "2.14.1+cu130",
+      "cache_compared": "runs/cache/embeddings/1d2de51b10f976a3/text_embeddings.npy",
+      "max_abs_diff_vs_cache": 0.0,
+      "measured_at": "2026-11-28T05:57:52Z",
+      "note": "re-measured 2026-11-28; the original encoding run was not timed"
+    },
+    {
+      "dataset": "amazonvideo",
+      "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+      "nodes": 37126,
+      "input_tokens": 3275459,
+      "max_length": 256,
+      "texts_truncated": 3855,
+      "seconds": 12.77,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "peak_gpu_mem_gb": 1.328,
+      "torch": "2.14.0+cu130",
+      "cache_compared": "/workspace/FLAG-Reproduce/cache/embeddings/ours_amazonvideo__all-MiniLM-L6-v2__raw.pt",
+      "max_abs_diff_vs_cache": 0.0,
+      "measured_at": "2026-11-28T05:56:36Z",
+      "note": "re-measured 2026-11-28; the original encoding run was not timed"
+    },
+    {
+      "dataset": "yelpchi",
+      "encoder": "microsoft/deberta-v3-base@8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+      "nodes": 67395,
+      "input_tokens": 11293456,
+      "max_length": 512,
+      "texts_truncated": 2384,
+      "seconds": 235.3,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "peak_gpu_mem_gb": 6.727,
+      "torch": "2.14.1+cu130",
+      "cache_compared": "runs/cache/embeddings/ab2dacdd68594fb4/text_embeddings.npy",
+      "max_abs_diff_vs_cache": 0.0,
+      "measured_at": "2026-11-28T06:00:23Z",
+      "note": "re-measured 2026-11-28; the original encoding run was not timed"
+    },
+    {
+      "dataset": "yelpchi",
+      "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+      "nodes": 67395,
+      "input_tokens": 9924124,
+      "max_length": 256,
+      "texts_truncated": 14759,
+      "seconds": 33.09,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "peak_gpu_mem_gb": 1.328,
+      "torch": "2.14.0+cu130",
+      "cache_compared": "/workspace/FLAG-Reproduce/cache/embeddings/ours_yelpchi__all-MiniLM-L6-v2__raw.pt",
+      "max_abs_diff_vs_cache": 0.0,
+      "measured_at": "2026-11-28T05:57:00Z",
+      "note": "re-measured 2026-11-28; the original encoding run was not timed"
+    }
+  ],
+  "earlier_frameworks_prompt_tokens": {
+    "ours_arms": {
+      "yelpchi": {
+        "input_tokens_all_arms": 33507247,
+        "input_tokens_arm_mean": 14792926.5,
+        "per_arm": {
+          "yelpchi_bwgnn": 15101928,
+          "yelpchi_bwgnn_num": 15097101,
+          "yelpchi_pmp_cat": 14913711,
+          "yelpchi_pmp_cat_num": 13688136,
+          "yelpchi_pmp_merge": 15028605,
+          "yelpchi_pmp_merge_num": 14928078
+        },
+        "tokenizer": "google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819",
+        "kind": "exact (rebuilt prompts)"
+      },
+      "amazonvideo": {
+        "input_tokens_all_arms": 20533643,
+        "input_tokens_arm_mean": 7391697.166666667,
+        "per_arm": {
+          "amazonvideo_bwgnn": 7403615,
+          "amazonvideo_bwgnn_num": 7408309,
+          "amazonvideo_pmp_cat": 7367508,
+          "amazonvideo_pmp_cat_num": 7334870,
+          "amazonvideo_pmp_merge": 7436909,
+          "amazonvideo_pmp_merge_num": 7398972
+        },
+        "tokenizer": "google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819",
+        "kind": "exact (rebuilt prompts)"
+      }
+    },
+    "dgp": {
+      "yelpchi": {
+        "node_requests": 60013,
+        "node_input_tokens": 12361508,
+        "metapath_requests": 162296,
+        "metapath_input_tokens": 24805714,
+        "input_tokens": 37167222,
+        "kind": "exact (rebuilt prompts)",
+        "check": {
+          "metapath_keys_rebuilt_found_in_cache": 162296,
+          "of": 162296,
+          "cache_size": 162296,
+          "node_keys_found": 60013,
+          "node_of": 60013
+        }
+      },
+      "amazonvideo": {
+        "node_requests": 35747,
+        "node_input_tokens": 5046359,
+        "metapath_requests": 119829,
+        "metapath_input_tokens": 15871679,
+        "input_tokens": 20918038,
+        "kind": "exact (rebuilt prompts)",
+        "check": {
+          "metapath_keys_rebuilt_found_in_cache": 119829,
+          "of": 119829,
+          "cache_size": 119829,
+          "node_keys_found": 35747,
+          "node_of": 35747
+        }
+      },
+      "instagram": {
+        "node_requests": 6224,
+        "node_input_tokens": 393039,
+        "metapath_requests": 12917,
+        "metapath_input_tokens": 1506045,
+        "input_tokens": 1899084,
+        "kind": "node exact; metapath estimated from the timed 500-request sample (node summaries not kept)",
+        "check": null
+      },
+      "reddit": {
+        "node_requests": 15206,
+        "node_input_tokens": 3207155,
+        "metapath_requests": 29367,
+        "metapath_input_tokens": null,
+        "input_tokens": null,
+        "kind": "node exact; metapath missing (pilot did not finish: out of GPU memory on A100-40GB)",
+        "check": null
+      }
+    },
+    "flag": {
+      "yelpchi": {
+        "cosine": {
+          "requests_sent": 91908,
+          "input_tokens_sent": 174212094,
+          "input_tokens_all_subgraphs": 174212094,
+          "kinds": 2,
+          "flag_dataset": "yelpchi_text",
+          "kind": "exact (rebuilt prompts, Gemma-2 tokens)"
+        },
+        "md_K2_matched": {
+          "requests_sent": 66494,
+          "input_tokens_sent": 126593079,
+          "input_tokens_all_subgraphs": 168619610,
+          "kinds": 2,
+          "flag_dataset": "yelpchi_text",
+          "kind": "exact (rebuilt prompts, Gemma-2 tokens)"
+        }
+      },
+      "amazonvideo": {
+        "cosine": {
+          "requests_sent": 12482,
+          "input_tokens_sent": 19189957,
+          "input_tokens_all_subgraphs": 19189957,
+          "kinds": 2,
+          "flag_dataset": "amazon_video_text",
+          "kind": "exact (rebuilt prompts, Gemma-2 tokens)"
+        },
+        "md_K2_matched": {
+          "requests_sent": 7696,
+          "input_tokens_sent": 12359556,
+          "input_tokens_all_subgraphs": 16159061,
+          "kinds": 2,
+          "flag_dataset": "amazon_video_text",
+          "kind": "exact (rebuilt prompts, Gemma-2 tokens)"
+        }
+      },
+      "instagram": {
+        "cosine": {
+          "requests_sent": 15892,
+          "input_tokens_sent": 31027528,
+          "input_tokens_all_subgraphs": 31027528,
+          "kinds": 2,
+          "flag_dataset": "instagram",
+          "kind": "exact (rebuilt prompts, Gemma-2 tokens)"
+        },
+        "md_K2_matched": {
+          "requests_sent": 10980,
+          "input_tokens_sent": 27064754,
+          "input_tokens_all_subgraphs": 29235008,
+          "kinds": 2,
+          "flag_dataset": "instagram",
+          "kind": "exact (rebuilt prompts, Gemma-2 tokens)"
+        }
+      },
+      "reddit": {
+        "cosine": {
+          "requests_sent": 36778,
+          "input_tokens_sent": 59224863,
+          "input_tokens_all_subgraphs": 59224863,
+          "kinds": 2,
+          "flag_dataset": "reddit",
+          "kind": "exact (rebuilt prompts, Gemma-2 tokens)"
+        },
+        "md_K2_matched": {
+          "requests_sent": 10098,
+          "input_tokens_sent": 29569005,
+          "input_tokens_all_subgraphs": 57793507,
+          "kinds": 2,
+          "flag_dataset": "reddit",
+          "kind": "exact (rebuilt prompts, Gemma-2 tokens)"
+        }
+      },
+      "amazon_musical": {
+        "cosine": {
+          "requests_sent": 23888,
+          "input_tokens_sent": 55499346,
+          "input_tokens_all_subgraphs": 55499346,
+          "kinds": 2,
+          "flag_dataset": "amazon_text",
+          "kind": "exact (rebuilt prompts, Gemma-2 tokens)"
+        },
+        "md_K2_matched": {
+          "requests_sent": 22876,
+          "input_tokens_sent": 53548962,
+          "input_tokens_all_subgraphs": 55995258,
+          "kinds": 2,
+          "flag_dataset": "amazon_text",
+          "kind": "exact (rebuilt prompts, Gemma-2 tokens)"
+        }
+      }
+    }
+  },
+  "dgp_generation_measured_here": {
+    "instagram": {
+      "requests": 19141,
+      "gpu_seconds": 2994,
+      "gpu_hours": 0.83,
+      "input_tokens": 1904381,
+      "generated_tokens": 672608,
+      "kind": "estimated from a timed uniform sample",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "engine": "HF transformers generate (DGP QwenSummarizer)",
+      "node": {
+        "requests_total": 6224,
+        "seconds_per_request": 0.13088108682632446
+      },
+      "metapath": {
+        "requests_total": 12917,
+        "seconds_per_request": 0.1687161874771118
+      },
+      "role": "estimate",
+      "source": "runs/dgp_gen_pilot/instagram/pilot.json"
+    },
+    "reddit": {
+      "requests": 44573,
+      "gpu_seconds": 8496,
+      "gpu_hours": 2.36,
+      "input_tokens": 6611253,
+      "generated_tokens": 1409851,
+      "kind": "estimated from a timed uniform sample",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "engine": "HF transformers generate (DGP QwenSummarizer)",
+      "node": {
+        "requests_total": 15206,
+        "seconds_per_request": 0.2620138988494873
+      },
+      "metapath": {
+        "requests_total": 29367,
+        "seconds_per_request": 0.1536584391593933
+      },
+      "role": "estimate",
+      "source": "runs/dgp_gen_pilot/reddit/pilot.json"
+    },
+    "amazonvideo": {
+      "requests": 155576,
+      "gpu_seconds": 28218,
+      "gpu_hours": 7.84,
+      "input_tokens": 21258199,
+      "generated_tokens": 5464539,
+      "kind": "estimated from a timed uniform sample",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "engine": "HF transformers generate (DGP QwenSummarizer)",
+      "node": {
+        "requests_total": 35747,
+        "seconds_per_request": 0.21786943006515502
+      },
+      "metapath": {
+        "requests_total": 119829,
+        "seconds_per_request": 0.17049531602859497
+      },
+      "role": "calibration against the recorded value",
+      "source": "runs/dgp_gen_pilot/amazonvideo/pilot.json"
+    },
+    "yelpchi": {
+      "requests": 222309,
+      "gpu_seconds": 39000,
+      "gpu_hours": 10.83,
+      "input_tokens": 36511208,
+      "generated_tokens": 8561594,
+      "kind": "estimated from a timed uniform sample",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "engine": "HF transformers generate (DGP QwenSummarizer)",
+      "node": {
+        "requests_total": 60013,
+        "seconds_per_request": 0.19273246574401856
+      },
+      "metapath": {
+        "requests_total": 162296,
+        "seconds_per_request": 0.1690398530960083
+      },
+      "role": "calibration against the recorded value",
+      "source": "runs/dgp_gen_pilot/yelpchi/pilot.json"
+    }
+  },
+  "phase2_flag_llm_pilot": {
+    "yelpchi": {
+      "subgraphs": 67395,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "estimated_gpu_hours_both_kinds": 19.22,
+      "per_kind": {
+        "discriminative": {
+          "sample_seconds": 313.4,
+          "format_failures": 0,
+          "requests": 67395,
+          "gpu_seconds": 42243.0,
+          "prompt_tokens": 122158964,
+          "generated_tokens": 18042585
+        },
+        "residual": {
+          "sample_seconds": 200.0,
+          "format_failures": 13,
+          "requests": 67395,
+          "gpu_seconds": 26959.0,
+          "prompt_tokens": 124787369,
+          "generated_tokens": 9661882
+        }
+      },
+      "kind": "estimated from a timed 500-subgraph sample (FLAG's vLLM enhancer)"
+    },
+    "amazonvideo": {
+      "subgraphs": 37126,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "estimated_gpu_hours_both_kinds": 5.58,
+      "per_kind": {
+        "discriminative": {
+          "sample_seconds": 166.2,
+          "format_failures": 1,
+          "requests": 37126,
+          "gpu_seconds": 12339.0,
+          "prompt_tokens": 39259483,
+          "generated_tokens": 8664614
+        },
+        "residual": {
+          "sample_seconds": 104.3,
+          "format_failures": 4,
+          "requests": 37126,
+          "gpu_seconds": 7747.0,
+          "prompt_tokens": 40707397,
+          "generated_tokens": 4597981
+        }
+      },
+      "kind": "estimated from a timed 500-subgraph sample (FLAG's vLLM enhancer)"
+    }
+  },
+  "phase2_flag_llm_full": {
+    "yelpchi": {
+      "llm_generation": {
+        "discriminative": {
+          "requests": 67395,
+          "prompt_tokens": 126613874,
+          "generated_tokens": 18356900,
+          "outputs_at_max_new_tokens": 89,
+          "gpu_seconds": 45469.3,
+          "lost_gpu_seconds_failed_first_run": 45466.8
+        },
+        "residual": {
+          "requests": 67395,
+          "prompt_tokens": 129242279,
+          "generated_tokens": 9630073,
+          "outputs_at_max_new_tokens": 239,
+          "gpu_seconds": 28850.4,
+          "lost_gpu_seconds_failed_first_run": 28870.0
+        }
+      },
+      "training": {
+        "pmp": {
+          "runs": 25,
+          "total_seconds": 4277.4,
+          "peak_gpu_mem_mb": 67.4,
+          "gpu": [
+            "NVIDIA A100-SXM4-40GB"
+          ]
+        },
+        "bwgnn": {
+          "runs": 25,
+          "total_seconds": 3620.6,
+          "peak_gpu_mem_mb": 66.4,
+          "gpu": [
+            "NVIDIA A100-SXM4-40GB"
+          ]
+        }
+      },
+      "gpu": "NVIDIA A100-SXM4-40GB, 4 shards in parallel",
+      "kind": "measured",
+      "source": "runs/flag_gen/*, runs/flag_llm/*.json"
+    },
+    "amazonvideo": {
+      "llm_generation": {
+        "discriminative": {
+          "requests": 37126,
+          "prompt_tokens": 40122709,
+          "generated_tokens": 8756079,
+          "outputs_at_max_new_tokens": 5,
+          "gpu_seconds": 13187.0,
+          "lost_gpu_seconds_failed_first_run": 0.0
+        },
+        "residual": {
+          "requests": 37126,
+          "prompt_tokens": 41570623,
+          "generated_tokens": 4625143,
+          "outputs_at_max_new_tokens": 37,
+          "gpu_seconds": 8478.5,
+          "lost_gpu_seconds_failed_first_run": 0.0
+        }
+      },
+      "training": {
+        "pmp": {
+          "runs": 25,
+          "total_seconds": 4153.8,
+          "peak_gpu_mem_mb": 67.1,
+          "gpu": [
+            "NVIDIA A100-SXM4-40GB"
+          ]
+        },
+        "bwgnn": {
+          "runs": 25,
+          "total_seconds": 3238.0,
+          "peak_gpu_mem_mb": 66.2,
+          "gpu": [
+            "NVIDIA A100-SXM4-40GB"
+          ]
+        }
+      },
+      "gpu": "NVIDIA A100-SXM4-40GB, 4 shards in parallel",
+      "kind": "measured",
+      "source": "runs/flag_gen/*, runs/flag_llm/*.json"
+    }
+  },
+  "phase5_ours_amazon_musical": {
+    "pmp_cat": {
+      "runs": 5,
+      "run_hash": "2e15658e40",
+      "queue_job_gpu_seconds": 86665,
+      "queue_jobs": 23,
+      "train_seconds_total": 68971.7,
+      "runtime_seconds_total": 77347.7,
+      "gpu_hours": 24.07,
+      "peak_gpu_mem_gb": 22.4,
+      "prompt_tokens_mean": 628.1,
+      "gpu": [
+        "NVIDIA A100-SXM4-80GB"
+      ],
+      "kind": "measured",
+      "source": "experiments/gnn/runs/queue_stage2_80gb/status.jsonl (job seconds: trim, node/metapath summaries, 5 training seeds) + results/raw/amazon_musical_seed*_<hash>/run_manifest.json"
+    },
+    "bwgnn": {
+      "runs": 5,
+      "run_hash": "09884e82c7",
+      "queue_job_gpu_seconds": 80440,
+      "queue_jobs": 23,
+      "train_seconds_total": 69056.0,
+      "runtime_seconds_total": 76657.6,
+      "gpu_hours": 22.34,
+      "peak_gpu_mem_gb": 22.33,
+      "prompt_tokens_mean": 628.5,
+      "gpu": [
+        "NVIDIA A100-SXM4-80GB"
+      ],
+      "kind": "measured",
+      "source": "experiments/gnn/runs/queue_stage2_80gb/status.jsonl (job seconds: trim, node/metapath summaries, 5 training seeds) + results/raw/amazon_musical_seed*_<hash>/run_manifest.json"
+    }
+  },
+  "graph_llm_extras": {
+    "llaga": {
+      "amazon_musical": {
+        "runs": 5,
+        "gpu_hours": 1.6,
+        "gpu": [
+          "NVIDIA A100-SXM4-80GB"
+        ],
+        "torch": [
+          "2.1.0+cu118"
+        ],
+        "cuda": [
+          "11.8"
+        ],
+        "kind": "measured",
+        "source": "experiments/baselines/runs/llaga/amazon_musical/seed*/run_manifest.json",
+        "peak_gpu_mem_mb": 31029,
+        "train_seconds_total": 2206.0,
+        "eval_seconds_total": 3554.0,
+        "llm": "lmsys/vicuna-7b-v1.5-16k (frozen; projector trained)"
+      },
+      "amazonvideo": {
+        "runs": 5,
+        "gpu_hours": 1.474,
+        "gpu": [
+          "NVIDIA A100-SXM4-80GB"
+        ],
+        "torch": [
+          "2.1.0+cu118"
+        ],
+        "cuda": [
+          "11.8"
+        ],
+        "kind": "measured",
+        "source": "experiments/baselines/runs/llaga/amazonvideo/seed*/run_manifest.json",
+        "peak_gpu_mem_mb": 30895,
+        "train_seconds_total": 1159.0,
+        "eval_seconds_total": 4146.0,
+        "llm": "lmsys/vicuna-7b-v1.5-16k (frozen; projector trained)"
+      },
+      "instagram": {
+        "runs": 5,
+        "gpu_hours": 0.609,
+        "gpu": [
+          "NVIDIA A100-SXM4-80GB"
+        ],
+        "torch": [
+          "2.1.0+cu118"
+        ],
+        "cuda": [
+          "11.8"
+        ],
+        "kind": "measured",
+        "source": "experiments/baselines/runs/llaga/instagram/seed*/run_manifest.json",
+        "peak_gpu_mem_mb": 30645,
+        "train_seconds_total": 416.0,
+        "eval_seconds_total": 1777.0,
+        "llm": "lmsys/vicuna-7b-v1.5-16k (frozen; projector trained)"
+      },
+      "reddit": {
+        "runs": 5,
+        "gpu_hours": 1.585,
+        "gpu": [
+          "NVIDIA A100-SXM4-80GB"
+        ],
+        "torch": [
+          "2.1.0+cu118"
+        ],
+        "cuda": [
+          "11.8"
+        ],
+        "kind": "measured",
+        "source": "experiments/baselines/runs/llaga/reddit/seed*/run_manifest.json",
+        "peak_gpu_mem_mb": 30679,
+        "train_seconds_total": 1237.0,
+        "eval_seconds_total": 4468.0,
+        "llm": "lmsys/vicuna-7b-v1.5-16k (frozen; projector trained)"
+      },
+      "yelpchi": {
+        "runs": 5,
+        "gpu_hours": 1.081,
+        "gpu": [
+          "NVIDIA A100-SXM4-80GB"
+        ],
+        "torch": [
+          "2.1.0+cu118"
+        ],
+        "cuda": [
+          "11.8"
+        ],
+        "kind": "measured",
+        "source": "experiments/baselines/runs/llaga/yelpchi/seed*/run_manifest.json",
+        "peak_gpu_mem_mb": 30889,
+        "train_seconds_total": 708.0,
+        "eval_seconds_total": 3182.0,
+        "llm": "lmsys/vicuna-7b-v1.5-16k (frozen; projector trained)"
+      },
+      "_failed_attempts_not_in_totals": [
+        [
+          "instagram s2 NaN re-score (B55), bf16 re-eval of 35 rows",
+          0.02
+        ],
+        [
+          "yelpchi s3 + amazonvideo s4 lost to the host crash (B56)",
+          0.15
+        ]
+      ]
+    },
+    "graphadapter": {
+      "amazon_musical": {
+        "runs": 5,
+        "gpu_hours": 2.654,
+        "gpu": [
+          "NVIDIA A100-SXM4-80GB"
+        ],
+        "torch": [
+          "1.13.1+cu117"
+        ],
+        "cuda": [
+          "11.7"
+        ],
+        "kind": "measured",
+        "source": "experiments/baselines/runs/graphadapter/amazon_musical/seed*/run_manifest.json",
+        "peak_gpu_mem_mb": 69151,
+        "shared_stage_seconds": {
+          "preprocess_pretrain": 1450,
+          "preprocess_prompt": 1373,
+          "pretrain": 6574
+        },
+        "finetune_seconds_total": 157,
+        "llm": "meta-llama/Llama-2-13b-hf (frozen; token states, GNN adapter)"
+      },
+      "amazonvideo": {
+        "runs": 5,
+        "gpu_hours": 2.707,
+        "gpu": [
+          "NVIDIA A100-SXM4-80GB"
+        ],
+        "torch": [
+          "1.13.1+cu117"
+        ],
+        "cuda": [
+          "11.7"
+        ],
+        "kind": "measured",
+        "source": "experiments/baselines/runs/graphadapter/amazonvideo/seed*/run_manifest.json",
+        "peak_gpu_mem_mb": 29059,
+        "shared_stage_seconds": {
+          "preprocess_pretrain": 1653,
+          "preprocess_prompt": 1606,
+          "pretrain": 6289
+        },
+        "finetune_seconds_total": 197,
+        "llm": "meta-llama/Llama-2-13b-hf (frozen; token states, GNN adapter)"
+      },
+      "instagram": {
+        "runs": 5,
+        "gpu_hours": 0.278,
+        "gpu": [
+          "NVIDIA A100-SXM4-80GB"
+        ],
+        "torch": [
+          "1.13.1+cu117"
+        ],
+        "cuda": [
+          "11.7"
+        ],
+        "kind": "measured",
+        "source": "experiments/baselines/runs/graphadapter/instagram/seed*/run_manifest.json",
+        "peak_gpu_mem_mb": 28919,
+        "shared_stage_seconds": {
+          "preprocess_pretrain": 207,
+          "preprocess_prompt": 203,
+          "pretrain": 550
+        },
+        "finetune_seconds_total": 41,
+        "llm": "meta-llama/Llama-2-13b-hf (frozen; token states, GNN adapter)"
+      },
+      "reddit": {
+        "runs": 5,
+        "gpu_hours": 1.962,
+        "gpu": [
+          "NVIDIA A100-SXM4-80GB"
+        ],
+        "torch": [
+          "1.13.1+cu117"
+        ],
+        "cuda": [
+          "11.7"
+        ],
+        "kind": "measured",
+        "source": "experiments/baselines/runs/graphadapter/reddit/seed*/run_manifest.json",
+        "peak_gpu_mem_mb": 75917,
+        "shared_stage_seconds": {
+          "preprocess_pretrain": 1128,
+          "preprocess_prompt": 1117,
+          "pretrain": 4768
+        },
+        "finetune_seconds_total": 51,
+        "llm": "meta-llama/Llama-2-13b-hf (frozen; token states, GNN adapter)"
+      },
+      "yelpchi": {
+        "runs": 5,
+        "gpu_hours": 6.788,
+        "gpu": [
+          "NVIDIA A100-SXM4-80GB"
+        ],
+        "torch": [
+          "1.13.1+cu117"
+        ],
+        "cuda": [
+          "11.7"
+        ],
+        "kind": "measured",
+        "source": "experiments/baselines/runs/graphadapter/yelpchi/seed*/run_manifest.json",
+        "peak_gpu_mem_mb": 29091,
+        "shared_stage_seconds": {
+          "preprocess_pretrain": 3763,
+          "preprocess_prompt": 3744,
+          "pretrain": 16615
+        },
+        "finetune_seconds_total": 316,
+        "llm": "meta-llama/Llama-2-13b-hf (frozen; token states, GNN adapter)"
+      },
+      "_failed_attempts_not_in_totals": [
+        [
+          "amazon_musical stage 1 attempt 2: disk full at conversion (B62)",
+          0.4
+        ],
+        [
+          "amazon_musical stage 1 + prompt stage attempt 3, pretrain crashed at the first eval (B63)",
+          0.8
+        ],
+        [
+          "amazon_musical / amazonvideo / instagram / reddit failed starts (allow_pickle, tokenizer, empty batch, mask bug; B57-B61)",
+          0.1
+        ]
+      ]
+    }
+  }
+}

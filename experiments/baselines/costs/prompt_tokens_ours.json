@@ -1,0 +1,124 @@
+{
+ "yelpchi": {
+  "tokenizer": "google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "per_arm": {
+   "yelpchi_bwgnn": {
+    "node_requests": 59219,
+    "node_input_tokens": 11665727,
+    "metapath_requests": 41593,
+    "metapath_input_tokens": 3436201,
+    "input_tokens": 15101928,
+    "metapath_keys_missing_from_store": 0
+   },
+   "yelpchi_bwgnn_num": {
+    "node_requests": 59142,
+    "node_input_tokens": 11664362,
+    "metapath_requests": 41593,
+    "metapath_input_tokens": 3432739,
+    "input_tokens": 15097101,
+    "metapath_keys_missing_from_store": 0
+   },
+   "yelpchi_pmp_cat": {
+    "node_requests": 58748,
+    "node_input_tokens": 11489912,
+    "metapath_requests": 41593,
+    "metapath_input_tokens": 3423799,
+    "input_tokens": 14913711,
+    "metapath_keys_missing_from_store": 0
+   },
+   "yelpchi_pmp_cat_num": {
+    "node_requests": 52539,
+    "node_input_tokens": 10249258,
+    "metapath_requests": 41593,
+    "metapath_input_tokens": 3438878,
+    "input_tokens": 13688136,
+    "metapath_keys_missing_from_store": 0
+   },
+   "yelpchi_pmp_merge": {
+    "node_requests": 59655,
+    "node_input_tokens": 11614562,
+    "metapath_requests": 41593,
+    "metapath_input_tokens": 3414043,
+    "input_tokens": 15028605,
+    "metapath_keys_missing_from_store": 0
+   },
+   "yelpchi_pmp_merge_num": {
+    "node_requests": 58204,
+    "node_input_tokens": 11506384,
+    "metapath_requests": 41593,
+    "metapath_input_tokens": 3421694,
+    "input_tokens": 14928078,
+    "metapath_keys_missing_from_store": 0
+   }
+  },
+  "all_arms": {
+   "node_requests": 66974,
+   "node_input_tokens": 12939893,
+   "metapath_requests": 249558,
+   "metapath_input_tokens": 20567354,
+   "input_tokens": 33507247
+  },
+  "arm_mean_input_tokens": 14792926.5
+ },
+ "amazonvideo": {
+  "tokenizer": "google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "per_arm": {
+   "amazonvideo_bwgnn": {
+    "node_requests": 35355,
+    "node_input_tokens": 4824947,
+    "metapath_requests": 29978,
+    "metapath_input_tokens": 2578668,
+    "input_tokens": 7403615,
+    "metapath_keys_missing_from_store": 0
+   },
+   "amazonvideo_bwgnn_num": {
+    "node_requests": 35599,
+    "node_input_tokens": 4834348,
+    "metapath_requests": 29978,
+    "metapath_input_tokens": 2573961,
+    "input_tokens": 7408309,
+    "metapath_keys_missing_from_store": 0
+   },
+   "amazonvideo_pmp_cat": {
+    "node_requests": 35293,
+    "node_input_tokens": 4798265,
+    "metapath_requests": 29978,
+    "metapath_input_tokens": 2569243,
+    "input_tokens": 7367508,
+    "metapath_keys_missing_from_store": 0
+   },
+   "amazonvideo_pmp_cat_num": {
+    "node_requests": 35165,
+    "node_input_tokens": 4768709,
+    "metapath_requests": 29978,
+    "metapath_input_tokens": 2566161,
+    "input_tokens": 7334870,
+    "metapath_keys_missing_from_store": 0
+   },
+   "amazonvideo_pmp_merge": {
+    "node_requests": 35251,
+    "node_input_tokens": 4843098,
+    "metapath_requests": 29978,
+    "metapath_input_tokens": 2593811,
+    "input_tokens": 7436909,
+    "metapath_keys_missing_from_store": 0
+   },
+   "amazonvideo_pmp_merge_num": {
+    "node_requests": 35368,
+    "node_input_tokens": 4817266,
+    "metapath_requests": 29978,
+    "metapath_input_tokens": 2581706,
+    "input_tokens": 7398972,
+    "metapath_keys_missing_from_store": 0
+   }
+  },
+  "all_arms": {
+   "node_requests": 37099,
+   "node_input_tokens": 5070093,
+   "metapath_requests": 179868,
+   "metapath_input_tokens": 15463550,
+   "input_tokens": 20533643
+  },
+  "arm_mean_input_tokens": 7391697.166666667
+ }
+}

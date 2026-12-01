@@ -1,0 +1,36 @@
+{
+ "items": [
+  {
+   "state": "done",
+   "name": "Downloads verified; repos inventoried in docs/inventory/"
+  },
+  {
+   "state": "done",
+   "name": "Paper recipe on Instagram, Reddit, Amazon Instruments; AmazonVideo and YelpChi use their stored runs"
+  },
+  {
+   "state": "done",
+   "name": "Compared with the paper and FLAG: docs/RESULTS.md"
+  },
+  {
+   "state": "done",
+   "name": "Our_Pipeline code: parity accepted; R0 seed 0 Macro-F1 gap 0.93 vs 0.92 tolerance, recorded in docs/RESULTS.md"
+  },
+  {
+   "state": "done",
+   "name": "DGP+ summaries: K=2 then K=1 on five datasets"
+  },
+  {
+   "state": "done",
+   "name": "Gemma classifier parity passed: arm G0 seed 0 predictions byte-identical to stored (8,724 nodes)"
+  },
+  {
+   "state": "running",
+   "name": "DGP+ training: 50 runs, K=1 and K=2, seeds 0-4; 40 finished at 08:57 UTC, Amazon Instruments left"
+  },
+  {
+   "state": "running",
+   "name": "DGP+ report: CIs and Holm against DGP reproduced and K=2 (docs/DGP_PLUS_RESULTS.md, partial)"
+  }
+ ]
+}

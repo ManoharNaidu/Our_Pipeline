@@ -1,0 +1,23 @@
+{
+  "mean_raw_target_tokens": 172.0118083462133,
+  "mean_raw_neighbor_tokens": 629080.6017928902,
+  "mean_trimmed_neighbor_raw_tokens": 8796.46942812983,
+  "mean_node_summary_tokens": 683.5940649149923,
+  "mean_metapath_summary_tokens": 157.77613601236476,
+  "mean_final_prompt_tokens": 543.1570324574961,
+  "mean_num_neighbors_full": 3512.9251313755794,
+  "mean_num_neighbors_trimmed": 38.58497681607419,
+  "nodes": 16175,
+  "average_prompt_length": 543.1570324574961,
+  "p95_prompt_length": 851.2999999999993,
+  "max_prompt_length": 1544.0,
+  "mean_full_neighbor_prompt_tokens": 629252.6136012365,
+  "compression_ratio": 1158.509558007937,
+  "token_reduction": 0.9991368219682887,
+  "targets_truncated": 39,
+  "num_metapaths": 12,
+  "K": 2,
+  "M": 4,
+  "B_node": 10,
+  "B_meta": 10
+}

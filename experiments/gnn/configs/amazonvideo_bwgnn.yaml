@@ -1,0 +1,7 @@
+# Exp1 on amazonvideo: Ours K=1 with one change, neighbours ranked by cosine on BWGNN, merged graph embeddings,
+# DeBERTa features. Depth 2 chosen on GNN validation AUROC (73.59 for 1, 73.74 for 2).
+# Written by experiments/gnn/make_arm_configs.py.
+defaults: [../../../configs/ours/amazonvideo_k1.yaml, _exp1.yaml]
+method:
+  selection: embedding_cosine
+  selection_embeddings: experiments/gnn/runs/embeddings/amazonvideo_bwgnn_c2/embeddings.npy

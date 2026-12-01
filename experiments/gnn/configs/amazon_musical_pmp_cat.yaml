@@ -1,0 +1,7 @@
+# Exp1 on amazon_musical: Ours K=1 with one change, neighbours ranked by cosine on PMP, relation mode cat (per-relation layers, concatenated) embeddings,
+# DeBERTa features. Depth 2 chosen on GNN validation AUROC (78.69 for 1, 78.77 for 2).
+# Written by experiments/gnn/make_arm_configs.py.
+defaults: [../../../configs/ours/amazon_musical_k1.yaml, _exp1.yaml]
+method:
+  selection: embedding_cosine
+  selection_embeddings: experiments/gnn/runs/embeddings/amazon_musical_pmp_cat_l2/embeddings.npy

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baselines Runs</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --ink: #1b1f24; --muted: #637081; --line: #e3e7ec; --soft: #eef1f5;
+  --accent: #2f6fde; --ok: #1f9d55; --warn: #c27c0e; --bad: #d13b3b; --run: #2f6fde;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1216; --panel: #171b21; --ink: #e6e9ee; --muted: #8d98a7; --line: #262c35; --soft: #1e242c;
+          --accent: #6ea0ff; --ok: #3cc47c; --warn: #e0a43a; --bad: #f06767; --run: #6ea0ff; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 20px 16px 48px; }
+header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 16px; }
+h1 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 28px 0 10px; font-weight: 600; }
+.sub { color: var(--muted); font-size: 13px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--soft); }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.s-done { color: var(--ok); } .s-running { color: var(--run); } .s-failed { color: var(--bad); } .s-waiting { color: var(--muted); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.overview { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 12px; }
+.kpi .v { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.kpi .l { color: var(--muted); font-size: 12px; }
+.bar { height: 8px; background: var(--soft); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .6s; }
+.bar.ok > i { background: var(--ok); }
+.gpus { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.gpu .top { display: flex; justify-content: space-between; font-weight: 600; }
+.gpu .job { font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 4px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gpu .row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+.arm b { display: block; } .arm span { color: var(--muted); font-size: 12px; }
+.stage { min-width: 130px; } .stage .t { font-size: 12px; color: var(--muted); margin-top: 3px; white-space: nowrap; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.dot.done { background: var(--ok); } .dot.running { background: var(--run); box-shadow: 0 0 0 3px color-mix(in srgb, var(--run) 25%, transparent); }
+.dot.failed { background: var(--bad); }
+.seeds { display: flex; gap: 4px; }
+.seed { width: 30px; height: 26px; border-radius: 5px; background: var(--soft); position: relative; overflow: hidden; font-size: 11px;
+        display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.seed i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--run); }
+.seed.done { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); font-weight: 600; }
+.seed.running { color: var(--run); font-weight: 600; outline: 1px solid var(--run); }
+.seed.failed { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); }
+.res { white-space: nowrap; } .res .d { font-size: 12px; }
+.pos { color: var(--ok); } .neg { color: var(--bad); } .muted { color: var(--muted); }
+.dsrow td { background: var(--soft); font-weight: 600; font-size: 13px; }
+.jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+pre { margin: 6px 0 0; font: 11.5px/1.4 var(--mono); color: var(--muted); white-space: pre-wrap; word-break: break-all; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ev { font-family: var(--mono); font-size: 12px; } .ev td { padding: 5px 8px; }
+details summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+.picked { font-weight: 650; }
+.err { color: var(--bad); }
+.warnc { color: var(--warn); } .okc { color: var(--ok); }
+.tag { font-size: 11px; font-weight: 600; margin-left: 6px; padding: 1px 6px; border-radius: 9px; border: 1px solid currentColor; }
+.gpu.idle, .gpu.underused { border-color: var(--warn); }
+.costgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 12px; }
+.chart h3 { font-size: 13px; margin: 0 0 2px; } .chart .cap { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+svg.bars text { font: 11.5px system-ui, sans-serif; fill: var(--ink); } svg.bars .lbl { fill: var(--muted); }
+svg.bars rect.hit { fill: transparent; } svg.bars g:hover rect.seg { opacity: .85; }
+:root { --c-gen: #2a78d6; --c-gnn: #1baf7a; --c-train: #eb6834; --c-tok: #2a78d6; }
+@media (prefers-color-scheme: dark) { :root { --c-gen: #3987e5; --c-gnn: #199e70; --c-train: #d95926; --c-tok: #3987e5; } }
+@media (max-width: 900px) { .overview { grid-template-columns: 1fr 1fr; } .overview .main { grid-column: 1 / -1; } .two { grid-template-columns: 1fr; } }
+
+.s-skipped { color: var(--muted); } .s-cancelled { color: var(--muted); } .s-waiting { color: var(--muted); }
+.cell .m { font-size: 13px; } .cell .m b { font-weight: 650; } .cell .t { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.seed.skipped { opacity: .4; }
+.overview { grid-template-columns: 2fr 1fr 1fr 1fr; }
+.kpi .v.small { font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Baselines · Graph-LLM extras</h1>
+      <div class="sub">LLaGA and GraphAdapter on 5 datasets × 5 seeds · test metrics at the validation threshold · mean ± population std</div>
+    </div>
+    <div class="sub" id="stamp">loading…</div>
+  </header>
+
+  <div class="overview" id="overview"></div>
+
+  <h2>GPUs</h2>
+  <div class="gpus" id="gpus"></div>
+
+  <h2>Results (test, mean ± std over finished seeds)</h2>
+  <div class="panel scroll"><table id="grid"></table>
+    <div class="muted" style="font-size:12px;margin-top:8px">Each tile is one seed (green = scored, hover for AUROC). GraphAdapter runs its
+      preprocessing and pre-training once per dataset, then fine-tunes 5 seeds in about a minute. ETAs come from measured stage times (B57).</div></div>
+
+  <div class="two">
+    <div>
+      <h2>Recent events</h2>
+      <div class="panel scroll"><table class="ev" id="events"></table></div>
+    </div>
+    <div>
+      <h2>Phases</h2>
+      <div class="panel scroll"><table id="phases"></table></div>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const f2 = x => x == null ? "–" : Number(x).toFixed(2);
+const pill = st => `<span class="pill s-${st}">${st}</span>`;
+const hm = t => new Date(t).toISOString().slice(11, 16);
+function dur(s) {
+  if (s == null || !isFinite(s)) return "–";
+  s = Math.max(0, Math.round(s));
+  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+  return h ? `${h}h ${String(m).padStart(2, "0")}m` : `${m}m`;
+}
+const ms = (v) => v ? `${f2(v[0])} <span class="muted">± ${f2(v[1])}</span>` : `<span class="muted">–</span>`;
+
+function overview(st) {
+  const now = new Date(st.now), dl = new Date(st.deadline), fin = st.finish ? new Date(st.finish) : null;
+  const p = 100 * st.seeds_done / st.seeds_total;
+  const late = fin && fin > dl;
+  return `<div class="panel kpi main"><div class="l">Overall progress</div>
+      <div class="v">${st.seeds_done} / ${st.seeds_total} seeds <span class="muted" style="font-size:14px">· ${st.cells_done}/${st.cells_total} cells done</span></div>
+      <div class="bar ${p >= 100 ? "ok" : ""}" style="margin-top:8px"><i style="width:${p}%"></i></div></div>
+    <div class="panel kpi"><div class="l">All runs done (ETA)</div>
+      <div class="v ${late ? "warnc" : ""}">${fin ? hm(fin) + " UTC" : "–"}</div>
+      <div class="l">${fin ? "in " + dur((fin - now) / 1000) : ""}</div></div>
+    <div class="panel kpi"><div class="l">Deadline</div>
+      <div class="v">${hm(dl)} UTC</div><div class="l">in ${dur((dl - now) / 1000)} · 12-01</div></div>
+    <div class="panel kpi"><div class="l">GPU-h used / budget</div>
+      <div class="v">${st.gpu_hours.toFixed(1)} / ${st.budget}</div>
+      <div class="l">disk free ${st.disk.free_gb ? st.disk.free_gb.toFixed(0) + " GB" : "–"}</div></div>`;
+}
+
+function gpus(st) {
+  return st.gpus.map(g => {
+    const idle = !g.job;
+    return `<div class="panel gpu ${idle ? "idle" : ""}">
+      <div class="top"><span>GPU ${g.index} · ${esc(g.name)}</span>${idle ? `<span class="tag warnc">idle</span>` : pill("running")}</div>
+      <div class="job">${esc(g.job || "waiting for disk / next dataset")}</div>
+      <div class="bar"><i style="width:${g.util}%"></i></div>
+      <div class="row"><span>util ${g.util}%</span><span>mem ${(g.mem_used / 1024).toFixed(1)} / ${(g.mem_total / 1024).toFixed(0)} GB</span></div>
+      ${g.detail ? `<div class="row"><span>${esc(g.detail)}</span></div>` : ""}</div>`;
+  }).join("");
+}
+
+function seedTiles(c) {
+  if (c.state === "skipped") return "";
+  return `<div class="seeds">${c.seeds.map(s => `<div class="seed ${s.state}" title="seed ${s.seed}: ${s.state}${s.auroc != null ? ", test AUROC " + f2(s.auroc) : ""}">s${s.seed}</div>`).join("")}</div>`;
+}
+
+function grid(st) {
+  let h = `<tr><th>Method</th>${st.datasets.map(d => `<th>${esc(d[1])}</th>`).join("")}</tr>`;
+  for (const m of st.methods) {
+    h += `<tr><td class="arm"><b>${esc(m.label)}</b><span>${esc(m.note)}</span></td>`;
+    for (const c of m.cells) {
+      if (c.state === "skipped") { h += `<td class="cell">${pill("skipped")}<div class="t">${esc(c.reason)}</div></td>`; continue; }
+      const stage = c.stage && c.state !== "done" ? `<div class="t">${esc(c.stage.replace(/_/g, " "))}${c.progress && c.progress !== "waiting" ? " · " + esc(c.progress) : c.progress === "waiting" ? " · waiting" : ""}</div>` : "";
+      const eta = c.eta ? `<div class="t">ETA ${hm(c.eta)} UTC (in ${dur((new Date(c.eta) - new Date(st.now)) / 1000)})</div>` : "";
+      const res = c.n ? `<div class="m">F1 <b>${ms(c.macro_f1)}</b></div><div class="m">AUROC <b>${ms(c.auroc)}</b></div><div class="t">AUPRC ${ms(c.auprc)}</div>` : "";
+      h += `<td class="cell">${pill(c.state)}<div style="margin:6px 0">${seedTiles(c)}</div>${res}${stage}${eta}</td>`;
+    }
+    h += "</tr>";
+  }
+  return h;
+}
+
+async function refresh() {
+  try {
+    const st = await (await fetch("api/state" + location.search, {cache: "no-store"})).json();
+    $("stamp").textContent = "updated " + hm(st.now) + " UTC · refreshes every 20 s";
+    $("overview").innerHTML = overview(st);
+    $("gpus").innerHTML = gpus(st);
+    $("grid").innerHTML = grid(st);
+    $("events").innerHTML = st.events.map(e => `<tr><td>${e[0].slice(5, 16).replace("T", " ")}</td><td>${esc(e[1])}</td><td>${esc(e[2])}</td></tr>`).join("") || `<tr><td class="muted">no events</td></tr>`;
+    $("phases").innerHTML = st.phases.map(p => `<tr><td>${p[0]}</td><td><b>${esc(p[1])}</b><div class="muted" style="font-size:12px">${esc(p[3])}</div></td><td>${pill(p[2])}</td></tr>`).join("");
+  } catch (e) { $("stamp").innerHTML = `<span class="err">refresh failed: ${esc(e)}</span>`; }
+}
+refresh(); setInterval(refresh, 20000);
+</script>
+</body>
+</html>

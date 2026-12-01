@@ -1,0 +1,57 @@
+{
+  "cache_key": "ours_yelpchi__residual__google_gemma-2-9b-it__semantic_h2_k3_t0_perhop__7c6e7d505d840e98",
+  "dataset": "ours_yelpchi",
+  "kind": "residual",
+  "llm_config": {
+    "model_id": "google/gemma-2-9b-it",
+    "dtype": "bfloat16",
+    "max_new_tokens": 550,
+    "truncate_chars": 1200,
+    "do_sample": false,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "batch_prompts": 1,
+    "engine": "vllm"
+  },
+  "sampling_config": {
+    "hops": 2,
+    "top_k": 3,
+    "similarity_threshold": 0.0,
+    "strategy": "semantic",
+    "per_hop": true,
+    "threshold_first": true,
+    "seed": 0,
+    "include_center": true,
+    "cache_key": "semantic_h2_k3_t0_perhop"
+  },
+  "prompt_version": "flag-official-v1",
+  "prompt_hashes": {
+    "system_instruction": "988eb666cc706eb34f48b4a6d4e1d65abfa8c25f907340c7f2ec62c8d0e81062",
+    "global": "ec99d2b58e2f436cc565705adefc5de5d8b11eaebc07216c150388eeb4143e02",
+    "discriminative": "984a721e646f2072c145c7188d51d07410f6c2d2a63ff24546f9d4ac0fb79c51",
+    "residual": "8657616df6e2c429ffa67f1f97c6baa619a59f4ed83309edc54bcca92cbb8a9d"
+  },
+  "dataset_version": "",
+  "dataset_sha256": "",
+  "stats": {
+    "total_subgraphs": 67395,
+    "succeeded": 65960,
+    "format_failures": 1435,
+    "total_nodes": 680174,
+    "nodes_with_text": 666275,
+    "seconds": 7316.3,
+    "context_overflows": 0,
+    "subgraph_success_rate": 0.9787,
+    "node_coverage": 0.9796
+  },
+  "reuse_from_cosine": null,
+  "generated_at": "2026-11-28T22:17:33+00:00",
+  "device": "cuda:0",
+  "output": "cache/llm/ours_yelpchi__residual__google_gemma-2-9b-it__semantic_h2_k3_t0_perhop__7c6e7d505d840e98.json",
+  "output_sha256": "9da8ce25846f496e43d16a7edc1c59b3554d2f848eea7dc536e9f39ce232db50",
+  "deviations": [
+    "greedy decoding is pinned explicitly; upstream calls generate() with model defaults, which would not be reproducible",
+    "list numbering is stripped by pattern; upstream uses fixed slices that differ between train (2 chars) and val/test (3 chars)"
+  ]
+}

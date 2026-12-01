@@ -1,0 +1,38 @@
+{
+  "dataset": "ours_yelpchi",
+  "config": {
+    "hops": 2,
+    "top_k": 3,
+    "similarity_threshold": 0.0,
+    "strategy": "random",
+    "per_hop": true,
+    "threshold_first": true,
+    "seed": 0,
+    "include_center": true,
+    "cache_key": "random_h2_k3_t0_perhop_s0"
+  },
+  "num_nodes": 67395,
+  "stats": {
+    "num_subgraphs": 67395,
+    "nodes_per_subgraph": {
+      "min": 1,
+      "max": 13,
+      "mean": 12.596,
+      "median": 13
+    },
+    "edges_per_subgraph": {
+      "min": 0,
+      "max": 156,
+      "mean": 121.989
+    },
+    "isolated_centers": 15
+  },
+  "subgraph_homophily": 0.7907342491479615,
+  "seconds": 40.2,
+  "diffusion_precompute_seconds": 0.0,
+  "sampler_stats": null,
+  "embedding_model": "all-MiniLM-L6-v2",
+  "built_at": "2026-11-28T03:09:56+00:00",
+  "output": "cache/sampling/ours_yelpchi__random_h2_k3_t0_perhop_s0.pt",
+  "provenance": "REIMPLEMENTED from FLAG Eq. 3-4; the official repository ships no sampler (flag_code_audit.md GAP-1)."
+}

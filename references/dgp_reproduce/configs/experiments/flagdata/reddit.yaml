@@ -1,0 +1,14 @@
+# DGP base framework on Reddit (2026-11-04): the AmazonVideo main configuration (configs/models/dgp.yaml: Qwen3-8B
+# summarizer and LoRA classifier, K=2, M=4, B=10, paper stopping rule), on FLAG-Reproduce's benchmark graph.
+# Changes: no numeric attributes exist, so the numeric summary is off; the classification question names the label.
+defaults:
+  - configs/models/dgp.yaml
+dataset_config: configs/datasets/reddit.yaml
+mode: GPU_REPRODUCTION
+experiment: dgp_reddit
+components:
+  numeric_summary: false
+# Longest node text is 6,156 Qwen tokens (7 nodes above ~3,900), over the default 4096. Raised so no text is lost
+# (owner decision 2026-11-05). Used only by the node summary guard.
+summarizer:
+  max_input_tokens: 8192

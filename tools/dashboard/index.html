@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DGP+ runs</title><style>
+:root{color-scheme:light;--bg:#f4f4f1;--card:#fcfcfb;--ink:#0b0b0b;--dim:#52514e;--line:#e2e1dc;--track:#ecebe6;--accent:#2a78d6;--good:#0a7f0a;--warn:#8f5f00;--bad:#c33a39}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111110;--card:#1a1a19;--ink:#f0efec;--dim:#c3c2b7;--line:#30302d;--track:#2c2c29;--accent:#3987e5;--good:#5cc15c;--warn:#e0a93a;--bad:#e66767}}
+*{box-sizing:border-box}body{margin:0;padding:20px 16px 40px;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:auto}.num{font-variant-numeric:tabular-nums}.dim{color:var(--dim)}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:21px;margin:0}h2{font-size:13px;font-weight:600;margin:0 0 10px}h3{font-size:14px;font-weight:600;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}@media(max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.tile .l{font-size:12px;color:var(--dim)}.tile .v{font-size:20px;font-weight:600;margin-top:1px;white-space:nowrap}.tile .s{font-size:12px;color:var(--dim)}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px;min-width:0}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}.split section{margin:0}.split{margin-bottom:12px}
+.track{height:7px;background:var(--track);border-radius:4px;overflow:hidden}.fill{height:100%;background:var(--accent);border-radius:4px}
+.pipe{margin-bottom:16px}.pipe:last-child{margin:0}.pipehead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.stage{display:grid;grid-template-columns:150px minmax(60px,1fr) 88px minmax(200px,1.2fr);gap:10px;align-items:center;padding:3px 0}
+@media(max-width:720px){.stage{grid-template-columns:1fr 88px}.stage .track{grid-column:1/-1;grid-row:2}.stage .det{grid-column:1/-1}}
+.state{font-size:12px;font-weight:500}.done{color:var(--good)}.running{color:var(--accent)}.queued,.waiting,.todo{color:var(--dim)}.gave{color:var(--bad)}.retrying{color:var(--warn)}.recovered{color:var(--good)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}.c{border:1px solid var(--line);border-radius:6px;padding:9px 10px;min-width:0}
+.ch{display:flex;justify-content:space-between;gap:8px}.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.mini .lab{font-size:12px;color:var(--dim)}
+svg.sp{display:block;width:100%;height:34px;overflow:visible}svg.sp .ln{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}svg.sp .dot{fill:var(--accent)}
+svg.sp .base{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th{font-weight:500;text-align:right;color:var(--dim);border-bottom:1px solid var(--line);padding:5px 8px;white-space:nowrap}
+td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}
+ul{list-style:none;margin:0;padding:0}li{padding:3px 0;display:flex;gap:10px}li .t{min-width:64px;color:var(--dim)}li .st{min-width:62px}
+.note{font-size:12px;color:var(--dim);margin:8px 0 0}details summary{cursor:pointer;font-size:13px;font-weight:600}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);padding:3px 7px;border-radius:4px;font-size:12px;z-index:5}
+</style></head><body><main>
+<header><h1>DGP+ runs</h1><span class="dim num" id="now">loading</span></header>
+<div class="tiles" id="tiles"></div>
+<section><h2>Parity gate for training</h2><div class="tbl" id="parity"></div><p class="note">Gemma writer and classifier with the paper rule, arm G0 seed 0, against the stored run.</p></section>
+<section><h2>Pipeline by arm</h2><div id="pipes"></div></section>
+<section><h2>Training now</h2><div class="cards" id="train"></div><p class="note">Every DGP+ run does all 10 epochs so the three epoch rules can be compared. Best epoch here follows auroc_es3.</p></section>
+<section><h2>GPUs</h2><div class="cards" id="gpus"></div></section>
+<section><h2>Results on the test set</h2><div class="tbl" id="results"></div><p class="note" id="refnote">Mean ± population std over seeds. Gaps are DGP+ minus DGP reproduced on the same dataset.</p></section>
+<section><details><summary>Per-seed results</summary><div class="tbl" id="seeds" style="margin-top:8px"></div></details></section>
+<div class="split"><section><h2>Failures</h2><div id="fails"></div></section><section><h2>Recent activity</h2><ul id="feed" class="num"></ul></section></div>
+<section><h2>Plan</h2><ul id="plan"></ul></section>
+</main><div id="tip" hidden></div><script>
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const $=id=>document.getElementById(id);
+const dur=s=>{if(s==null)return"–";s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}h ${String(m).padStart(2,"0")}m`:m?`${m}m ${String(s%60).padStart(2,"0")}s`:`${s}s`};
+const num=x=>x==null?"–":Math.round(x).toLocaleString();
+const f2=x=>x==null?"–":x.toFixed(2);
+const sign=x=>(x>=0?"+":"−")+Math.abs(x).toFixed(2);
+const pm=m=>m?`${m.mean.toFixed(2)} ± ${m.std.toFixed(2)}`:"–";
+const STATE={done:"Done",running:"Running",queued:"Queued",waiting:"Waiting"};
+const tip=$("tip");
+function spark(values,label,fmt,lo,hi){
+ const NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg");s.setAttribute("class","sp");s.setAttribute("viewBox","0 0 100 34");s.setAttribute("preserveAspectRatio","none");
+ s.setAttribute("role","img");s.setAttribute("aria-label",`${label}: ${values.map(fmt).join(", ")}`);
+ if(!values.length)return s;
+ const a=lo??Math.min(...values),b=hi??Math.max(...values),span=b-a||1,n=values.length;
+ const x=i=>n<2?50:i/(n-1)*100,y=v=>31-(v-a)/span*28;
+ const base=document.createElementNS(NS,"line");base.setAttribute("class","base");base.setAttribute("x1",0);base.setAttribute("x2",100);base.setAttribute("y1",33);base.setAttribute("y2",33);s.append(base);
+ if(n>1){const p=document.createElementNS(NS,"polyline");p.setAttribute("class","ln");p.setAttribute("points",values.map((v,i)=>`${x(i)},${y(v)}`).join(" "));s.append(p)}
+ else{const d=document.createElementNS(NS,"circle");d.setAttribute("class","dot");d.setAttribute("cx",x(0));d.setAttribute("cy",y(values[0]));d.setAttribute("r",2);s.append(d)}
+ s.addEventListener("mousemove",e=>{const r=s.getBoundingClientRect(),i=Math.round((e.clientX-r.left)/r.width*(n-1));tip.textContent=fmt(values[i],i);tip.hidden=false;tip.style.left=Math.min(e.clientX+12,innerWidth-170)+"px";tip.style.top=e.clientY-30+"px"});
+ s.addEventListener("mouseleave",()=>tip.hidden=true);return s}
+function tile(l,v,s){const t=el("div","tile");t.append(el("div","l",l),el("div","v num",v));if(s)t.append(el("div","s",s));return t}
+function bar(p){const t=el("div","track"),f=el("div","fill");f.style.width=Math.min(100,p)+"%";t.append(f);return t}
+function stageDetail(x){const b=[];
+ if(x.items_total)b.push(`${num(x.items)} of ${num(x.items_total)}`);
+ else if(x.count>1)b.push(`${x.finished} of ${x.count} ${x.key=="train"?"seeds":"shards"}`);
+ if(x.rate_per_min)b.push(`${num(x.rate_per_min)}/min`);
+ if(x.state=="running"&&x.running&&x.count>1)b.push(`${x.running} GPU${x.running>1?"s":""}`);
+ if(x.state=="done")b.push(`took ${dur(x.elapsed_s)}`);else if(x.elapsed_s)b.push(`${dur(x.elapsed_s)} so far`);
+ if(x.state!="done"&&x.eta_s!=null)b.push(`about ${dur(x.eta_s)} left${x.basis=="rough"?" (rough)":""}`);
+ return b.join(" · ")}
+function table(head,rows){const w=el("table"),h=el("tr");head.forEach(c=>h.append(el("th",null,c)));const th=el("thead");th.append(h);const b=el("tbody");
+ rows.forEach(r=>{const tr=el("tr");r.forEach(c=>tr.append(el("td","num",c)));b.append(tr)});w.append(th,b);return w}
+function render(s){const o=s.overview;$("now").textContent=`${o.ended?"Queue finished":o.started?"Queue running":"Queue not started"} · ${s.now}`;
+ const eta=o.eta_s!=null?`about ${dur(o.eta_s)}`:o.eta_partial?`at least ${dur(o.eta_partial)}`:o.ended?"none":"not known yet";
+ const etaNote=o.finish_at?`finishes near ${o.finish_at}`:o.ended?"":"a later stage has no measured time yet";
+ $("tiles").replaceChildren(tile("Elapsed",dur(o.elapsed_s),"since the queue first started"),tile("Time left",eta,etaNote),
+  tile("Seeds finished",`${o.seeds_done} of ${o.seeds_total}`,"5 datasets, K = 1 and 2"),tile("Jobs done",`${o.jobs_done} of ${o.jobs_total}`,`${Math.round(o.jobs_done/o.jobs_total*100)}% of jobs`),
+  tile("GPUs busy",`${o.gpus_busy} of 8`,o.mean_util!=null?`mean load ${Math.round(o.mean_util)}%`:""),tile("GPU-hours used",o.gpu_hours.toFixed(1),"finished and running jobs"),
+  tile("Open failures",String(s.failures.filter(f=>f.state!="recovered").length),`${s.failures.length} jobs ever failed`),tile("Disk free",`${o.disk_free_tb.toFixed(1)} TB`,""));
+ const P=$("pipes");P.replaceChildren();
+ for(const p of s.pipelines){const w=el("div","pipe"),h=el("div","pipehead"),left=p.stages.filter(x=>x.state!="done"),eta=left.some(x=>x.eta_s==null)?null:left.reduce((a,x)=>a+x.eta_s,0);
+  h.append(el("h3",null,p.name),el("span","dim num",left.length?`${p.seeds} of 5 seeds`+(eta!=null?` · about ${dur(eta)} left`:" · time left not known yet"):`Finished, 5 of 5 seeds`));w.append(h);
+  for(const x of p.stages){const r=el("div","stage"),pct=x.items_total?x.items/x.items_total*100:x.finished/x.count*100;
+   r.append(el("span",null,x.name),bar(x.state=="done"?100:pct),el("span","state "+x.state,STATE[x.state]),el("span","det dim num",stageDetail(x)));w.append(r)}
+  P.append(w)}
+ const T=$("train");T.replaceChildren();
+ if(!s.training.length)T.append(el("p","dim",  "No seed is training right now."));
+ for(const d of s.training){const c=el("div","c"),h=el("div","ch");h.append(el("span",null,`${(s.pipelines.find(p=>p.key==d.dataset)||{}).name} seed ${d.seed}`),el("span","dim num",`GPU ${d.gpu}`));c.append(h);
+  c.append(el("div","dim num",d.epoch?`Epoch ${d.epoch} done · ${dur(d.elapsed_s)} · ${dur(d.per_epoch_s)} per epoch`:`Epoch 1 running · ${dur(d.elapsed_s)}`));
+  if(d.epoch){c.append(el("div","dim num",`Best AUROC epoch ${d.best_epoch}, ${d.stale_epochs} since · ${d.epochs_left} of 10 epochs left · ${dur(d.epochs_left*d.per_epoch_s)}`));
+   const m=el("div","mini"),a=el("div"),b=el("div");a.append(el("div","lab num",`Val loss ${f2(d.val_loss.at(-1))}`),spark(d.val_loss,"Val loss by epoch",(v,i)=>i==null?f2(v):`Epoch ${i+1}: ${f2(v)}`));
+   b.append(el("div","lab num",`Val AUROC ${f2(d.val_auroc.at(-1))}`),spark(d.val_auroc,"Val AUROC by epoch",(v,i)=>i==null?f2(v):`Epoch ${i+1}: ${f2(v)}`));m.append(a,b);c.append(m)}
+  T.append(c)}
+ const G=$("gpus");G.replaceChildren();
+ for(const g of s.gpus){const c=el("div","c"),h=el("div","ch");h.append(el("span",null,`GPU ${g.gpu}`),el("span","num",`${g.util}%`));c.append(h,bar(g.util));
+  c.append(el("div","dim",g.job||"idle"),el("div","dim num",`${g.used_gb.toFixed(1)} of ${g.total_gb.toFixed(0)} GB · ${g.temp}°C · ${Math.round(g.watts)} W`));
+  if(g.history.length>1)c.append(spark(g.history,`GPU ${g.gpu} load, last 10 minutes`,(v)=>`${v}%`,0,100));G.append(c)}
+ const gap=(r,k,ref)=>r.result&&ref&&ref[k]!=null?sign(r.result[k].mean-ref[k]):"–";
+ $("results").replaceChildren(table(["Dataset","Arm","Seeds","Macro-F1","AUROC","AUPRC","Gap F1 vs DGP","Gap AUROC vs DGP","Gap AUPRC vs DGP","Prompt tokens"],
+  s.results.map(r=>{const ref=r.reference;return[r.name,r.arm,`${r.seeds} of 5`,pm(r.result&&r.result.macro_f1),pm(r.result&&r.result.auroc),pm(r.result&&r.result.auprc),
+   gap(r,"macro_f1",ref),gap(r,"auroc",ref),gap(r,"auprc",ref),num(r.prompt_tokens)]})));
+ const Q=s.parity,qs=$("parity");qs.replaceChildren();
+ const verdict=Q.passed===true?"Passed. Training can start.":Q.passed===false?"Outside tolerance. Training stays locked.":Q.state=="running"?`Running on GPU 7, ${Q.epochs} epochs finished. Training is locked until this ends.`:"Not started.";
+ qs.append(el("p",null,verdict),table(["Metric","New code","Stored G0","Gap","Tolerance"],[["macro_f1","Macro-F1"],["auroc","AUROC"],["auprc","AUPRC"]].map(([k,n])=>[n,Q.result?f2(Q.result[k]):"–",f2(Q.stored[k]),Q.gaps?f2(Q.gaps[k]):"–",f2(Q.tolerance[k])])));
+ const SR=[];for(const p of s.pipelines)for(const r of s.seeds[p.key])SR.push([p.name,String(r.seed),String(r.best_epoch),String(r.epochs),f2(r.macro_f1),f2(r.auroc),f2(r.auprc),f2(r.threshold),dur(r.runtime_s),r.gpu_peak_gb==null?"–":r.gpu_peak_gb.toFixed(1)+" GB"]);
+ $("seeds").replaceChildren(SR.length?table(["Dataset","Seed","Best epoch","Epochs run","Macro-F1","AUROC","AUPRC","Threshold","Runtime","GPU peak"],SR):el("p","dim","No seed has finished yet."));
+ const F=$("fails");F.replaceChildren();
+ if(!s.failures.length)F.append(el("p","dim","No job has failed."));
+ else F.append(table(["Job","Failed","State"],s.failures.map(f=>[f.job,`${f.failures}×`,f.state])),...s.failures.filter(f=>f.state!="recovered").map(f=>el("p","note",`${f.job}: ${f.reason}`)));
+ const A=$("feed");A.replaceChildren();for(const e of s.activity){const l=el("li");l.append(el("span","t",e.t),el("span",e.bad?"gave":null,e.text));A.append(l)}
+ const L=$("plan");L.replaceChildren();for(const x of s.plan){const l=el("li");l.append(el("span","st "+x.state,STATE[x.state]||"To do"),el("span",null,x.name));L.append(l)}}
+async function tick(){try{render(await(await fetch("/api/state")).json())}catch(e){$("now").textContent="Server not responding"}}
+tick();setInterval(tick,5000);
+</script></body></html>

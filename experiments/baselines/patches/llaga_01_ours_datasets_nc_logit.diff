@@ -1,0 +1,62 @@
+diff --git a/eval/eval_pretrain_logit.py b/eval/eval_pretrain_logit.py
+index 4e69cad..45dc127 100644
+--- a/eval/eval_pretrain_logit.py
++++ b/eval/eval_pretrain_logit.py
+@@ -87,6 +87,8 @@ def eval_model(args):
+         data_dir = "dataset/pubmed"
+     elif args.dataset == "cora":
+         data_dir = "dataset/cora"
++    elif args.dataset.startswith("ours_"):  # graph-LLM extras adapter
++        data_dir = f"dataset/{args.dataset}"
+     else:
+         print(f"{args.dataset} not exists")
+         raise ValueError
+@@ -96,6 +98,9 @@ def eval_model(args):
+         else:
+             prompt_file = os.path.join(data_dir, f"edge_sampled_{args.use_hop}_{args.sample_neighbor_size}_only_test.jsonl")
+         data_path = os.path.join(data_dir, f"processed_data.pt")
++    elif args.task == "nc" and args.dataset.startswith("ours_"):  # binary yes/no node classification, scored by yes/no logits
++        prompt_file = os.path.join(data_dir, f"sampled_{args.use_hop}_{args.sample_neighbor_size}_{args.split}.jsonl")
++        data_path = os.path.join(data_dir, f"processed_data.pt")
+     else:
+         raise ValueError
+ 
+@@ -162,6 +167,8 @@ def eval_model(args):
+         idx = line["id"]
+         if args.task == "lp":
+             qs=f"Given two node-centered subgraphs: {DEFAULT_GRAPH_TOKEN} and {DEFAULT_GRAPH_TOKEN}, we need to predict whether these two nodes connect with each other. Please tell me whether two center nodes in the subgraphs should connect to each other."
++        elif args.task == "nc" and args.dataset.startswith("ours_"):  # same prompt as training, as eval_pretrain.py does for nc
++            qs = line["conversations"][0]['value']
+         else:
+             print(f"NOT SUPPORT {args.task}!!!")
+             raise ValueError
+@@ -286,6 +293,7 @@ if __name__ == "__main__":
+     parser.add_argument("--mm_use_graph_start_end",default=False, action="store_true")
+     parser.add_argument("--task", type=str, default="lp")
+     parser.add_argument("--dataset", type=str, default="arxiv")
++    parser.add_argument("--split", type=str, default="test")  # graph-LLM extras: which sampled_*_<split>.jsonl to score (nc)
+     parser.add_argument("--cache_dir", type=str, default="../../checkpoint")
+     parser.add_argument("--template", type=str, default="ND")
+     args = parser.parse_args()
+diff --git a/train/train.py b/train/train.py
+index 92777f6..ab0f514 100644
+--- a/train/train.py
++++ b/train/train.py
+@@ -609,6 +609,8 @@ class LazySupervisedGraphDataset(Dataset):
+                 data_path = "dataset/pubmed/processed_data.pt"
+             elif "cora"  in dataset:
+                 data_path = "dataset/cora/processed_data.pt"
++            elif dataset.startswith("ours_"):  # graph-LLM extras adapter (Our_Pipeline experiments/baselines/adapters/llaga_adapter.py)
++                data_path = f"dataset/{dataset}/processed_data.pt"
+             else:
+                 print(f"{dataset} not exists!!!!")
+                 raise ValueError
+@@ -912,6 +914,8 @@ def _train():
+         model_args.mm_hidden_size = 1024
+     elif data_args.pretrained_embedding_type in ["simteg"]:
+         model_args.mm_hidden_size = 1024*2+384
++    elif data_args.pretrained_embedding_type in ["deberta"]:  # graph-LLM extras: pipeline DeBERTaV3-base embeddings
++        model_args.mm_hidden_size = 768
+     else:
+         raise ValueError
+     if data_args.template == "ND":

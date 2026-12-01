@@ -1,0 +1,7 @@
+# Exp1 on yelpchi: Ours K=1 with one change, neighbours ranked by cosine on PMP, relation mode cat (per-relation layers, concatenated) embeddings,
+# DeBERTa + numeric attributes (z-scored). Depth 1 chosen on GNN validation AUROC (80.79 for 1, 73.14 for 2).
+# Written by experiments/gnn/make_arm_configs.py.
+defaults: [../../../configs/ours/yelpchi_k1.yaml, _exp1.yaml]
+method:
+  selection: embedding_cosine
+  selection_embeddings: experiments/gnn/runs/embeddings/yelpchi_pmp_cat_l1_num/embeddings.npy

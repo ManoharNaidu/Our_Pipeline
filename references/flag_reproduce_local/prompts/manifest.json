@@ -1,0 +1,160 @@
+{
+  "source_repo": "https://github.com/BUPT-GAMMA/FLAG",
+  "source_commit": "cb83944ed8a8a9b070a3f5a167d363973369fc80",
+  "prompt_version": "flag-official-v1",
+  "extraction": "ast.literal_eval of module-level assignments",
+  "prompts": {
+    "reddit/system_instruction": {
+      "source_file": "chat.py",
+      "source_symbol": "system_instruction",
+      "path": "prompts/reddit/system_instruction.txt",
+      "chars": 55,
+      "sha256": "988eb666cc706eb34f48b4a6d4e1d65abfa8c25f907340c7f2ec62c8d0e81062"
+    },
+    "reddit/global": {
+      "source_file": "chat.py",
+      "source_symbol": "global_prompt",
+      "path": "prompts/reddit/global.txt",
+      "chars": 145,
+      "sha256": "0c2fedb4653817d7a185e0d46c56bba3917bb167b7b5f06f58c91201b07b963f"
+    },
+    "reddit/discriminative": {
+      "source_file": "chat.py",
+      "source_symbol": "unique_prompt",
+      "path": "prompts/reddit/discriminative.txt",
+      "chars": 653,
+      "sha256": "c885a86996d0526ccd0c78abb37d7f3055f590aba7412114ccc8bd75c461f794"
+    },
+    "reddit/residual": {
+      "source_file": "chat.py",
+      "source_symbol": "common_prompt",
+      "path": "prompts/reddit/residual.txt",
+      "chars": 772,
+      "sha256": "b49f2407ed8649524635b020a6a930761fd0ce1d5fd152b1aab325f2b5888732"
+    },
+    "instagram/system_instruction": {
+      "source_file": "chat1.py",
+      "source_symbol": "system_instruction",
+      "path": "prompts/instagram/system_instruction.txt",
+      "chars": 55,
+      "sha256": "988eb666cc706eb34f48b4a6d4e1d65abfa8c25f907340c7f2ec62c8d0e81062"
+    },
+    "instagram/global": {
+      "source_file": "chat1.py",
+      "source_symbol": "global_prompt",
+      "path": "prompts/instagram/global.txt",
+      "chars": 167,
+      "sha256": "94018113134a545504adc4851afc1d13a29450c20b23a337c3fcbc5a45ee6482"
+    },
+    "instagram/discriminative": {
+      "source_file": "chat1.py",
+      "source_symbol": "unique_prompt",
+      "path": "prompts/instagram/discriminative.txt",
+      "chars": 706,
+      "sha256": "64c25d6ca7b2a341be0f9734076b8cb9be44acaa5b427ad7bd7068937605a0fa"
+    },
+    "instagram/residual": {
+      "source_file": "chat1.py",
+      "source_symbol": "common_prompt",
+      "path": "prompts/instagram/residual.txt",
+      "chars": 815,
+      "sha256": "da8340dc466353c712bbdc8947b3a8f6596d9588003d99e8c7765bf563b73483"
+    },
+    "amazon_text/system_instruction": {
+      "source_file": null,
+      "source_symbol": null,
+      "origin": "drafted in this repo, 2026-10-01: upstream FLAG has no prompt for this dataset; structure mirrors reddit/<role>.txt (system_instruction copied verbatim)",
+      "path": "prompts/amazon_text/system_instruction.txt",
+      "chars": 55,
+      "sha256": "988eb666cc706eb34f48b4a6d4e1d65abfa8c25f907340c7f2ec62c8d0e81062"
+    },
+    "amazon_text/global": {
+      "source_file": null,
+      "source_symbol": null,
+      "origin": "drafted in this repo, 2026-10-01: upstream FLAG has no prompt for this dataset; structure mirrors reddit/<role>.txt (system_instruction copied verbatim)",
+      "path": "prompts/amazon_text/global.txt",
+      "chars": 165,
+      "sha256": "f80f4ec879cefdfd5712dd0584e49365d782b6eda02761a3ca55569326536083"
+    },
+    "amazon_text/discriminative": {
+      "source_file": null,
+      "source_symbol": null,
+      "origin": "drafted in this repo, 2026-10-01: upstream FLAG has no prompt for this dataset; structure mirrors reddit/<role>.txt (system_instruction copied verbatim)",
+      "path": "prompts/amazon_text/discriminative.txt",
+      "chars": 619,
+      "sha256": "65cd3120c0fcee87072ab8066cc1335772a1139dec9bb37352ec1716412fbf71"
+    },
+    "amazon_text/residual": {
+      "source_file": null,
+      "source_symbol": null,
+      "origin": "drafted in this repo, 2026-10-01: upstream FLAG has no prompt for this dataset; structure mirrors reddit/<role>.txt (system_instruction copied verbatim)",
+      "path": "prompts/amazon_text/residual.txt",
+      "chars": 744,
+      "sha256": "3a6c7f36091ff27cd7cb9d70e66d13dca6988051fda78c69f28c31b4faa6eab9"
+    },
+    "yelpchi_text/system_instruction": {
+      "source_file": null,
+      "source_symbol": null,
+      "origin": "drafted in this repo, 2026-10-01: upstream FLAG has no prompt for this dataset; structure mirrors reddit/<role>.txt (system_instruction copied verbatim)",
+      "path": "prompts/yelpchi_text/system_instruction.txt",
+      "chars": 55,
+      "sha256": "988eb666cc706eb34f48b4a6d4e1d65abfa8c25f907340c7f2ec62c8d0e81062"
+    },
+    "yelpchi_text/global": {
+      "source_file": null,
+      "source_symbol": null,
+      "origin": "drafted in this repo, 2026-10-01: upstream FLAG has no prompt for this dataset; structure mirrors reddit/<role>.txt (system_instruction copied verbatim)",
+      "path": "prompts/yelpchi_text/global.txt",
+      "chars": 186,
+      "sha256": "ec99d2b58e2f436cc565705adefc5de5d8b11eaebc07216c150388eeb4143e02"
+    },
+    "yelpchi_text/discriminative": {
+      "source_file": null,
+      "source_symbol": null,
+      "origin": "drafted in this repo, 2026-10-01: upstream FLAG has no prompt for this dataset; structure mirrors reddit/<role>.txt (system_instruction copied verbatim)",
+      "path": "prompts/yelpchi_text/discriminative.txt",
+      "chars": 616,
+      "sha256": "984a721e646f2072c145c7188d51d07410f6c2d2a63ff24546f9d4ac0fb79c51"
+    },
+    "yelpchi_text/residual": {
+      "source_file": null,
+      "source_symbol": null,
+      "origin": "drafted in this repo, 2026-10-01: upstream FLAG has no prompt for this dataset; structure mirrors reddit/<role>.txt (system_instruction copied verbatim)",
+      "path": "prompts/yelpchi_text/residual.txt",
+      "chars": 743,
+      "sha256": "8657616df6e2c429ffa67f1f97c6baa619a59f4ed83309edc54bcca92cbb8a9d"
+    },
+    "amazon_video_text/system_instruction": {
+      "source_file": null,
+      "source_symbol": null,
+      "origin": "copied verbatim from prompts/amazon_text (same data type: Amazon users' product reviews), 2026-10-02",
+      "path": "prompts/amazon_video_text/system_instruction.txt",
+      "chars": 55,
+      "sha256": "988eb666cc706eb34f48b4a6d4e1d65abfa8c25f907340c7f2ec62c8d0e81062"
+    },
+    "amazon_video_text/global": {
+      "source_file": null,
+      "source_symbol": null,
+      "origin": "copied verbatim from prompts/amazon_text (same data type: Amazon users' product reviews), 2026-10-02",
+      "path": "prompts/amazon_video_text/global.txt",
+      "chars": 165,
+      "sha256": "f80f4ec879cefdfd5712dd0584e49365d782b6eda02761a3ca55569326536083"
+    },
+    "amazon_video_text/discriminative": {
+      "source_file": null,
+      "source_symbol": null,
+      "origin": "copied verbatim from prompts/amazon_text (same data type: Amazon users' product reviews), 2026-10-02",
+      "path": "prompts/amazon_video_text/discriminative.txt",
+      "chars": 619,
+      "sha256": "65cd3120c0fcee87072ab8066cc1335772a1139dec9bb37352ec1716412fbf71"
+    },
+    "amazon_video_text/residual": {
+      "source_file": null,
+      "source_symbol": null,
+      "origin": "copied verbatim from prompts/amazon_text (same data type: Amazon users' product reviews), 2026-10-02",
+      "path": "prompts/amazon_video_text/residual.txt",
+      "chars": 744,
+      "sha256": "3a6c7f36091ff27cd7cb9d70e66d13dca6988051fda78c69f28c31b4faa6eab9"
+    }
+  }
+}

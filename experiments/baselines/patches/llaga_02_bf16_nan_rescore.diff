@@ -1,0 +1,32 @@
+--- a/eval/eval_pretrain_logit.py
++++ b/eval/eval_pretrain_logit.py
+@@ -77,7 +77,10 @@
+     print(f"Loaded from {model_path}. Model Base: {args.model_base}")
+     tokenizer, model, context_len = load_pretrained_model(model_path, args.model_base, model_name,
+                                                           cache_dir=args.cache_dir)
+-    model = model.to(torch.float16).cuda()
++    # graph-LLM extras B55: optional bf16 re-scoring of rows that overflowed to NaN in the official fp16 eval (default unchanged)
++    EVAL_DTYPE = torch.bfloat16 if os.environ.get("LLAGA_EVAL_DTYPE") == "bf16" else torch.float16
++    ONLY_IDS = set(int(x) for x in open(os.environ["LLAGA_ONLY_IDS"]).read().split()) if os.environ.get("LLAGA_ONLY_IDS") else None
++    model = model.to(EVAL_DTYPE).cuda()
+     # data_dir=os.path.expanduser(args.data_dir)
+     if args.dataset == "arxiv":
+         data_dir = "dataset/ogbn-arxiv"
+@@ -128,6 +131,8 @@
+         ans_file = open(answers_file, "w")
+ 
+     questions = [json.loads(q) for q in lines]
++    if ONLY_IDS is not None:
++        questions = [q for q in questions if int(q["id"]) in ONLY_IDS]
+ 
+     index = None
+     if args.template == "ND":
+@@ -243,7 +248,7 @@
+             with torch.inference_mode():
+                 model_inputs = model.prepare_inputs_for_generation(
+                     input_ids,
+-                    graph_emb=graph_emb.half().cuda(),
++                    graph_emb=graph_emb.to(EVAL_DTYPE).cuda(),
+                     graph=graph.cuda(),
+                     do_sample=True,
+                     temperature=args.temperature,

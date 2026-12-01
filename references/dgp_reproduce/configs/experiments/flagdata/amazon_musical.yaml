@@ -1,0 +1,14 @@
+# DGP base framework on AmazonInstrument (2026-11-04): the AmazonVideo main configuration (configs/models/dgp.yaml: Qwen3-8B
+# summarizer and LoRA classifier, K=2, M=4, B=10, paper stopping rule), on FLAG-Reproduce's benchmark graph.
+# Changes: no numeric attributes exist, so the numeric summary is off; the classification question names the label.
+defaults:
+  - configs/models/dgp.yaml
+dataset_config: configs/datasets/amazon_musical.yaml
+mode: GPU_REPRODUCTION
+experiment: dgp_amazon_musical
+components:
+  numeric_summary: false
+# Deviation (owner decision 2026-11-05): user texts join all reviews, up to 321,281 Qwen tokens, beyond what the model
+# can take. 565 of 8,639 text nodes are over ~3,900 tokens; each is cut to its first 3,900 before node summarisation.
+summarizer:
+  max_source_tokens: 3900

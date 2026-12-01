@@ -1,0 +1,77 @@
+{
+ "_sources": {
+  "paper": "DGP-Reproduce/research/reported_results.csv (Table 2)",
+  "flag": "docs/inventory/flag.md: flag variant, cosine sampler, mean and std across 7 backbones",
+  "stored": "DGP-Reproduce/results/raw, paper-rule runs",
+  "bar": "The owner's brief, checked against stored runs. AmazonVideo takes the best value per metric from arms G0, G1b, G2b; YelpChi is E19 auroc_es3.",
+  "prompt_tokens": "logs/parity/*.log; amazon_musical logs/parity/amazon_musical.log"
+ },
+ "amazonvideo": {
+  "title": "AmazonVideo",
+  "paper": {
+   "macro_f1": 66.91,
+   "auroc": 77.32,
+   "auprc": 34.63
+  },
+  "prompt_tokens": 781.5,
+  "stored": "dgp_amazonvideo_seed0_seed*_f12e6c750d",
+  "stored_in": "stored",
+  "bar": {
+   "macro_f1": 65.97,
+   "auroc": 76.38,
+   "auprc": 34.52
+  }
+ },
+ "yelpchi": {
+  "title": "YelpChi",
+  "paper": {
+   "macro_f1": 69.07,
+   "auroc": 84.28,
+   "auprc": 48.87
+  },
+  "prompt_tokens": 792.1,
+  "stored": "dgp_yelpchi_seed*_dc86f96483",
+  "stored_in": "stored",
+  "bar": {
+   "macro_f1": 67.3,
+   "auroc": 82.0,
+   "auprc": 44.58
+  }
+ },
+ "instagram": {
+  "title": "Instagram",
+  "flag": {
+   "macro_f1": 53.41,
+   "auroc": 59.01,
+   "macro_f1_std": 0.62,
+   "auroc_std": 1.58
+  },
+  "stored": "repro_instagram_seed*_9dcd4dad8e",
+  "stored_in": "stored",
+  "prompt_tokens": 135.0
+ },
+ "reddit": {
+  "title": "Reddit",
+  "flag": {
+   "macro_f1": 53.66,
+   "auroc": 62.25,
+   "macro_f1_std": 0.81,
+   "auroc_std": 1.34
+  },
+  "stored": "repro_reddit_seed*_e9acb52042",
+  "stored_in": "stored",
+  "prompt_tokens": 254.8
+ },
+ "amazon_musical": {
+  "title": "Amazon Instruments",
+  "flag": {
+   "macro_f1": 76.45,
+   "auroc": 89.95,
+   "macro_f1_std": 2.67,
+   "auroc_std": 2.58
+  },
+  "stored": "repro_amazon_musical_seed*_8518c483c6",
+  "stored_in": "stored",
+  "prompt_tokens": 1113.8
+ }
+}

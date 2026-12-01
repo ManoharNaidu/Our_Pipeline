@@ -1,0 +1,2 @@
+# DGP+ tweak: metapaths and diffusion up to one hop. The K = 2 arms leave this out.
+dgp: {K: 1}

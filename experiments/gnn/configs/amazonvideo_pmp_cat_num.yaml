@@ -1,0 +1,7 @@
+# Exp1 on amazonvideo: Ours K=1 with one change, neighbours ranked by cosine on PMP, relation mode cat (per-relation layers, concatenated) embeddings,
+# DeBERTa + numeric attributes (z-scored). Depth 1 chosen on GNN validation AUROC (74.97 for 1, 73.13 for 2).
+# Written by experiments/gnn/make_arm_configs.py.
+defaults: [../../../configs/ours/amazonvideo_k1.yaml, _exp1.yaml]
+method:
+  selection: embedding_cosine
+  selection_embeddings: experiments/gnn/runs/embeddings/amazonvideo_pmp_cat_l1_num/embeddings.npy

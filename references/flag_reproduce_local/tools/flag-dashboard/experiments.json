@@ -1,0 +1,149 @@
+[
+  {
+    "name": "Main study",
+    "note": "baseline, flag and flag_finetuned (cosine and FLAG-MD) on all four datasets",
+    "groups": [
+      [
+        "baseline",
+        "default"
+      ],
+      [
+        "flag",
+        "cosine"
+      ],
+      [
+        "flag",
+        "md_K2_matched"
+      ],
+      [
+        "flag_finetuned",
+        "cosine"
+      ],
+      [
+        "flag_finetuned",
+        "md_K2_matched"
+      ]
+    ],
+    "datasets": [
+      "reddit",
+      "instagram",
+      "amazon_text",
+      "yelpchi_text"
+    ]
+  },
+  {
+    "name": "Text + engineered features (D-006)",
+    "note": "flag_feat on the text-augmented datasets",
+    "groups": [
+      [
+        "flag_feat",
+        "cosine"
+      ],
+      [
+        "flag_feat",
+        "md_K2_matched"
+      ]
+    ],
+    "datasets": [
+      "amazon_text",
+      "yelpchi_text"
+    ]
+  },
+  {
+    "name": "Raw text only (5 \u00d7 5)",
+    "note": "text variant: Sentence-BERT of raw node text, no LLM text (reference for the LLM branch)",
+    "groups": [
+      [
+        "text",
+        "default"
+      ]
+    ],
+    "datasets": [
+      "reddit",
+      "instagram",
+      "amazon_text",
+      "yelpchi_text"
+    ]
+  },
+  {
+    "name": "Amazon Video (self-built)",
+    "note": "main-study variants on the CARE-GNN-recipe Amazon Instant Video graph",
+    "groups": [
+      [
+        "baseline",
+        "default"
+      ],
+      [
+        "flag",
+        "cosine"
+      ],
+      [
+        "flag",
+        "md_K2_matched"
+      ],
+      [
+        "flag_finetuned",
+        "cosine"
+      ],
+      [
+        "flag_finetuned",
+        "md_K2_matched"
+      ]
+    ],
+    "datasets": [
+      "amazon_video_text"
+    ]
+  },
+  {
+    "name": "Follow-up A: raw text with FLAG samplers",
+    "note": "text variant with cosine / FLAG-MD neighbourhoods (D-007)",
+    "groups": [
+      [
+        "text",
+        "cosine"
+      ],
+      [
+        "text",
+        "md_K2_matched"
+      ]
+    ],
+    "datasets": [
+      "reddit",
+      "instagram",
+      "amazon_text",
+      "yelpchi_text"
+    ]
+  },
+  {
+    "name": "Follow-up B: flag_feat on Amazon Video",
+    "note": "text + engineered features on the self-built graph (D-007)",
+    "groups": [
+      [
+        "flag_feat",
+        "cosine"
+      ],
+      [
+        "flag_feat",
+        "md_K2_matched"
+      ]
+    ],
+    "datasets": [
+      "amazon_video_text"
+    ]
+  },
+  {
+    "name": "Follow-up C: z-scored baseline",
+    "note": "baseline_z: engineered features z-scored like flag_feat (D-007)",
+    "groups": [
+      [
+        "baseline_z",
+        "default"
+      ]
+    ],
+    "datasets": [
+      "amazon_text",
+      "yelpchi_text",
+      "amazon_video_text"
+    ]
+  }
+]

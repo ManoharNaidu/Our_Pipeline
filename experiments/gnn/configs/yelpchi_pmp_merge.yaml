@@ -1,0 +1,7 @@
+# Exp1 on yelpchi: Ours K=1 with one change, neighbours ranked by cosine on PMP, relation mode merge (one merged graph) embeddings,
+# DeBERTa features. Depth 1 chosen on GNN validation AUROC (63.84 for 1, 61.66 for 2).
+# Written by experiments/gnn/make_arm_configs.py.
+defaults: [../../../configs/ours/yelpchi_k1.yaml, _exp1.yaml]
+method:
+  selection: embedding_cosine
+  selection_embeddings: experiments/gnn/runs/embeddings/yelpchi_pmp_merge_l1/embeddings.npy

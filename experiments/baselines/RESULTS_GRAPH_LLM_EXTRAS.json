@@ -1,0 +1,423 @@
+{
+ "generated_by": "experiments/baselines/compile_results.py",
+ "protocol": "our graphs and split.json; test metrics at the validation threshold (0.05-0.95, first best) from our_pipeline.evaluate; mean +- population std unless 'std' says sample",
+ "cells": [
+  {
+   "method": "LLaGA",
+   "dataset": "yelpchi",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     48.00532356145262,
+     2.1682440089218677
+    ],
+    "auroc": [
+     60.117013230520875,
+     1.3245713150415057
+    ],
+    "auprc": [
+     18.547041299253568,
+     0.9094677278861879
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 1.08,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/llaga/yelpchi/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "DeBERTa-v3 node features instead of the paper's SimTeG/SBERT (LLaGA accepts any; B45)",
+    "scored by yes/no first-token logits (official eval_pretrain_logit.py) with our question prompt (B45, B46)"
+   ],
+   "note": "Vicuna-7B-v1.5-16k (frozen); peak GPU memory 30.2 GB (sampled); torch 2.1.0+cu118, CUDA 11.8; GPU-h under-counts seed 3 (eval split across the B56 host crash)"
+  },
+  {
+   "method": "LLaGA",
+   "dataset": "amazonvideo",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     54.99891923911622,
+     3.0644653286675965
+    ],
+    "auroc": [
+     66.70918771104516,
+     0.31494531618689975
+    ],
+    "auprc": [
+     18.400397376773935,
+     0.22626141816768316
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 1.47,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/llaga/amazonvideo/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "DeBERTa-v3 node features instead of the paper's SimTeG/SBERT (LLaGA accepts any; B45)",
+    "scored by yes/no first-token logits (official eval_pretrain_logit.py) with our question prompt (B45, B46)"
+   ],
+   "note": "Vicuna-7B-v1.5-16k (frozen); peak GPU memory 30.2 GB (sampled); torch 2.1.0+cu118, CUDA 11.8"
+  },
+  {
+   "method": "LLaGA",
+   "dataset": "instagram",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     51.82237277934553,
+     1.629645862667821
+    ],
+    "auroc": [
+     55.542270806144565,
+     2.626655986616391
+    ],
+    "auprc": [
+     11.544161588921055,
+     0.7660951952478695
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 0.61,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/llaga/instagram/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "DeBERTa-v3 node features instead of the paper's SimTeG/SBERT (LLaGA accepts any; B45)",
+    "scored by yes/no first-token logits (official eval_pretrain_logit.py) with our question prompt (B45, B46)",
+    "seed 2: 35 of 7,152 rows overflowed to NaN in the official fp16 eval and were re-scored in bf16 (B55)"
+   ],
+   "note": "Vicuna-7B-v1.5-16k (frozen); peak GPU memory 29.9 GB (sampled); torch 2.1.0+cu118, CUDA 11.8"
+  },
+  {
+   "method": "LLaGA",
+   "dataset": "reddit",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     56.945008810439674,
+     0.9455831738247045
+    ],
+    "auroc": [
+     65.93364952271477,
+     0.7249390806514283
+    ],
+    "auprc": [
+     18.09065085797218,
+     1.3599982573731386
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 1.58,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/llaga/reddit/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "DeBERTa-v3 node features instead of the paper's SimTeG/SBERT (LLaGA accepts any; B45)",
+    "scored by yes/no first-token logits (official eval_pretrain_logit.py) with our question prompt (B45, B46)"
+   ],
+   "note": "Vicuna-7B-v1.5-16k (frozen); peak GPU memory 30.0 GB (sampled); torch 2.1.0+cu118, CUDA 11.8"
+  },
+  {
+   "method": "LLaGA",
+   "dataset": "amazon_musical",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     60.739232632459775,
+     0.49007677611690775
+    ],
+    "auroc": [
+     69.88443192977101,
+     1.7297615947460203
+    ],
+    "auprc": [
+     25.452723921114913,
+     1.742396885966801
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 1.6,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/llaga/amazon_musical/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "DeBERTa-v3 node features instead of the paper's SimTeG/SBERT (LLaGA accepts any; B45)",
+    "scored by yes/no first-token logits (official eval_pretrain_logit.py) with our question prompt (B45, B46)"
+   ],
+   "note": "Vicuna-7B-v1.5-16k (frozen); peak GPU memory 30.3 GB (sampled); torch 2.1.0+cu118, CUDA 11.8"
+  },
+  {
+   "method": "GraphAdapter",
+   "dataset": "yelpchi",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     61.01333848947327,
+     0.21323093687250083
+    ],
+    "auroc": [
+     72.2850625099454,
+     0.20218045738048626
+    ],
+    "auprc": [
+     29.234448515532165,
+     0.4455760933352482
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 6.79,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/graphadapter/yelpchi/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "node texts capped at 1,024 Llama-2 tokens (user, B50)",
+    "torch 1.13.1 instead of 1.10.2 (env, B48)",
+    "fine-tune scores taken at the best-validation-AUROC epoch; pre-train checkpoint epoch 14 (B50, B65)",
+    "batches without tokens skipped (empty texts; B61, B63; affects Amazon Instruments and Instagram)",
+    "token states split over disk and RAM (storage only, B62); added by the user after the B50 skip"
+   ],
+   "note": "Llama-2-13B (frozen); peak GPU memory 28.4 GB (sampled); torch 1.13.1+cu117, CUDA 11.7"
+  },
+  {
+   "method": "GraphAdapter",
+   "dataset": "amazonvideo",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     63.35191841646447,
+     0.7262799306340191
+    ],
+    "auroc": [
+     76.072137263802,
+     0.5173355241036882
+    ],
+    "auprc": [
+     30.081910756563765,
+     0.8633357561819641
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 2.71,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/graphadapter/amazonvideo/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "node texts capped at 1,024 Llama-2 tokens (user, B50)",
+    "torch 1.13.1 instead of 1.10.2 (env, B48)",
+    "fine-tune scores taken at the best-validation-AUROC epoch; pre-train checkpoint epoch 14 (B50, B65)",
+    "batches without tokens skipped (empty texts; B61, B63; affects Amazon Instruments and Instagram)"
+   ],
+   "note": "Llama-2-13B (frozen); peak GPU memory 28.4 GB (sampled); torch 1.13.1+cu117, CUDA 11.7"
+  },
+  {
+   "method": "GraphAdapter",
+   "dataset": "instagram",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     52.50501720377541,
+     1.4377177544499489
+    ],
+    "auroc": [
+     60.37736916464123,
+     0.9028839380254675
+    ],
+    "auprc": [
+     14.74374879175176,
+     1.2726027552389525
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 0.28,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/graphadapter/instagram/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "node texts capped at 1,024 Llama-2 tokens (user, B50)",
+    "torch 1.13.1 instead of 1.10.2 (env, B48)",
+    "fine-tune scores taken at the best-validation-AUROC epoch; pre-train checkpoint epoch 14 (B50, B65)",
+    "batches without tokens skipped (empty texts; B61, B63; affects Amazon Instruments and Instagram)"
+   ],
+   "note": "Llama-2-13B (frozen); peak GPU memory 28.2 GB (sampled); torch 1.13.1+cu117, CUDA 11.7"
+  },
+  {
+   "method": "GraphAdapter",
+   "dataset": "reddit",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     53.636052110655136,
+     0.23731361476703797
+    ],
+    "auroc": [
+     64.40673972510257,
+     0.5261870636772265
+    ],
+    "auprc": [
+     13.388671755249396,
+     0.27361575291963786
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 1.96,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/graphadapter/reddit/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "node texts capped at 1,024 Llama-2 tokens (user, B50)",
+    "torch 1.13.1 instead of 1.10.2 (env, B48)",
+    "fine-tune scores taken at the best-validation-AUROC epoch; pre-train checkpoint epoch 14 (B50, B65)",
+    "batches without tokens skipped (empty texts; B61, B63; affects Amazon Instruments and Instagram)"
+   ],
+   "note": "Llama-2-13B (frozen); peak GPU memory 74.1 GB (sampled); torch 1.13.1+cu117, CUDA 11.7"
+  },
+  {
+   "method": "GraphAdapter",
+   "dataset": "amazon_musical",
+   "status": "filled",
+   "metrics": {
+    "macro_f1": [
+     84.71145381162776,
+     0.1721822038209769
+    ],
+    "auroc": [
+     96.3752003642554,
+     0.058324946563790996
+    ],
+    "auprc": [
+     78.84957362093019,
+     0.23730030830627677
+    ]
+   },
+   "std": "population (ddof 0)",
+   "runs": 5,
+   "gpu": [
+    "NVIDIA A100-SXM4-80GB"
+   ],
+   "gpu_hours": 2.65,
+   "mean_prompt_tokens": null,
+   "source": "experiments/baselines/runs/graphadapter/amazon_musical/seed*/",
+   "origin": "new (graph-LLM extras)",
+   "deviations": [
+    "node texts capped at 1,024 Llama-2 tokens (user, B50)",
+    "torch 1.13.1 instead of 1.10.2 (env, B48)",
+    "fine-tune scores taken at the best-validation-AUROC epoch; pre-train checkpoint epoch 14 (B50, B65)",
+    "batches without tokens skipped (empty texts; B61, B63; affects Amazon Instruments and Instagram)"
+   ],
+   "note": "Llama-2-13B (frozen); peak GPU memory 67.5 GB (sampled); torch 1.13.1+cu117, CUDA 11.7"
+  },
+  {
+   "method": "GraphText",
+   "dataset": "yelpchi",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "skipped (user, B53): ~25-30 GPU-h would not fit the 1-day deadline"
+  },
+  {
+   "method": "GraphText",
+   "dataset": "amazonvideo",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "skipped (user, B53): ~25-30 GPU-h would not fit the 1-day deadline"
+  },
+  {
+   "method": "GraphText",
+   "dataset": "instagram",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "skipped (user, B53): ~25-30 GPU-h would not fit the 1-day deadline"
+  },
+  {
+   "method": "GraphText",
+   "dataset": "reddit",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "skipped (user, B53): ~25-30 GPU-h would not fit the 1-day deadline"
+  },
+  {
+   "method": "GraphText",
+   "dataset": "amazon_musical",
+   "status": "empty",
+   "metrics": null,
+   "std": "population (ddof 0)",
+   "runs": null,
+   "gpu": null,
+   "gpu_hours": null,
+   "mean_prompt_tokens": null,
+   "source": null,
+   "origin": "not run",
+   "deviations": [],
+   "note": "skipped (user, B53): ~25-30 GPU-h would not fit the 1-day deadline"
+  }
+ ]
+}
