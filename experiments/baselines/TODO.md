@@ -19,10 +19,10 @@
 
 - [x] Amazon Instruments Part A + Part B; YelpChi/AmazonVideo Part B split by arm (`costs/prompt_tokens_ours_extra.json`, `costs/prompt_tokens_ours_classifier.json`; these hold Amazon Instruments / YelpChi / AmazonVideo only, Instagram and Reddit listed as missing).
 - [x] Instagram (both arms) regenerated: GNN embeddings, trims, node + meta-path summaries, prompts.
-- [ ] **Resume the Reddit summaries** (43/72 jobs done; Reddit nodes 11,376 / 13,853, meta-paths not started; ≈ 45 min on 2 GPUs). Same command; finished jobs are skipped via `done/` markers:
+- [x] (superseded 2026-12-02, B68: the old instance's stores were lost; Instagram + Reddit regenerated from scratch, queues `queue_regen2_{ig,rd}`) **Resume the Reddit summaries** (43/72 jobs done; Reddit nodes 11,376 / 13,853, meta-paths not started; ≈ 45 min on 2 GPUs). Same command; finished jobs are skipped via `done/` markers:
   `cd Our_Pipeline && HF_HUB_OFFLINE=1 nohup .venv/bin/python scripts/run_queue.py experiments/gnn/configs/instagram_pmp_l1.yaml experiments/gnn/configs/instagram_bwgnn_c1.yaml experiments/gnn/configs/reddit_pmp_l1.yaml experiments/gnn/configs/reddit_bwgnn_c1.yaml --gpus 0 1 --only summaries --out experiments/gnn/runs/queue_regen_ig_rd >> experiments/gnn/runs/logs/queue_regen_ig_rd.log 2>&1 &`
   Check first that `experiments/gnn/runs/embeddings/{instagram,reddit}_{pmp_l1,bwgnn_c1}/embeddings.npy` and `runs/cache/` survived the stop (they are not on HF). To stop it: kill the PIDs from `ps`, never `pkill -f` / `pgrep -f` with a pattern that is also in your own command (it killed the shell again on 2026-12-01).
-- [ ] Then recount everything: move the two JSONs aside (the scripts refuse to overwrite), e.g. to `costs/prompt_tokens_ours_{extra,classifier}.partial_20261201.json`, and run on CPU:
+- [x] (done 2026-12-02 00:12 UTC, B68; merged files + `*.ig_rd_20261202.json` / `*.partial_20261201.json`) Then recount everything: move the two JSONs aside (the scripts refuse to overwrite), e.g. to `costs/prompt_tokens_ours_{extra,classifier}.partial_20261201.json`, and run on CPU:
   `CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE=1 .venv/bin/python experiments/baselines/count_prompt_tokens_ours_extra.py ours` and
   `CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE=1 .venv/bin/python experiments/baselines/count_prompt_tokens_ours_classifier.py` (≈ 5 min).
   Instagram/Reddit have no run manifests on this instance, so their Part B `manifest_check` will say so; label them "regenerated run".

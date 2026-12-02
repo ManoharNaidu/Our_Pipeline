@@ -1,0 +1,136 @@
+{
+ "missing": {
+  "amazon_musical_pmp_cat": {
+   "absent": [
+    "trims",
+    "metapath_store"
+   ],
+   "trim_dir": "runs/cache/trims/f1a73c089255114b",
+   "metapath_store": "runs/cache/metapath_summaries/9f0f6e9a4e6c1843/summaries.jsonl"
+  },
+  "amazon_musical_bwgnn": {
+   "absent": [
+    "trims",
+    "metapath_store"
+   ],
+   "trim_dir": "runs/cache/trims/cbc571a4a755dc7b",
+   "metapath_store": "runs/cache/metapath_summaries/ebe95bb1eaaf7c76/summaries.jsonl"
+  },
+  "yelpchi_pmp_cat": "input not on this machine: experiments/gnn/runs/embeddings/yelpchi_pmp_cat_l2/embeddings.npy",
+  "yelpchi_bwgnn": "input not on this machine: experiments/gnn/runs/embeddings/yelpchi_bwgnn_c2/embeddings.npy",
+  "amazonvideo_pmp_cat": "input not on this machine: experiments/gnn/runs/embeddings/amazonvideo_pmp_cat_l1/embeddings.npy",
+  "amazonvideo_bwgnn": "input not on this machine: experiments/gnn/runs/embeddings/amazonvideo_bwgnn_c2/embeddings.npy"
+ },
+ "instagram_pmp_l1": {
+  "config_hash": "e29d17327e",
+  "tokenizer": "google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "nodes_counted": "all targets: train + val + test",
+  "split_sizes": {
+   "train": 794,
+   "val": 794,
+   "test": 6358
+  },
+  "prompts": 7946,
+  "raw": {
+   "mean": 70.52365970299522,
+   "p95": 103.0,
+   "max": 560,
+   "min": 23
+  },
+  "rendered": {
+   "mean": 79.52365970299522,
+   "p95": 112.0,
+   "max": 569,
+   "min": 32
+  },
+  "truncated_targets": 0,
+  "max_target_tokens": 1024,
+  "over_max_seq_len": 0,
+  "max_seq_len": 4096,
+  "manifest_check": "no run manifests on this machine"
+ },
+ "instagram_bwgnn_c1": {
+  "config_hash": "771aa150b9",
+  "tokenizer": "google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "nodes_counted": "all targets: train + val + test",
+  "split_sizes": {
+   "train": 794,
+   "val": 794,
+   "test": 6358
+  },
+  "prompts": 7946,
+  "raw": {
+   "mean": 70.55700981625975,
+   "p95": 102.0,
+   "max": 560,
+   "min": 23
+  },
+  "rendered": {
+   "mean": 79.55700981625975,
+   "p95": 111.0,
+   "max": 569,
+   "min": 32
+  },
+  "truncated_targets": 0,
+  "max_target_tokens": 1024,
+  "over_max_seq_len": 0,
+  "max_seq_len": 4096,
+  "manifest_check": "no run manifests on this machine"
+ },
+ "reddit_pmp_l1": {
+  "config_hash": "22ce4ff044",
+  "tokenizer": "google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "nodes_counted": "all targets: train + val + test",
+  "split_sizes": {
+   "train": 1839,
+   "val": 1839,
+   "test": 14711
+  },
+  "prompts": 18389,
+  "raw": {
+   "mean": 213.75218880852682,
+   "p95": 603.5999999999985,
+   "max": 1096,
+   "min": 25
+  },
+  "rendered": {
+   "mean": 222.75218880852682,
+   "p95": 612.5999999999985,
+   "max": 1105,
+   "min": 34
+  },
+  "truncated_targets": 234,
+  "max_target_tokens": 1024,
+  "over_max_seq_len": 0,
+  "max_seq_len": 4096,
+  "manifest_check": "no run manifests on this machine"
+ },
+ "reddit_bwgnn_c1": {
+  "config_hash": "98520ee79e",
+  "tokenizer": "google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "nodes_counted": "all targets: train + val + test",
+  "split_sizes": {
+   "train": 1839,
+   "val": 1839,
+   "test": 14711
+  },
+  "prompts": 18389,
+  "raw": {
+   "mean": 213.73815868182066,
+   "p95": 604.0,
+   "max": 1100,
+   "min": 25
+  },
+  "rendered": {
+   "mean": 222.73815868182066,
+   "p95": 613.0,
+   "max": 1109,
+   "min": 34
+  },
+  "truncated_targets": 234,
+  "max_target_tokens": 1024,
+  "over_max_seq_len": 0,
+  "max_seq_len": 4096,
+  "manifest_check": "no run manifests on this machine"
+ }
+}

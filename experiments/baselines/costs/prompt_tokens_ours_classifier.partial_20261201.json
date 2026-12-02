@@ -1,0 +1,452 @@
+{
+ "missing": {
+  "instagram_pmp_l1": "input not on this machine: experiments/gnn/runs/embeddings/instagram_pmp_l1/embeddings.npy",
+  "instagram_bwgnn_c1": "input not on this machine: experiments/gnn/runs/embeddings/instagram_bwgnn_c1/embeddings.npy",
+  "reddit_pmp_l1": "input not on this machine: experiments/gnn/runs/embeddings/reddit_pmp_l1/embeddings.npy",
+  "reddit_bwgnn_c1": "input not on this machine: experiments/gnn/runs/embeddings/reddit_bwgnn_c1/embeddings.npy"
+ },
+ "amazon_musical_pmp_cat": {
+  "config_hash": "2e15658e40",
+  "tokenizer": "google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "nodes_counted": "all targets: train + val + test",
+  "split_sizes": {
+   "train": 2591,
+   "val": 864,
+   "test": 5184
+  },
+  "prompts": 8639,
+  "raw": {
+   "mean": 628.091330015048,
+   "p95": 1107.0,
+   "max": 1152,
+   "min": 87
+  },
+  "rendered": {
+   "mean": 637.091330015048,
+   "p95": 1116.0,
+   "max": 1161,
+   "min": 96
+  },
+  "truncated_targets": 2443,
+  "max_target_tokens": 1024,
+  "over_max_seq_len": 0,
+  "max_seq_len": 4096,
+  "manifest_check": [
+   {
+    "seed": 0,
+    "manifest": {
+     "mean": 628.091330015048,
+     "max": 1152,
+     "truncated_targets": 2443
+    },
+    "match": true
+   },
+   {
+    "seed": 1,
+    "manifest": {
+     "mean": 628.091330015048,
+     "max": 1152,
+     "truncated_targets": 2443
+    },
+    "match": true
+   },
+   {
+    "seed": 2,
+    "manifest": {
+     "mean": 628.091330015048,
+     "max": 1152,
+     "truncated_targets": 2443
+    },
+    "match": true
+   },
+   {
+    "seed": 3,
+    "manifest": {
+     "mean": 628.091330015048,
+     "max": 1152,
+     "truncated_targets": 2443
+    },
+    "match": true
+   },
+   {
+    "seed": 4,
+    "manifest": {
+     "mean": 628.091330015048,
+     "max": 1152,
+     "truncated_targets": 2443
+    },
+    "match": true
+   }
+  ]
+ },
+ "amazon_musical_bwgnn": {
+  "config_hash": "09884e82c7",
+  "tokenizer": "google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "nodes_counted": "all targets: train + val + test",
+  "split_sizes": {
+   "train": 2591,
+   "val": 864,
+   "test": 5184
+  },
+  "prompts": 8639,
+  "raw": {
+   "mean": 628.5200833429795,
+   "p95": 1106.0,
+   "max": 1146,
+   "min": 85
+  },
+  "rendered": {
+   "mean": 637.5200833429795,
+   "p95": 1115.0,
+   "max": 1155,
+   "min": 94
+  },
+  "truncated_targets": 2443,
+  "max_target_tokens": 1024,
+  "over_max_seq_len": 0,
+  "max_seq_len": 4096,
+  "manifest_check": [
+   {
+    "seed": 0,
+    "manifest": {
+     "mean": 628.5200833429795,
+     "max": 1146,
+     "truncated_targets": 2443
+    },
+    "match": true
+   },
+   {
+    "seed": 1,
+    "manifest": {
+     "mean": 628.5200833429795,
+     "max": 1146,
+     "truncated_targets": 2443
+    },
+    "match": true
+   },
+   {
+    "seed": 2,
+    "manifest": {
+     "mean": 628.5200833429795,
+     "max": 1146,
+     "truncated_targets": 2443
+    },
+    "match": true
+   },
+   {
+    "seed": 3,
+    "manifest": {
+     "mean": 628.5200833429795,
+     "max": 1146,
+     "truncated_targets": 2443
+    },
+    "match": true
+   },
+   {
+    "seed": 4,
+    "manifest": {
+     "mean": 628.5200833429795,
+     "max": 1146,
+     "truncated_targets": 2443
+    },
+    "match": true
+   }
+  ]
+ },
+ "yelpchi_pmp_cat": {
+  "config_hash": "5a83004ba1",
+  "tokenizer": "google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "nodes_counted": "all targets: train + val + test",
+  "split_sizes": {
+   "train": 1348,
+   "val": 1348,
+   "test": 13479
+  },
+  "prompts": 16175,
+  "raw": {
+   "mean": 267.8873570324575,
+   "p95": 557.2999999999993,
+   "max": 1164,
+   "min": 60
+  },
+  "rendered": {
+   "mean": 276.8873570324575,
+   "p95": 566.2999999999993,
+   "max": 1173,
+   "min": 69
+  },
+  "truncated_targets": 39,
+  "max_target_tokens": 1024,
+  "over_max_seq_len": 0,
+  "max_seq_len": 4096,
+  "manifest_check": [
+   {
+    "seed": 0,
+    "manifest": {
+     "mean": 267.8873570324575,
+     "max": 1164,
+     "truncated_targets": 39
+    },
+    "match": true
+   },
+   {
+    "seed": 1,
+    "manifest": {
+     "mean": 267.8873570324575,
+     "max": 1164,
+     "truncated_targets": 39
+    },
+    "match": true
+   },
+   {
+    "seed": 2,
+    "manifest": {
+     "mean": 267.8873570324575,
+     "max": 1164,
+     "truncated_targets": 39
+    },
+    "match": true
+   },
+   {
+    "seed": 3,
+    "manifest": {
+     "mean": 267.8873570324575,
+     "max": 1164,
+     "truncated_targets": 39
+    },
+    "match": true
+   },
+   {
+    "seed": 4,
+    "manifest": {
+     "mean": 267.8873570324575,
+     "max": 1164,
+     "truncated_targets": 39
+    },
+    "match": true
+   }
+  ]
+ },
+ "yelpchi_bwgnn": {
+  "config_hash": "66eeef6b8e",
+  "tokenizer": "google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "nodes_counted": "all targets: train + val + test",
+  "split_sizes": {
+   "train": 1348,
+   "val": 1348,
+   "test": 13479
+  },
+  "prompts": 16175,
+  "raw": {
+   "mean": 268.021885625966,
+   "p95": 557.2999999999993,
+   "max": 1166,
+   "min": 59
+  },
+  "rendered": {
+   "mean": 277.021885625966,
+   "p95": 566.2999999999993,
+   "max": 1175,
+   "min": 68
+  },
+  "truncated_targets": 39,
+  "max_target_tokens": 1024,
+  "over_max_seq_len": 0,
+  "max_seq_len": 4096,
+  "manifest_check": [
+   {
+    "seed": 0,
+    "manifest": {
+     "mean": 268.021885625966,
+     "max": 1166,
+     "truncated_targets": 39
+    },
+    "match": true
+   },
+   {
+    "seed": 1,
+    "manifest": {
+     "mean": 268.021885625966,
+     "max": 1166,
+     "truncated_targets": 39
+    },
+    "match": true
+   },
+   {
+    "seed": 2,
+    "manifest": {
+     "mean": 268.021885625966,
+     "max": 1166,
+     "truncated_targets": 39
+    },
+    "match": true
+   },
+   {
+    "seed": 3,
+    "manifest": {
+     "mean": 268.021885625966,
+     "max": 1166,
+     "truncated_targets": 39
+    },
+    "match": true
+   },
+   {
+    "seed": 4,
+    "manifest": {
+     "mean": 268.021885625966,
+     "max": 1166,
+     "truncated_targets": 39
+    },
+    "match": true
+   }
+  ]
+ },
+ "amazonvideo_pmp_cat": {
+  "config_hash": "e0a172319d",
+  "tokenizer": "google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "nodes_counted": "all targets: train + val + test",
+  "split_sizes": {
+   "train": 1299,
+   "val": 1299,
+   "test": 7425
+  },
+  "prompts": 10023,
+  "raw": {
+   "mean": 222.1807841963484,
+   "p95": 562.7999999999993,
+   "max": 1171,
+   "min": 100
+  },
+  "rendered": {
+   "mean": 231.1807841963484,
+   "p95": 571.7999999999993,
+   "max": 1180,
+   "min": 109
+  },
+  "truncated_targets": 94,
+  "max_target_tokens": 1024,
+  "over_max_seq_len": 0,
+  "max_seq_len": 4096,
+  "manifest_check": [
+   {
+    "seed": 0,
+    "manifest": {
+     "mean": 222.1807841963484,
+     "max": 1171,
+     "truncated_targets": 94
+    },
+    "match": true
+   },
+   {
+    "seed": 1,
+    "manifest": {
+     "mean": 222.1807841963484,
+     "max": 1171,
+     "truncated_targets": 94
+    },
+    "match": true
+   },
+   {
+    "seed": 2,
+    "manifest": {
+     "mean": 222.1807841963484,
+     "max": 1171,
+     "truncated_targets": 94
+    },
+    "match": true
+   },
+   {
+    "seed": 3,
+    "manifest": {
+     "mean": 222.1807841963484,
+     "max": 1171,
+     "truncated_targets": 94
+    },
+    "match": true
+   },
+   {
+    "seed": 4,
+    "manifest": {
+     "mean": 222.1807841963484,
+     "max": 1171,
+     "truncated_targets": 94
+    },
+    "match": true
+   }
+  ]
+ },
+ "amazonvideo_bwgnn": {
+  "config_hash": "9dc499ddf5",
+  "tokenizer": "google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "nodes_counted": "all targets: train + val + test",
+  "split_sizes": {
+   "train": 1299,
+   "val": 1299,
+   "test": 7425
+  },
+  "prompts": 10023,
+  "raw": {
+   "mean": 222.001396787389,
+   "p95": 562.0,
+   "max": 1178,
+   "min": 91
+  },
+  "rendered": {
+   "mean": 231.001396787389,
+   "p95": 571.0,
+   "max": 1187,
+   "min": 100
+  },
+  "truncated_targets": 94,
+  "max_target_tokens": 1024,
+  "over_max_seq_len": 0,
+  "max_seq_len": 4096,
+  "manifest_check": [
+   {
+    "seed": 0,
+    "manifest": {
+     "mean": 222.001396787389,
+     "max": 1178,
+     "truncated_targets": 94
+    },
+    "match": true
+   },
+   {
+    "seed": 1,
+    "manifest": {
+     "mean": 222.001396787389,
+     "max": 1178,
+     "truncated_targets": 94
+    },
+    "match": true
+   },
+   {
+    "seed": 2,
+    "manifest": {
+     "mean": 222.001396787389,
+     "max": 1178,
+     "truncated_targets": 94
+    },
+    "match": true
+   },
+   {
+    "seed": 3,
+    "manifest": {
+     "mean": 222.001396787389,
+     "max": 1178,
+     "truncated_targets": 94
+    },
+    "match": true
+   },
+   {
+    "seed": 4,
+    "manifest": {
+     "mean": 222.001396787389,
+     "max": 1178,
+     "truncated_targets": 94
+    },
+    "match": true
+   }
+  ]
+ }
+}

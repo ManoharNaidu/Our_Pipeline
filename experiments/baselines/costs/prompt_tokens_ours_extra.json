@@ -1,9 +1,76 @@
 {
- "missing": {
-  "instagram_pmp_l1": "input not on this machine: experiments/gnn/runs/embeddings/instagram_pmp_l1/embeddings.npy",
-  "instagram_bwgnn_c1": "input not on this machine: experiments/gnn/runs/embeddings/instagram_bwgnn_c1/embeddings.npy",
-  "reddit_pmp_l1": "input not on this machine: experiments/gnn/runs/embeddings/reddit_pmp_l1/embeddings.npy",
-  "reddit_bwgnn_c1": "input not on this machine: experiments/gnn/runs/embeddings/reddit_bwgnn_c1/embeddings.npy"
+ "note": "Merged 2026-12-02. Instagram/Reddit: regenerated run (2026-12-02 on 2x A100-80GB: GNN encoders retrained, trims + Gemma summaries regenerated), exact counts of those prompts; source *.ig_rd_20261202.json. Amazon Instruments (and YelpChi/AmazonVideo classifier rows): counted 2026-12-01 from the original stores; source *.partial_20261201.json.",
+ "instagram": {
+  "tokenizer": "google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "source_cap": null,
+  "per_arm": {
+   "instagram_pmp_l1": {
+    "node_requests": 5146,
+    "node_input_tokens": 306567,
+    "node_input_tokens_mean": 59.57384376214536,
+    "metapath_requests": 6522,
+    "metapath_input_tokens": 460190,
+    "metapath_input_tokens_mean": 70.55964428089543,
+    "input_tokens": 766757,
+    "metapath_keys_missing_from_store": 0,
+    "node_keys_missing_from_store": 0
+   },
+   "instagram_bwgnn_c1": {
+    "node_requests": 5397,
+    "node_input_tokens": 317458,
+    "node_input_tokens_mean": 58.82119696127478,
+    "metapath_requests": 6522,
+    "metapath_input_tokens": 460953,
+    "metapath_input_tokens_mean": 70.67663293468262,
+    "input_tokens": 778411,
+    "metapath_keys_missing_from_store": 0,
+    "node_keys_missing_from_store": 0
+   }
+  },
+  "all_arms": {
+   "node_requests": 5635,
+   "node_input_tokens": 333707,
+   "metapath_requests": 13044,
+   "metapath_input_tokens": 921143,
+   "input_tokens": 1254850
+  },
+  "arm_mean_input_tokens": 772584.0
+ },
+ "reddit": {
+  "tokenizer": "google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819",
+  "source_cap": null,
+  "per_arm": {
+   "reddit_pmp_l1": {
+    "node_requests": 13853,
+    "node_input_tokens": 2935516,
+    "node_input_tokens_mean": 211.90471378040857,
+    "metapath_requests": 15281,
+    "metapath_input_tokens": 935159,
+    "metapath_input_tokens_mean": 61.19750016360186,
+    "input_tokens": 3870675,
+    "metapath_keys_missing_from_store": 0,
+    "node_keys_missing_from_store": 0
+   },
+   "reddit_bwgnn_c1": {
+    "node_requests": 13981,
+    "node_input_tokens": 2944550,
+    "node_input_tokens_mean": 210.61082898219013,
+    "metapath_requests": 15281,
+    "metapath_input_tokens": 933820,
+    "metapath_input_tokens_mean": 61.10987500818009,
+    "input_tokens": 3878370,
+    "metapath_keys_missing_from_store": 0,
+    "node_keys_missing_from_store": 0
+   }
+  },
+  "all_arms": {
+   "node_requests": 14174,
+   "node_input_tokens": 2996245,
+   "metapath_requests": 30562,
+   "metapath_input_tokens": 1868979,
+   "input_tokens": 4865224
+  },
+  "arm_mean_input_tokens": 3874522.5
  },
  "amazon_musical": {
   "tokenizer": "google/gemma-2-9b-it@11c9b309abf73637e4b6f9a3fa1e92e615547819",
