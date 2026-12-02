@@ -1,0 +1,499 @@
+{
+ "method": "LLaGA (VITA-Group/LLaGA @288240f1 + patches/llaga_01_ours_datasets_nc_logit.diff), ND template, use_hop 2, sample_neighbor_size 10, conv v1",
+ "tokenizer": "lmsys/vicuna-7b-v1.5-16k @c8df3ca4 (slow LlamaTokenizer, transformers 4.31.0)",
+ "graph_positions_rule": "one LLM input position per entry of the 111-entry node sequence (1+10+100), padding entries included (zeroed, still a position); the <graph> placeholder itself is not counted as a text token",
+ "counted_exactly": true,
+ "missing": {},
+ "datasets": {
+  "yelpchi": {
+   "nodes": 67395,
+   "prompt": "Given a node-centered graph: <graph>, each node represents a review on Yelp, and edges connect reviews that share a user, a product and month, or a product and star rating. Is this fraud? Please answer yes or no.",
+   "text_tokens_eval": 91,
+   "text_tokens_train": 93,
+   "answer_tokens_train": 2,
+   "answer_note": "train input ends ' ASSISTANT: yes</s>' / ' ASSISTANT: no</s>' vs eval ' ASSISTANT:'; eval scores yes/no from first-position logits, nothing generated",
+   "seeds_identical": "val/test prompt and graph identical in seeds 0-4; counted once per dataset",
+   "train_rebuild": "exact (rebuilt val/test sequences equal the answer files)",
+   "splits": {
+    "train": {
+     "nodes": 1348,
+     "text_tokens": {
+      "mean": 93.0,
+      "p95": 93.0,
+      "max": 93,
+      "min": 93
+     },
+     "graph_tokens": {
+      "mean": 111.0,
+      "p95": 111.0,
+      "max": 111,
+      "min": 111
+     },
+     "graph_nonpad_entries": {
+      "mean": 110.15801186943621,
+      "p95": 111.0,
+      "max": 111,
+      "min": 1
+     },
+     "total_input_tokens": {
+      "mean": 204.0,
+      "p95": 204.0,
+      "max": 204,
+      "min": 204
+     },
+     "total_input_tokens_sum": 274992,
+     "note": "training input includes the answer tokens"
+    },
+    "val": {
+     "nodes": 1348,
+     "text_tokens": {
+      "mean": 91.0,
+      "p95": 91.0,
+      "max": 91,
+      "min": 91
+     },
+     "graph_tokens": {
+      "mean": 111.0,
+      "p95": 111.0,
+      "max": 111,
+      "min": 111
+     },
+     "graph_nonpad_entries": {
+      "mean": 110.29821958456974,
+      "p95": 111.0,
+      "max": 111,
+      "min": 3
+     },
+     "total_input_tokens": {
+      "mean": 202.0,
+      "p95": 202.0,
+      "max": 202,
+      "min": 202
+     },
+     "total_input_tokens_sum": 272296
+    },
+    "test": {
+     "nodes": 13479,
+     "text_tokens": {
+      "mean": 91.0,
+      "p95": 91.0,
+      "max": 91,
+      "min": 91
+     },
+     "graph_tokens": {
+      "mean": 111.0,
+      "p95": 111.0,
+      "max": 111,
+      "min": 111
+     },
+     "graph_nonpad_entries": {
+      "mean": 110.2154462497218,
+      "p95": 111.0,
+      "max": 111,
+      "min": 1
+     },
+     "total_input_tokens": {
+      "mean": 202.0,
+      "p95": 202.0,
+      "max": 202,
+      "min": 202
+     },
+     "total_input_tokens_sum": 2722758
+    }
+   },
+   "seconds": 6.7
+  },
+  "amazonvideo": {
+   "nodes": 37126,
+   "prompt": "Given a node-centered graph: <graph>, each node represents a review of an Amazon Instant Video product, and edges connect reviews that share a user, a product, or a product and star rating. Is this fraud? Please answer yes or no.",
+   "text_tokens_eval": 92,
+   "text_tokens_train": 94,
+   "answer_tokens_train": 2,
+   "answer_note": "train input ends ' ASSISTANT: yes</s>' / ' ASSISTANT: no</s>' vs eval ' ASSISTANT:'; eval scores yes/no from first-position logits, nothing generated",
+   "seeds_identical": "val/test prompt and graph identical in seeds 0-4; counted once per dataset",
+   "train_rebuild": "exact (rebuilt val/test sequences equal the answer files)",
+   "splits": {
+    "train": {
+     "nodes": 1299,
+     "text_tokens": {
+      "mean": 94.0,
+      "p95": 94.0,
+      "max": 94,
+      "min": 94
+     },
+     "graph_tokens": {
+      "mean": 111.0,
+      "p95": 111.0,
+      "max": 111,
+      "min": 111
+     },
+     "graph_nonpad_entries": {
+      "mean": 111.0,
+      "p95": 111.0,
+      "max": 111,
+      "min": 111
+     },
+     "total_input_tokens": {
+      "mean": 205.0,
+      "p95": 205.0,
+      "max": 205,
+      "min": 205
+     },
+     "total_input_tokens_sum": 266295,
+     "note": "training input includes the answer tokens"
+    },
+    "val": {
+     "nodes": 1299,
+     "text_tokens": {
+      "mean": 92.0,
+      "p95": 92.0,
+      "max": 92,
+      "min": 92
+     },
+     "graph_tokens": {
+      "mean": 111.0,
+      "p95": 111.0,
+      "max": 111,
+      "min": 111
+     },
+     "graph_nonpad_entries": {
+      "mean": 110.99076212471131,
+      "p95": 111.0,
+      "max": 111,
+      "min": 100
+     },
+     "total_input_tokens": {
+      "mean": 203.0,
+      "p95": 203.0,
+      "max": 203,
+      "min": 203
+     },
+     "total_input_tokens_sum": 263697
+    },
+    "test": {
+     "nodes": 7425,
+     "text_tokens": {
+      "mean": 92.0,
+      "p95": 92.0,
+      "max": 92,
+      "min": 92
+     },
+     "graph_tokens": {
+      "mean": 111.0,
+      "p95": 111.0,
+      "max": 111,
+      "min": 111
+     },
+     "graph_nonpad_entries": {
+      "mean": 110.99811447811447,
+      "p95": 111.0,
+      "max": 111,
+      "min": 100
+     },
+     "total_input_tokens": {
+      "mean": 203.0,
+      "p95": 203.0,
+      "max": 203,
+      "min": 203
+     },
+     "total_input_tokens_sum": 1507275
+    }
+   },
+   "seconds": 4.6
+  },
+  "instagram": {
+   "nodes": 7946,
+   "prompt": "Given a node-centered graph: <graph>, each node represents a user on Instagram, and edges connect users who follow each other. Is this a commercial user? Please answer yes or no.",
+   "text_tokens_eval": 79,
+   "text_tokens_train": 81,
+   "answer_tokens_train": 2,
+   "answer_note": "train input ends ' ASSISTANT: yes</s>' / ' ASSISTANT: no</s>' vs eval ' ASSISTANT:'; eval scores yes/no from first-position logits, nothing generated",
+   "seeds_identical": "val/test prompt and graph identical in seeds 0-4; counted once per dataset",
+   "train_rebuild": "exact (rebuilt val/test sequences equal the answer files)",
+   "splits": {
+    "train": {
+     "nodes": 794,
+     "text_tokens": {
+      "mean": 81.0,
+      "p95": 81.0,
+      "max": 81,
+      "min": 81
+     },
+     "graph_tokens": {
+      "mean": 111.0,
+      "p95": 111.0,
+      "max": 111,
+      "min": 111
+     },
+     "graph_nonpad_entries": {
+      "mean": 52.641057934508815,
+      "p95": 111.0,
+      "max": 111,
+      "min": 1
+     },
+     "total_input_tokens": {
+      "mean": 192.0,
+      "p95": 192.0,
+      "max": 192,
+      "min": 192
+     },
+     "total_input_tokens_sum": 152448,
+     "note": "training input includes the answer tokens"
+    },
+    "val": {
+     "nodes": 794,
+     "text_tokens": {
+      "mean": 79.0,
+      "p95": 79.0,
+      "max": 79,
+      "min": 79
+     },
+     "graph_tokens": {
+      "mean": 111.0,
+      "p95": 111.0,
+      "max": 111,
+      "min": 111
+     },
+     "graph_nonpad_entries": {
+      "mean": 53.23551637279597,
+      "p95": 111.0,
+      "max": 111,
+      "min": 1
+     },
+     "total_input_tokens": {
+      "mean": 190.0,
+      "p95": 190.0,
+      "max": 190,
+      "min": 190
+     },
+     "total_input_tokens_sum": 150860
+    },
+    "test": {
+     "nodes": 6358,
+     "text_tokens": {
+      "mean": 79.0,
+      "p95": 79.0,
+      "max": 79,
+      "min": 79
+     },
+     "graph_tokens": {
+      "mean": 111.0,
+      "p95": 111.0,
+      "max": 111,
+      "min": 111
+     },
+     "graph_nonpad_entries": {
+      "mean": 52.64375589808116,
+      "p95": 111.0,
+      "max": 111,
+      "min": 1
+     },
+     "total_input_tokens": {
+      "mean": 190.0,
+      "p95": 190.0,
+      "max": 190,
+      "min": 190
+     },
+     "total_input_tokens_sum": 1208020
+    }
+   },
+   "seconds": 1.3
+  },
+  "reddit": {
+   "nodes": 18389,
+   "prompt": "Given a node-centered graph: <graph>, each node represents a user on Reddit, and edges connect users who interacted with each other. Is this a popular user? Please answer yes or no.",
+   "text_tokens_eval": 81,
+   "text_tokens_train": 83,
+   "answer_tokens_train": 2,
+   "answer_note": "train input ends ' ASSISTANT: yes</s>' / ' ASSISTANT: no</s>' vs eval ' ASSISTANT:'; eval scores yes/no from first-position logits, nothing generated",
+   "seeds_identical": "val/test prompt and graph identical in seeds 0-4; counted once per dataset",
+   "train_rebuild": "exact (rebuilt val/test sequences equal the answer files)",
+   "splits": {
+    "train": {
+     "nodes": 1839,
+     "text_tokens": {
+      "mean": 83.0,
+      "p95": 83.0,
+      "max": 83,
+      "min": 83
+     },
+     "graph_tokens": {
+      "mean": 111.0,
+      "p95": 111.0,
+      "max": 111,
+      "min": 111
+     },
+     "graph_nonpad_entries": {
+      "mean": 12.892876563349647,
+      "p95": 42.0,
+      "max": 107,
+      "min": 1
+     },
+     "total_input_tokens": {
+      "mean": 194.0,
+      "p95": 194.0,
+      "max": 194,
+      "min": 194
+     },
+     "total_input_tokens_sum": 356766,
+     "note": "training input includes the answer tokens"
+    },
+    "val": {
+     "nodes": 1839,
+     "text_tokens": {
+      "mean": 81.0,
+      "p95": 81.0,
+      "max": 81,
+      "min": 81
+     },
+     "graph_tokens": {
+      "mean": 111.0,
+      "p95": 111.0,
+      "max": 111,
+      "min": 111
+     },
+     "graph_nonpad_entries": {
+      "mean": 12.628602501359435,
+      "p95": 39.09999999999991,
+      "max": 92,
+      "min": 1
+     },
+     "total_input_tokens": {
+      "mean": 192.0,
+      "p95": 192.0,
+      "max": 192,
+      "min": 192
+     },
+     "total_input_tokens_sum": 353088
+    },
+    "test": {
+     "nodes": 14711,
+     "text_tokens": {
+      "mean": 81.0,
+      "p95": 81.0,
+      "max": 81,
+      "min": 81
+     },
+     "graph_tokens": {
+      "mean": 111.0,
+      "p95": 111.0,
+      "max": 111,
+      "min": 111
+     },
+     "graph_nonpad_entries": {
+      "mean": 13.021616477465843,
+      "p95": 41.0,
+      "max": 107,
+      "min": 1
+     },
+     "total_input_tokens": {
+      "mean": 192.0,
+      "p95": 192.0,
+      "max": 192,
+      "min": 192
+     },
+     "total_input_tokens_sum": 2824512
+    }
+   },
+   "seconds": 2.1
+  },
+  "amazon_musical": {
+   "nodes": 11944,
+   "prompt": "Given a node-centered graph: <graph>, each node represents a user who reviews Amazon Musical Instruments products, and edges connect users who reviewed a common product, gave the same star rating within a week, or have similar review texts. Is this fraud? Please answer yes or no.",
+   "text_tokens_eval": 100,
+   "text_tokens_train": 102,
+   "answer_tokens_train": 2,
+   "answer_note": "train input ends ' ASSISTANT: yes</s>' / ' ASSISTANT: no</s>' vs eval ' ASSISTANT:'; eval scores yes/no from first-position logits, nothing generated",
+   "seeds_identical": "val/test prompt and graph identical in seeds 0-4; counted once per dataset",
+   "train_rebuild": "exact (rebuilt val/test sequences equal the answer files)",
+   "splits": {
+    "train": {
+     "nodes": 2591,
+     "text_tokens": {
+      "mean": 102.0,
+      "p95": 102.0,
+      "max": 102,
+      "min": 102
+     },
+     "graph_tokens": {
+      "mean": 111.0,
+      "p95": 111.0,
+      "max": 111,
+      "min": 111
+     },
+     "graph_nonpad_entries": {
+      "mean": 110.96796603627944,
+      "p95": 111.0,
+      "max": 111,
+      "min": 67
+     },
+     "total_input_tokens": {
+      "mean": 213.0,
+      "p95": 213.0,
+      "max": 213,
+      "min": 213
+     },
+     "total_input_tokens_sum": 551883,
+     "note": "training input includes the answer tokens"
+    },
+    "val": {
+     "nodes": 864,
+     "text_tokens": {
+      "mean": 100.0,
+      "p95": 100.0,
+      "max": 100,
+      "min": 100
+     },
+     "graph_tokens": {
+      "mean": 111.0,
+      "p95": 111.0,
+      "max": 111,
+      "min": 111
+     },
+     "graph_nonpad_entries": {
+      "mean": 110.87152777777777,
+      "p95": 111.0,
+      "max": 111,
+      "min": 67
+     },
+     "total_input_tokens": {
+      "mean": 211.0,
+      "p95": 211.0,
+      "max": 211,
+      "min": 211
+     },
+     "total_input_tokens_sum": 182304
+    },
+    "test": {
+     "nodes": 5184,
+     "text_tokens": {
+      "mean": 100.0,
+      "p95": 100.0,
+      "max": 100,
+      "min": 100
+     },
+     "graph_tokens": {
+      "mean": 111.0,
+      "p95": 111.0,
+      "max": 111,
+      "min": 111
+     },
+     "graph_nonpad_entries": {
+      "mean": 110.91570216049382,
+      "p95": 111.0,
+      "max": 111,
+      "min": 30
+     },
+     "total_input_tokens": {
+      "mean": 211.0,
+      "p95": 211.0,
+      "max": 211,
+      "min": 211
+     },
+     "total_input_tokens_sum": 1093824
+    }
+   },
+   "seconds": 3.8
+  }
+ }
+}
